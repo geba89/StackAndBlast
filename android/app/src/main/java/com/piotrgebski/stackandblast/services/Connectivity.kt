@@ -37,10 +37,12 @@ class Connectivity(context: Context) {
     fun refresh() = update(manager.getNetworkCapabilities(manager.activeNetwork))
 
     private fun update(capabilities: NetworkCapabilities?) {
-        // VALIDATED: Android really reached the internet, so a hotel login page doesn't count
+        // Not NET_CAPABILITY_VALIDATED: Android checks that by reaching a Google address, and where a
+        // network blocks it, a connected player would be locked out for good. A login page (hotel
+        // Wi-Fi) is recognizable, and doesn't count as being online.
         val isOnline = capabilities != null &&
             capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL)
         handler.removeCallbacks(goOffline)
         if (isOnline) isOffline = false else if (!isOffline) handler.postDelayed(goOffline, 2_000)
     }

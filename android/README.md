@@ -5,7 +5,7 @@ Native Android version (Kotlin, Jetpack Compose). The rules are shared with iOS 
 
 ## Build
 
-Needs JDK 17 or later and an Android SDK with platform 37. Open this folder in Android Studio, or:
+Needs JDK 21 or later (the tests need it) and an Android SDK with platform 37. Open this folder in Android Studio, or:
 
 ```bash
 echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
