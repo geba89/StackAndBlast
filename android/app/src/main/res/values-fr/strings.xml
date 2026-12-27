@@ -242,7 +242,7 @@
         <item quantity="other">Pose %1$d pièces</item>
     </plurals>
     <plurals name="mission_power_ups">
-        <item quantity="one">Utilise un bonus</item>
+        <item quantity="one">Utilise %1$d bonus</item>
         <item quantity="many">Utilise %1$d bonus</item>
         <item quantity="other">Utilise %1$d bonus</item>
     </plurals>

@@ -275,7 +275,7 @@
    "other": "Pose {1} pièces"
   },
   "mission_power_ups": {
-   "one": "Utilise un bonus",
+   "one": "Utilise {1} bonus",
    "other": "Utilise {1} bonus"
   },
   "mission_coral": {

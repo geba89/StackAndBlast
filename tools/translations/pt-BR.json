@@ -275,7 +275,7 @@
    "other": "Coloque {1} peças"
   },
   "mission_power_ups": {
-   "one": "Use um poder",
+   "one": "Use {1} poder",
    "other": "Use {1} poderes"
   },
   "mission_coral": {

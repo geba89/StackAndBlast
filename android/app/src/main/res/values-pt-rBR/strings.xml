@@ -242,7 +242,7 @@
         <item quantity="other">Coloque %1$d peças</item>
     </plurals>
     <plurals name="mission_power_ups">
-        <item quantity="one">Use um poder</item>
+        <item quantity="one">Use %1$d poder</item>
         <item quantity="many">Use %1$d poderes</item>
         <item quantity="other">Use %1$d poderes</item>
     </plurals>

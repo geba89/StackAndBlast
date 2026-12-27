@@ -12,6 +12,7 @@ Setup: see asc_status.py.
 import hashlib
 import json
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -118,7 +119,15 @@ def upload(set_id: str, file: Path) -> str:
     for part in shot["attributes"]["uploadOperations"]:
         request = urllib.request.Request(part["url"], method=part["method"], data=data[part["offset"]:part["offset"] + part["length"]],
                                          headers={h["name"]: h["value"] for h in part["requestHeaders"]})
-        urllib.request.urlopen(request, timeout=300).close()
+        # Long uploads drop now and then; sending the same part again is harmless
+        for attempt in range(4):
+            try:
+                urllib.request.urlopen(request, timeout=300).close()
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
+                time.sleep(3 * (attempt + 1))
     update("appScreenshots", shot["id"], {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()})
     return shot["id"]
 
@@ -144,7 +153,7 @@ def put_screenshots(version: dict, folder: Path) -> None:
         # A new draft starts with the live version's pictures. This only empties the draft's copy
         for o in old:
             send("DELETE", f"/v1/appScreenshots/{o['id']}")
-        with ThreadPoolExecutor(5) as pool:
+        with ThreadPoolExecutor(3) as pool:
             ids = list(pool.map(lambda f: upload(set_id, f), files))
         # Sent side by side, so the order has to be set afterwards
         send("PATCH", f"/v1/appScreenshotSets/{set_id}/relationships/appScreenshots",
