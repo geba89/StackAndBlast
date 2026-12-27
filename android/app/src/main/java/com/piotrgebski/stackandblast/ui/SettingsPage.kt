@@ -66,7 +66,7 @@ import com.piotrgebski.stackandblast.model.BoosterType
 import com.piotrgebski.stackandblast.model.GameConstants
 import com.piotrgebski.stackandblast.model.PowerUpType
 
-private const val SITE = "https://geba89.github.io/stackandblast-web"
+private const val SITE = "https://stackandblast.gebski.cloud"
 
 /** Everything the player can choose, short explanations, and the legal links. */
 @Composable
@@ -131,9 +131,9 @@ fun SettingsPage(app: AppContainer, onBack: () -> Unit, onSkins: () -> Unit) = P
         }
         Column(Modifier.candyCard().padding(vertical = 6.dp)) {
             LinkRow(Icons.Rounded.Star, R.string.rate) { open("market://details?id=${context.packageName}") }
-            LinkRow(Icons.Rounded.Policy, R.string.privacy_policy) { open("$SITE/privacy") }
-            LinkRow(Icons.Rounded.Description, R.string.terms) { open("$SITE/terms") }
-            LinkRow(Icons.AutoMirrored.Rounded.HelpOutline, R.string.faq) { open("$SITE/faq") }
+            LinkRow(Icons.Rounded.Policy, R.string.privacy_policy) { open("$SITE/privacy/") }
+            LinkRow(Icons.Rounded.Description, R.string.terms) { open("$SITE/terms/") }
+            LinkRow(Icons.AutoMirrored.Rounded.HelpOutline, R.string.faq) { open("$SITE/faq/") }
             LinkRow(Icons.Rounded.MailOutline, R.string.contact) { open("mailto:piotr@gebski.cloud") }
             if (app.ads.needsPrivacyOptions) LinkRow(Icons.Rounded.PrivacyTip, R.string.privacy_choices, app.ads::showPrivacyOptions)
         }

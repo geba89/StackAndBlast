@@ -202,7 +202,8 @@ private struct ScoreDisplay: View {
                 } else if best > 0 {
                     HStack(spacing: 4) {
                         Image(systemName: "crown.fill")
-                        Text(score > best ? "NEW BEST!" : best.grouped)
+                        // Explicitly localized: next to a String, the literal would stay English
+                        Text(score > best ? String(localized: "NEW BEST!") : best.grouped)
                     }
                     .foregroundStyle(Color(hex: 0xFFD76A))
                 }

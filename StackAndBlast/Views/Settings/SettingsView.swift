@@ -155,13 +155,13 @@ struct SettingsView: View {
                             Divider().background(Color.white.opacity(0.1))
                         }
                         SettingsLinkRow(icon: "doc.text", title: "Privacy Policy",
-                                        url: URL(string: "https://geba89.github.io/stackandblast-web/privacy")!)
+                                        url: URL(string: "https://stackandblast.gebski.cloud/privacy/")!)
                         Divider().background(Color.white.opacity(0.1))
                         SettingsLinkRow(icon: "doc.plaintext", title: "Terms of Use",
-                                        url: URL(string: "https://geba89.github.io/stackandblast-web/terms")!)
+                                        url: URL(string: "https://stackandblast.gebski.cloud/terms/")!)
                         Divider().background(Color.white.opacity(0.1))
                         SettingsLinkRow(icon: "questionmark.circle", title: "FAQ & Support",
-                                        url: URL(string: "https://geba89.github.io/stackandblast-web/faq")!)
+                                        url: URL(string: "https://stackandblast.gebski.cloud/faq/")!)
                         Divider().background(Color.white.opacity(0.1))
                         SettingsLinkRow(icon: "envelope", title: "Contact Us",
                                         url: URL(string: "mailto:piotr@gebski.cloud")!)
