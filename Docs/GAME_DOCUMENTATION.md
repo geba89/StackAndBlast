@@ -1,5 +1,8 @@
 # Stack & Blast - Complete Game Documentation
 
+> **Rules as of 1.2:** [GAME_DESIGN_1.2.md](GAME_DESIGN_1.2.md) is the reference for both apps (iOS and Android). Where this
+> document disagrees with it, the design file is right.
+
 > **Version:** 1.1.0
 > **Platform:** iOS 17.0+
 > **Bundle ID:** `com.piotrgebski.StackAndBlast`
@@ -160,14 +163,10 @@ Game over triggers when:
 - **Classic:** No piece in the tray can fit anywhere on the grid
 - **Timed modes:** Timer reaches zero OR no piece can fit
 
-### 3.8 Bomb Continue
+### 3.8 Continue
 
-- Available **once per game** (not available after already used)
-- Player watches a rewarded video ad to earn the bomb
-- Enters **bomb placement mode** -- player taps a grid cell
-- Bomb clears a **6x6 area** centered on the tap (±2 rows, ±3 columns, clamped to grid bounds)
-- No blast cascades triggered by the bomb -- just removal
-- After bomb, if any piece can now be placed, the game resumes; otherwise stays game over
+Classic only, once per game: a rewarded ad gives a bomb that clears a 6×6 area (±2 rows, ±3 columns around the
+tap). Afterwards the tray always holds a piece that fits.
 
 ---
 
@@ -235,17 +234,13 @@ The effect fires as soon as the piece is dropped and scores 20 points per cleare
 
 ---
 
-## 5b. Coin Power-Ups, Danger Warning & Daily Missions
+## 5b. Boosters, Danger Warning & Daily Missions
 
-### Coin Power-Ups (in-game HUD)
+### Boosters (in-game HUD)
 
-| Power-Up | Price | Limit | Modes | Effect |
-|----------|-------|-------|-------|--------|
-| 🔥 Bomb | 100 | 1 per game | All | Tap the grid to clear a 6×6 area. Coins are charged when it goes off (cancelling is free) |
-| 🔀 Shuffle | 50 | 3 per game | Classic, Blast Rush | New tray |
-| ↩︎ Undo | 75 | 3 per game | Classic, Blast Rush | Takes back the last placed piece (board, tray, score). Also offered on the Classic game over screen. Blast Rush also takes back that move's time bonus |
-
-Undo is single-level: bombs, shuffle, double score and the clock running out clear it.
+Earned, never bought: every blast adds a charge (a chain adds more), and four charges give the next booster in
+turn. A game starts with one Shuffle and one Undo; at most three of each can be held. The Daily Challenge has none.
+Code: `Models/PowerUpInventory.swift`.
 
 ### Danger Warning
 
@@ -271,16 +266,9 @@ link once `AppStoreLinks.appID` is set.
 
 ### App Store Ratings
 
-Apple's own rating prompt (SwiftUI `requestReview`) appears at a **happy moment**, 1.5 s into the game
-over screen, when all of these hold (`Services/ReviewPromptManager.swift`, unit-tested):
-
-- the game set a new personal best (beating an earlier one), or won a Daily Challenge gold medal
-- at least 5 finished games, and the app was first opened at least 2 days ago
-- not asked yet in this app version, and not in the last 60 days
-
-Apple then decides whether the prompt really shows (at most 3 times a year per person; never in TestFlight
-builds; always in Xcode debug runs). The app is never told whether the player rated. Settings also has
-**Rate Stack & Blast** (opens the App Store's "Write a Review" page) once `AppStoreLinks.appID` is set.
+Apple's own rating prompt (SwiftUI `requestReview`) is asked for **once ever**: from the 3rd finished game on after a
+new best or a gold medal, or after the 6th game at the latest (`Services/ReviewPromptManager.swift`, unit-tested).
+Apple decides whether it really appears; the app is never told. Settings also has **Rate Stack & Blast**.
 
 No rewards for ratings: the App Store Review Guidelines forbid compensating players — coins included — for
 ratings or reviews (3.2.2), and custom rating pop-ups (5.6.1).
@@ -559,17 +547,18 @@ Uses `UIImpactFeedbackGenerator` and `UINotificationFeedbackGenerator`. Checks h
 
 ### Setup
 
-- **SDK:** Google Mobile Ads (AdMob) v11.2.0+
-- **App ID:** `ca-app-pub-2741592186352961~7671478866`
-- **Rewarded Ad Unit:** `ca-app-pub-2741592186352961/8805323485`
+- **SDK:** Google Mobile Ads 13 and User Messaging Platform 3 (`Services/AdManager.swift`)
+- **App ID:** `ca-app-pub-2741592186352961~7671478866`; Debug builds use Google's test ads
+- **Units:** rewarded `…/8805323485`, interstitial `…/9545196682`
 
 ### Flow
 
-1. **ATT Prompt:** `ATTrackingManager.requestTrackingAuthorization` fires 1 second after first UI appearance
-2. **SDK Init:** Google Mobile Ads SDK initializes regardless of ATT choice
-3. **Pre-loading:** A rewarded ad is pre-loaded after SDK init and reloaded after each dismissal/failure
-4. **Presentation:** When the player taps USE BOMB on game over, the ad is presented. If not yet loaded, it loads first then presents.
-5. **Reward:** On successful completion, the player enters bomb placement mode
+1. After onboarding: privacy consent where required (UMP), then Apple's tracking question, then ads preload.
+2. Failed loads retry with growing pauses; ads older than 55 minutes are replaced.
+3. **Rewarded** (continue, double coins, daily bonus): waits up to 6 seconds for an ad, then says that none is available.
+4. **Interstitial**: only between games, see `Models/AdPacing.swift` (every second game or after 3 minutes, never within
+   a minute of another full-screen ad, never after a player's first game).
+5. **Offline**: the game pauses, saves and shows an offline screen until the connection is back.
 
 ### Ad Usage Description
 
@@ -629,12 +618,9 @@ All data is stored locally in `UserDefaults`. No cloud sync, no user accounts.
 
 | Field | Value |
 |-------|-------|
-| NSPrivacyTracking | `true` |
-| Tracking Domains | `googleads.g.doubleclick.net`, `googlesyndication.com`, `app-measurement.com` |
-| Collected Data Type | Device ID (NSPrivacyCollectedDataTypeDeviceID) |
-| Linked to User | No |
-| Used for Tracking | Yes |
-| Purpose | Third-party advertising |
+| NSPrivacyTracking | `false` (the app's own code; Google's SDK has its own manifest) |
+| Tracking Domains | none: iOS would block Google's ad servers when tracking is denied |
+| Collected Data Type | Product interaction, for analytics; not linked, not tracking |
 | Accessed APIs | UserDefaults (reason CA92.1) |
 
 ### Summary

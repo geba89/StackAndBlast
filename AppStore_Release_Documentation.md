@@ -77,7 +77,7 @@ This is what makes Stack & Blast different. When a group blasts, adjacent blocks
 
 POWER-UPS
 
-A special block spawns every 8 pieces. Trigger it in a blast to unleash its effect:
+Golden pieces show up in your tray every few rounds. Drop one on the board to unleash its effect:
 
 - Row Blast: Wipes an entire row clean
 - Column Blast: Clears a full column top-to-bottom
@@ -91,9 +91,13 @@ YOUR BOARD, YOUR RULES
 
 Pick your grid size: 8x8 for intense, tight play or 12x12 for sprawling strategic setups. 9x9 and 10x10 sit in between. Blast thresholds scale automatically.
 
-UNLOCK 6 VISUAL THEMES
+EARN YOUR BOOSTERS
 
-Earn new block skins by playing: Neon, Pastel, Retro, Monochrome, and the elusive Galaxy theme. No purchases required — every skin is unlocked through gameplay milestones.
+Every blast charges your next free booster: a bomb, a new set of pieces or an undo. Chain reactions charge twice as fast. Nothing is for sale, so a high score is always earned.
+
+UNLOCK 19 BLOCK SKINS
+
+Win new looks by playing, or buy them with the coins you earn. Coins can't be bought.
 
 BUILT FOR COMFORT
 
@@ -103,13 +107,15 @@ BUILT FOR COMFORT
 - All settings toggleable: sound, haptics, accessibility
 - Dark theme throughout — easy on the eyes
 
-BOMB CONTINUE
+ONE MORE CHANCE
 
-Game over? Watch a short video to drop a bomb that clears a 6x6 area. Pick your target, blast through the clutter, and keep your run alive.
+Game over in Classic? Once per game, watch a short video to clear a 6x6 area and keep your run alive.
 
 TRACK YOUR PROGRESS
 
 Lifetime stats show total games played, blasts triggered, pieces placed, best combo, and highest single-game score. High scores are tracked per mode.
+
+Stack & Blast is free with ads and needs an internet connection.
 
 Download Stack & Blast and find out how long you can keep the chain going.
 ```
@@ -144,6 +150,42 @@ New puzzle game with a twist: blasts push blocks outward, triggering chain react
 ---
 
 ## 4. What's New
+
+### Version 1.2 — Fair Play
+
+```
+The fairest Stack & Blast yet!
+
+- Boosters are now free: blasts charge bombs, shuffles and undos. Nothing is for sale any more
+- Chain reactions happen far more often, and you can see them coming: arrows show where blocks will be pushed
+- No more unfair endings: you always get pieces you can place when there is room for them
+- Close the app any time and continue your game later
+- Sharper blocks, new explosions and background music
+- A best score for each board size
+- Daily streaks and an optional reminder
+- Now also in Polish
+- Earlier purchases stay yours (Settings > Restore Purchases)
+
+Stack & Blast is now supported by ads only and needs an internet connection.
+```
+
+Polish:
+
+```
+Najbardziej uczciwy Stack & Blast do tej pory!
+
+- Dopalacze są teraz za darmo: wybuchy ładują bomby, tasowania i cofnięcia. Nic już nie jest na sprzedaż
+- Reakcje łańcuchowe zdarzają się dużo częściej, a strzałki pokazują, dokąd przesuną się klocki
+- Koniec z niesprawiedliwym końcem gry: jeśli jest miejsce, dostaniesz element, który się zmieści
+- Zamknij aplikację w dowolnej chwili i dokończ grę później
+- Ładniejsze klocki, nowe wybuchy i muzyka w tle
+- Osobny rekord dla każdego rozmiaru planszy
+- Serie wyzwań dnia i opcjonalne przypomnienie
+- Gra jest teraz także po polsku
+- Wcześniejsze zakupy pozostają Twoje (Ustawienia > Przywróć zakupy)
+
+Stack & Blast utrzymuje się teraz tylko z reklam i wymaga połączenia z internetem.
+```
 
 ### Version 1.1 — Learn, Aim, Blast (draft)
 
@@ -335,6 +377,7 @@ Stack & Blast does not collect any personally identifiable user data. All gamepl
 | Coarse Location | Google AdMob | Third-Party Advertising | No |
 | Usage Data | Google AdMob | Third-Party Advertising | No |
 | Diagnostics | Google AdMob | Analytics | No |
+| Usage Data (game events) | Google Analytics for Firebase | Analytics | No |
 
 #### Data Use Declarations for App Store Connect
 
@@ -373,20 +416,23 @@ policy describes how we handle your information.
 
 INFORMATION WE COLLECT
 
-The App itself does not collect, store, or transmit any personal
-information. All gameplay data — including scores, statistics, and
-settings — is stored locally on your device and is never sent to
-any server.
+Your scores, statistics and settings are stored on your device.
+With your consent where the law requires it, the App also sends
+anonymous usage events (for example "game finished") to Google
+Analytics for Firebase, so we can improve the game.
 
 THIRD-PARTY SERVICES
 
-The App uses Google AdMob to display rewarded video advertisements.
+The App is financed by advertising and uses Google AdMob to display
+full-screen and rewarded video advertisements.
 Google AdMob may collect device identifiers, coarse location, usage
 data, and diagnostic information in accordance with Google's Privacy
 Policy (https://policies.google.com/privacy).
 
 You may opt out of personalized advertising through your device's
-privacy settings (Settings > Privacy & Security > Tracking).
+privacy settings (Settings > Privacy & Security > Tracking) and, in
+countries where consent is required, in the App (Settings > Privacy
+choices).
 
 CHILDREN'S PRIVACY
 
@@ -434,36 +480,34 @@ Email: piotr@gebski.cloud
 
 ```
 Stack & Blast is a single-player puzzle game with no user accounts
-or social features. Gameplay is entirely offline except for optional
-rewarded video ads served via Google AdMob.
+or social features. It is free and financed only by ads (AdMob).
 
-AD TESTING:
-The app uses Google AdMob rewarded video ads. The ad is triggered
-when the player taps the "USE BOMB" button on the game over screen.
-To test: start a Classic game, fill the grid until game over occurs,
-then tap "USE BOMB" to trigger the rewarded ad flow.
+ADS:
+- Full-screen ads appear only between games, never during play, at most
+  about once every two games.
+- Rewarded ads are always the player's choice: "CONTINUE" (Classic, once
+  per game), "DOUBLE COINS" and "WATCH AD FOR 50 COINS" on the menu. If no
+  ad is available, the app says so.
 
-OFFLINE PLAY:
-The whole game works offline. Without a connection the menu shows an
-"Offline mode — ads unavailable" banner, and rewarded-ad offers are
-hidden.
+INTERNET CONNECTION:
+The game needs a connection, because ads are its only income. Offline, the
+game is paused and saved, and the app explains why.
 
-IN-APP PURCHASES:
-Remove Ads, two coin packs, a starter bundle and two skin bundles
-(Store, from the cart icon on the main menu). Restore Purchases is in
-Settings.
+NO IN-APP PURCHASES:
+Nothing is sold since version 1.2. Players who bought something in an
+earlier version keep it; Restore Purchases is in Settings.
 
 RATINGS:
-The app uses Apple's standard rating prompt (requestReview) after a
-new personal best, for players with at least 5 games. There is no
-reward of any kind for rating the app.
+The app uses Apple's standard rating prompt (requestReview) once, after
+3 to 6 games. There is no reward of any kind for rating the app.
 
 No login or account creation is required.
 ```
 
-**Before submitting:** set `AppStoreLinks.appID` (StackAndBlast/Models/AppStoreLinks.swift) to
-the app's Apple ID from App Store Connect, so share texts link to the App Store and Settings
-shows "Rate Stack & Blast".
+**Before submitting 1.2**, in App Store Connect: remove the in-app purchases from sale, create the
+leaderboards `classic_highscore_8`, `classic_highscore_10` and `classic_highscore_12`, and check the
+App Privacy answers above. In AdMob: publish a privacy message (Privacy & messaging) for the EEA and UK.
+Also update the hosted privacy policy and FAQ, which players open from Settings.
 
 ### Demo Account
 Not applicable — no login system.
