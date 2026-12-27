@@ -5,9 +5,10 @@
     PLAY_KEY_FILE=... python3 tools/play_release.py texts
     PLAY_KEY_FILE=... python3 tools/play_release.py pictures DIR    (DIR/graphics and DIR/android-<lang>)
     PLAY_KEY_FILE=... python3 tools/play_release.py bundle FILE.aab
+    PLAY_KEY_FILE=... python3 tools/play_release.py production VERSION_CODE
 
-Every step can be repeated. A bundle becomes a DRAFT on the internal test track: rolling it out, and anything
-on the production track, stays a decision made by a person in Play Console.
+Every step can be repeated. A bundle becomes a DRAFT on the internal test track, and `production` only makes a
+DRAFT for the public: rolling out either of them stays a decision made by a person in Play Console.
 Needs only Python and openssl. Never commit the key file.
 """
 import base64
@@ -121,9 +122,15 @@ def bundle(edit: str, file: Path) -> None:
     print("bundle", code, "is a draft on the internal test track")
 
 
+def production(edit: str, code: str) -> None:
+    """Draft for the public from a bundle that is already uploaded."""
+    send("PUT", f"{edit}/tracks/production", {"track": "production", "releases": [{"versionCodes": [code], "status": "draft"}]})
+    print("version", code, "is a draft on the production track")
+
+
 def main() -> None:
     global TOKEN
-    if len(sys.argv) < 2 or sys.argv[1] not in ("check", "texts", "pictures", "bundle"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("check", "texts", "pictures", "bundle", "production"):
         sys.exit(__doc__)
     step = sys.argv[1]
     TOKEN = sign_in()
@@ -141,6 +148,8 @@ def main() -> None:
         texts(edit)
     elif step == "pictures":
         pictures(edit, Path(sys.argv[2]))
+    elif step == "production":
+        production(edit, sys.argv[2])
     else:
         bundle(edit, Path(sys.argv[2]))
     send("POST", f"{edit}:commit")
