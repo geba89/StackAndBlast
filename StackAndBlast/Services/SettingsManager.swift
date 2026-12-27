@@ -17,6 +17,11 @@ final class SettingsManager {
         didSet { defaults.set(isSoundEnabled, forKey: "isSoundEnabled") }
     }
 
+    /// Whether background music plays.
+    var isMusicEnabled: Bool {
+        didSet { defaults.set(isMusicEnabled, forKey: "isMusicEnabled") }
+    }
+
     /// Whether haptic feedback is enabled.
     var isHapticsEnabled: Bool {
         didSet { defaults.set(isHapticsEnabled, forKey: "isHapticsEnabled") }
@@ -43,6 +48,7 @@ final class SettingsManager {
         // Load saved values (defaults: sound on, haptics on, colorblind off, default skin)
         let d = UserDefaults.standard
         isSoundEnabled = d.object(forKey: "isSoundEnabled") as? Bool ?? true
+        isMusicEnabled = d.object(forKey: "isMusicEnabled") as? Bool ?? true
         isHapticsEnabled = d.object(forKey: "isHapticsEnabled") as? Bool ?? true
         isColorblindMode = d.bool(forKey: "isColorblindMode")
         activeSkinID = d.string(forKey: "activeSkinID") ?? "default"

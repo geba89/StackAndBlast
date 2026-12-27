@@ -1,56 +1,53 @@
 import Foundation
+import Observation
 
-/// Persists high scores using UserDefaults.
-/// Tracks best scores per game mode (GDD section 10.1).
+/// Personal bests: one per mode, and in Classic one per board size (a 12×12 board scores
+/// far higher than an 8×8, so a shared best said little).
 @Observable
 final class ScoreManager {
 
     static let shared = ScoreManager()
 
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
+    private var bests: [String: Int] = [:]
 
-    /// Best score in Classic mode.
-    private(set) var classicHighScore: Int {
-        didSet { defaults.set(classicHighScore, forKey: "classicHighScore") }
-    }
-
-    /// Best score in Blast Rush mode.
-    private(set) var blastRushHighScore: Int {
-        didSet { defaults.set(blastRushHighScore, forKey: "blastRushHighScore") }
-    }
-
-    /// Best score in Daily Challenge mode.
-    private(set) var dailyChallengeHighScore: Int {
-        didSet { defaults.set(dailyChallengeHighScore, forKey: "dailyChallengeHighScore") }
-    }
-
-    private init() {
-        classicHighScore = defaults.integer(forKey: "classicHighScore")
-        blastRushHighScore = defaults.integer(forKey: "blastRushHighScore")
-        dailyChallengeHighScore = defaults.integer(forKey: "dailyChallengeHighScore")
-    }
-
-    /// Submit a score — updates high score if it's a new record.
-    func submitScore(_ score: Int, mode: GameMode) {
-        switch mode {
-        case .classic:
-            if score > classicHighScore { classicHighScore = score }
-        case .blastRush:
-            if score > blastRushHighScore { blastRushHighScore = score }
-        case .dailyChallenge:
-            if score > dailyChallengeHighScore { dailyChallengeHighScore = score }
-        case .tutorial:
-            break // practice lessons don't count
+    init(defaults: UserDefaults = .standard, currentGridSize: Int = SettingsManager.shared.gridSize) {
+        self.defaults = defaults
+        // Before 1.2 all board sizes shared one best: it goes to the size the player uses now
+        let current = Self.key(.classic, gridSize: currentGridSize)
+        if let shared = defaults.object(forKey: "classicHighScore") as? Int {
+            defaults.set(max(shared, defaults.integer(forKey: current)), forKey: current)
+            defaults.removeObject(forKey: "classicHighScore")
+        }
+        for size in [8, 9, 10, 12] {
+            let key = Self.key(.classic, gridSize: size)
+            bests[key] = defaults.integer(forKey: key)
+        }
+        for mode in [GameMode.blastRush, .dailyChallenge] {
+            let key = Self.key(mode, gridSize: 9)
+            bests[key] = defaults.integer(forKey: key)
         }
     }
 
-    /// Get the high score for a given mode.
-    func highScore(for mode: GameMode) -> Int {
+    /// Store a score if it's a new best.
+    func submitScore(_ score: Int, mode: GameMode, gridSize: Int) {
+        let key = Self.key(mode, gridSize: gridSize)
+        guard mode != .tutorial, score > bests[key, default: 0] else { return }
+        bests[key] = score
+        defaults.set(score, forKey: key)
+    }
+
+    /// - Parameter gridSize: only matters in Classic.
+    func highScore(for mode: GameMode, gridSize: Int = SettingsManager.shared.gridSize) -> Int {
+        bests[Self.key(mode, gridSize: gridSize), default: 0]
+    }
+
+    private static func key(_ mode: GameMode, gridSize: Int) -> String {
         switch mode {
-        case .classic: return classicHighScore
-        case .blastRush: return blastRushHighScore
-        case .dailyChallenge: return dailyChallengeHighScore
-        case .tutorial: return 0
+        case .classic: return "classicHighScore_\(gridSize)"
+        case .blastRush: return "blastRushHighScore"
+        case .dailyChallenge: return "dailyChallengeHighScore"
+        case .tutorial: return "tutorialHighScore" // never stored
         }
     }
 }

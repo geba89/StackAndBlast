@@ -1,4 +1,5 @@
 import AVFoundation
+import UIKit
 
 /// Manages all game audio using procedural tone synthesis (GDD section 5.2).
 ///
@@ -65,14 +66,21 @@ final class AudioManager {
         observers.append(center.addObserver(
             forName: .AVAudioEngineConfigurationChange, object: audioEngine, queue: .main
         ) { [weak self] _ in
-            _ = self?.ensureEngineRunning()
+            self?.updateMusic()
         })
+        // Other apps starting or stopping their own music, and coming back to the game
+        for name in [AVAudioSession.silenceSecondaryAudioHintNotification,
+                     UIApplication.didBecomeActiveNotification] {
+            observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                self?.updateMusic()
+            })
+        }
         observers.append(center.addObserver(
             forName: AVAudioSession.interruptionNotification, object: nil, queue: .main
         ) { [weak self] notification in
             let rawType = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
             if rawType == AVAudioSession.InterruptionType.ended.rawValue {
-                _ = self?.ensureEngineRunning()
+                self?.updateMusic()
             }
         })
     }
@@ -82,6 +90,8 @@ final class AudioManager {
     /// started when engine not running"), which crashes the app.
     /// Returns false if the engine can't run right now (e.g. the app is in the background).
     private func ensureEngineRunning() -> Bool {
+        // No audio output at launch (e.g. during a phone call)? There may be one now.
+        if !engineReady { setupEngine() }
         guard engineReady else { return false }
         if audioEngine.isRunning { return true }
         do {
@@ -91,6 +101,104 @@ final class AudioManager {
         } catch {
             return false
         }
+    }
+
+    // MARK: - Music
+
+    private let musicPlayer = AVAudioPlayerNode()
+    private var musicBuffer: AVAudioPCMBuffer?
+    private var isMusicEnabled = false
+    private var isMusicSuspended = false
+
+    func setMusicEnabled(_ enabled: Bool) {
+        isMusicEnabled = enabled
+        updateMusic()
+    }
+
+    /// Silence the music while a full-screen ad plays its own sound.
+    func setMusicSuspended(_ suspended: Bool) {
+        isMusicSuspended = suspended
+        updateMusic()
+    }
+
+    /// Start or stop the loop to match the setting. Never plays over the player's own music.
+    private func updateMusic() {
+        let shouldPlay = isMusicEnabled && !isMusicSuspended
+            && !AVAudioSession.sharedInstance().secondaryAudioShouldBeSilencedHint
+        guard shouldPlay else {
+            if musicPlayer.engine != nil { musicPlayer.pause() }
+            return
+        }
+        guard let musicBuffer else { return renderMusic() }
+        guard ensureEngineRunning(), !musicPlayer.isPlaying else { return }
+        // Scheduling again replaces what a stopped engine may have dropped
+        musicPlayer.stop()
+        musicPlayer.volume = 0.10
+        musicPlayer.scheduleBuffer(musicBuffer, at: nil, options: .loops)
+        musicPlayer.play()
+    }
+
+    private var isRenderingMusic = false
+
+    /// Compose the loop in the background (it takes a moment, and must not delay the launch).
+    private func renderMusic() {
+        guard !isRenderingMusic else { return }
+        isRenderingMusic = true
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            let buffer = self?.generateMusicLoop()
+            DispatchQueue.main.async {
+                self?.musicBuffer = buffer
+                self?.updateMusic()
+            }
+        }
+    }
+
+    /// A calm 32-second loop: soft chords (C – Am – F – G, twice) under a sparse music-box
+    /// melody from the C major pentatonic scale, so no note ever clashes with the sound effects.
+    private func generateMusicLoop() -> AVAudioPCMBuffer {
+        let format = AVAudioFormat(standardFormatWithSampleRate: Double(sampleRate), channels: 1)!
+        let barDuration: Float = 4
+        let chords: [[Float]] = [
+            [130.81, 196.00, 329.63], [110.00, 164.81, 261.63],
+            [87.31, 174.61, 220.00], [98.00, 196.00, 246.94],
+        ]
+        let bars = chords + chords
+        let frames = Int(barDuration * Float(bars.count) * sampleRate)
+        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(frames))!
+        buffer.frameLength = AVAudioFrameCount(frames)
+        let data = buffer.floatChannelData![0]
+        for i in 0..<frames { data[i] = 0 }
+
+        // Add a note. Its tail wraps around to the start, which makes the loop seamless.
+        func add(_ frequency: Float, at start: Float, length: Float, volume: Float,
+                 envelope: (Float) -> Float) {
+            let first = Int(start * sampleRate)
+            for i in 0..<Int(length * sampleRate) {
+                let t = Float(i) / sampleRate
+                data[(first + i) % frames] += sin(2 * .pi * frequency * t) * envelope(t) * volume
+            }
+        }
+
+        for (bar, chord) in bars.enumerated() {
+            let length = barDuration + 1.5 // chords overlap
+            for note in chord {
+                add(note, at: Float(bar) * barDuration, length: length, volume: 0.16) { t in
+                    min(1, t / 1.2) * min(1, (length - t) / 1.5) // slow fade in and out
+                }
+            }
+        }
+
+        // Half-second steps; 0 is a rest
+        let g: Float = 392.00, a: Float = 440.00, c: Float = 523.25, d: Float = 587.33, e: Float = 659.25
+        let melody: [Float] = [
+            e, 0, 0, g, 0, c, 0, 0,   0, a, 0, c, e, 0, 0, 0,   c, 0, a, 0, 0, g, 0, 0,   d, 0, 0, 0, g, 0, 0, 0,
+            0, 0, e, 0, d, 0, c, 0,   a, 0, 0, 0, 0, c, 0, 0,   0, a, 0, c, 0, 0, d, 0,   e, 0, d, 0, 0, 0, 0, 0,
+        ]
+        for (step, note) in melody.enumerated() where note > 0 {
+            add(note, at: Float(step) * 0.5, length: 2, volume: 0.20) { t in min(1, t / 0.01) * exp(-t * 3) }
+            add(note * 2, at: Float(step) * 0.5, length: 1, volume: 0.05) { t in min(1, t / 0.01) * exp(-t * 6) }
+        }
+        return buffer
     }
 
     // MARK: - Public API
@@ -207,11 +315,13 @@ final class AudioManager {
             audioEngine.connect(player, to: mixerNode, format: format)
             playerNodes.append(player)
         }
+        audioEngine.attach(musicPlayer)
+        audioEngine.connect(musicPlayer, to: mixerNode, format: format)
 
         do {
             audioEngine.prepare()
+            engineReady = true // everything is connected; a failed start can be retried
             try audioEngine.start()
-            engineReady = true
         } catch {
             print("[AudioManager] Engine failed to start: \(error.localizedDescription)")
         }
@@ -380,6 +490,7 @@ final class AudioManager {
 
         // Simple low-pass state for filtered noise
         var filteredNoise: Float = 0
+        var phase: Float = 0 // see generateWarmSweep
 
         for i in 0..<Int(frameCount) {
             let t = Float(i) / sampleRate
@@ -387,7 +498,7 @@ final class AudioManager {
 
             // Descending warmWave sweep: 200Hz -> 60Hz
             let freq = 200 - 140 * progress
-            let phase = 2 * .pi * freq * t
+            phase += 2 * .pi * freq / sampleRate
             let boom = warmWave(phase: phase) * exp(-t * 5)
 
             // Filtered noise "whoosh" — low-pass cutoff sweeps down with the boom
@@ -416,6 +527,7 @@ final class AudioManager {
         let allNotes: [Float] = [523.25, 783.99, 659.25, 1046.50]
         let noteCount = min(level + 1, allNotes.count)
         let notes = Array(allNotes.prefix(noteCount))
+        var sweepPhase: Float = 0 // see generateWarmSweep
 
         for i in 0..<Int(frameCount) {
             let t = Float(i) / sampleRate
@@ -434,7 +546,7 @@ final class AudioManager {
             if level >= 4 {
                 let sweepProgress = t / duration
                 let sweepFreq = 800 + 1200 * sweepProgress
-                let sweepPhase = 2 * .pi * sweepFreq * t
+                sweepPhase += 2 * .pi * sweepFreq / sampleRate
                 let sweep = warmWave(phase: sweepPhase) * exp(-t * 6) * 0.3
                 sample += sweep
             }
@@ -479,13 +591,16 @@ final class AudioManager {
 
         // Slower decay for game over (longer duration), faster for short sweeps
         let decayRate: Float = duration > 0.5 ? 1.5 : 3.0
+        // Add up the phase step by step. (`freq * t` with a changing `freq` runs at the wrong
+        // speed: falling sweeps dropped to 0 Hz and rose again at the end.)
+        var phase: Float = 0
 
         for i in 0..<Int(frameCount) {
             let t = Float(i) / sampleRate
             let progress = t / duration
             let freq = startFreq + (endFreq - startFreq) * progress
             let envelope = exp(-t * decayRate)
-            let phase = 2 * .pi * freq * t
+            phase += 2 * .pi * freq / sampleRate
             data[i] = warmWave(phase: phase) * envelope
         }
         return buffer

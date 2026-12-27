@@ -7,17 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4785575518ECB2F7417759D5 /* DailyMissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 711CBE9F2B31AF8945A41E3D /* DailyMissionsView.swift */; };
-		CA22372978FB45C8FA806D16 /* MissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0474B63DA41EF6022092C4B9 /* MissionManager.swift */; };
-		3FB5FE063FC8EBDAACA4A45E /* DailyChallengeShare.swift in Sources */ = {isa = PBXBuildFile; fileRef = F621B821F0A0D69014D7BC16 /* DailyChallengeShare.swift */; };
-		7A9AF34EDF49A564AC021F45 /* DailyMission.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBB7485E9AD45DE129A3B5B /* DailyMission.swift */; };
-		E67EB26D42CF10CE0F0D4FF0 /* GameMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C11A42E1490FD9312A534E6 /* GameMode.swift */; };
-		1AA1B76B021B435403FCC662 /* TutorialLessons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8569D01AE4AB814041C4988A /* TutorialLessons.swift */; };
-		956B8BF9CEFB0A20E9A79784 /* DailyChallengeDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2B6645174396711C8FDA7C /* DailyChallengeDate.swift */; };
+		020BBB848657F7D092E85408 /* BoosterStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDFEA0A60D3784E06F181550 /* BoosterStyle.swift */; };
+		0299F9AE2BC32A0C6F44BCE5 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 889188E2F3FEE4078BAE72E0 /* FirebaseAnalytics */; };
 		0512834E573C6A359665D939 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8191F237D5EADE60FD9E2953 /* GameScene.swift */; };
+		08E027C7676E3F585CEEA81B /* MissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77714AD8EC839C90F39F2A5 /* MissionManager.swift */; };
+		0B08A89699B8C26C68ABC66E /* PowerUpInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E4018A7EB79C08FE43929E /* PowerUpInventory.swift */; };
 		0B1B80D97E4DDF7AC293AA68 /* DailyChallengeRewardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0DA143612035E002056B863 /* DailyChallengeRewardManager.swift */; };
-		26FA53B575CE9285435E2EF7 /* StoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAD0F332D2157A78EAB3A9D /* StoreView.swift */; };
-		2C8FF7169319195198C9AA5B /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55EB89AB28E413B58A0E8264 /* StoreManager.swift */; };
+		1FF3AB1C162E66A215A6A678 /* DailyMissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2A74D1E8D25BF6B4763448B /* DailyMissionsView.swift */; };
+		216D601FD65637C050E7955D /* PurchaseHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35B58E78C4451833BE063D46 /* PurchaseHistory.swift */; };
 		2E34CA91FABBDE69F783B63B /* Color+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5984C42DCDD80F769923B18F /* Color+Theme.swift */; };
 		318D75F19D5DE21DA81E1AEC /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD5466C591FCD437983192F /* GameOverView.swift */; };
 		346A6EB231CB19DEF04F1017 /* SkinPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B7D68A8F55BBCA34CC02990 /* SkinPickerView.swift */; };
@@ -26,6 +23,7 @@
 		4247F864382BB0C75FA7791B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20DF822985854CD79D4F7FF3 /* ContentView.swift */; };
 		42BFC259306B7ECAE2FA0020 /* BlastEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C177F1794EA045DC89D21328 /* BlastEvent.swift */; };
 		44B0921EC3A088BD0DF0C101 /* StatsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0BF26E84A3E7295B8092D1 /* StatsManager.swift */; };
+		44B8301CA361CAE5B4F4FCD9 /* DailyChallengeShare.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A022391280D61D238FC6A66 /* DailyChallengeShare.swift */; };
 		48A8EA6D1224B97994F66D90 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F3F2C921DEC6745D5B879C3B /* PrivacyInfo.xcprivacy */; };
 		4B03B366641A855CD398A6AC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 34F4F98851E91ABEFDD49E69 /* Assets.xcassets */; };
 		51E25C7F60ED892D6B7DAA2F /* BlockColor+UIColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47575FCA3D5A3FB0FF1CA4FF /* BlockColor+UIColor.swift */; };
@@ -34,28 +32,37 @@
 		5E1E5DE2D65307F59D331B1E /* AppTrackingTransparency.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 17D04EC19ABF23F549DC241B /* AppTrackingTransparency.framework */; };
 		6934C3A6F8A4B5FC5198A2DF /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E06AF75DD5A0940662C3210 /* GameView.swift */; };
 		69ECA9723DA96450F60D8D66 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = DC0F75865A72843A7CC5E513 /* GoogleService-Info.plist */; };
+		6DBDE3803593ECAB1AD36913 /* TutorialLessons.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3D344DF3D50EDF92D493AE /* TutorialLessons.swift */; };
+		6F50001A38608711C29FCA28 /* CandyUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16FF838B9303AC65236DDCCA /* CandyUI.swift */; };
 		72C208A5FF0D9F923D532AC6 /* AchievementManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C8B98F1534C790A14FE761E /* AchievementManager.swift */; };
 		74CF13F1F8B74B53A94F813C /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBE6D38D13F0C2C1F091D03B /* AnalyticsManager.swift */; };
 		752B24006740E5B7B62744A5 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18E895F6DF338D02839E2BF /* MenuView.swift */; };
 		7834151F8ED8131DB160BF90 /* CoinManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED42FD62CFADAAFD00F55DF3 /* CoinManager.swift */; };
+		788DCC4C723C0B4AE50A09AD /* SavedGameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80CE46A47AC2A5548DB3A72A /* SavedGameStore.swift */; };
 		7ADBB6EAE769FA1ED250ED1A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E4B34606C9F107E759C97C6 /* SettingsView.swift */; };
+		7F483E2B526B08B7E03A67E0 /* ReviewPromptManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119C3D166F54AD84A0A49128 /* ReviewPromptManager.swift */; };
 		81C4B52D66B2839011324B6F /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E2C122D0174C135707364E /* AchievementsView.swift */; };
 		865E171320EF18564FA52580 /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4622D61C74A621F8FA0872F /* GameViewModel.swift */; };
 		8B8547D7C7087239C602A9A4 /* GridPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E080DFA663D3EDCC037B192 /* GridPosition.swift */; };
 		8F66F8CB5D7576F5DAAAB683 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 719A213C926193F0106142A7 /* OnboardingView.swift */; };
+		8F6D921B360DC4E7145E6F53 /* StatusOverlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACD2F191CCAE41EE234E711D /* StatusOverlays.swift */; };
+		926BE09FA51C9AA270EE4C58 /* DailyMission.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32496DE88D6A6E32CCE9FC0 /* DailyMission.swift */; };
 		9A1A3ECD7E2C1F3FBC5C8CCA /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 5A547CDAF2AB744276325F8D /* GoogleMobileAds */; };
 		9BDD592D2DDEF0D0D52F5461 /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46844794FCD929AB7F973184 /* Piece.swift */; };
 		9C11C0EBA703BD31462D105F /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60E40AA8213878C44047FB5A /* HapticManager.swift */; };
 		9ECEACB349255265707355EC /* BlastResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E516E8BC9128118BF11F630 /* BlastResolver.swift */; };
+		A152DCC45EF8833D3D48AB47 /* AppStoreLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E859E54DC1B8A27F55C641A /* AppStoreLinks.swift */; };
 		B51538869B8370A2CD456713 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 11D887B5AE0640E0383901BA /* AVFoundation.framework */; };
 		B851D9D48808B2B55376E186 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 950656D6DFC2E78E167B5511 /* StatsView.swift */; };
-		B96AC12A436D355B4911D1D2 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 889188E2F3FEE4078BAE72E0 /* FirebaseAnalytics */; };
+		B96AC12A436D355B4911D1D2 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 3DC0F9FE3E27B4B073AC40B4 /* GoogleUserMessagingPlatform */; };
 		BED56BCD6E45F63FB22F2A4C /* StackAndBlastApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EE0CB6625F3CB967A088826 /* StackAndBlastApp.swift */; };
 		BFD87F79964BC83984AE5725 /* StreakManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A44657F5C04A49BDBDC5318 /* StreakManager.swift */; };
 		C088692C457E2FE58DEB060B /* GameKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E0F760C81FBEDB8604C14BA /* GameKit.framework */; };
 		C13C96DEC4CAFA1AE4EC7C85 /* Block.swift in Sources */ = {isa = PBXBuildFile; fileRef = A900B4DADFC0A78696343DDB /* Block.swift */; };
 		D05433F3BA7BEF3E9A834945 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E041E31ABA6640BB69424E1 /* SpriteKit.framework */; };
+		D0C5C0EFBEF805C5B6C622E3 /* DailyChallengeDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2485655769973E91799B5AA /* DailyChallengeDate.swift */; };
 		D1125AC5FC22790363B29439 /* PieceGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62327C330D30E51A4A3090C2 /* PieceGenerator.swift */; };
+		D43BA123A7B0AB8D520BB8E5 /* GameMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 460D09618CC27C6E4C3740E2 /* GameMode.swift */; };
 		D83FE6EA0F54360640D2E01E /* AdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9004A7DF9DBCD18E17E1D3C6 /* AdManager.swift */; };
 		D93785190AFCFB7966E1F688 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F98B45465F8556B9B99E8285 /* StoreKit.framework */; };
 		D9A8271CB3389FF7A684073D /* CoreHaptics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D99EFBCD94DFC012B5E70FBA /* CoreHaptics.framework */; };
@@ -63,30 +70,25 @@
 		DF6A08FBD68FBECE65285C5B /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDAEEA966180CE3AF299ABBE /* NetworkMonitor.swift */; };
 		E247F321403DBBC171E44FEA /* GameConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = E655E6759769F9FD4E92B1BC /* GameConstants.swift */; };
 		E4232C5187B25B37035CFAC8 /* BlockColor+Accessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3038A55103F21E16501C242A /* BlockColor+Accessibility.swift */; };
+		E79919EE2E4E88F4D23C7507 /* CandyTextures.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBC531E8770C77BCBF0EBC2A /* CandyTextures.swift */; };
+		EB4B8A367D3292FBC692B866 /* AdPacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4E357E95271487E5849046 /* AdPacing.swift */; };
 		EE9DEB24BF2C18D595A5F18C /* SkinManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA0A61077F854214A7697C6 /* SkinManager.swift */; };
 		EEA9F18F232A7244EDFCF1B2 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A785F282A852AD9E764699E /* GameState.swift */; };
 		EF94B0913B654083332A771A /* LeaderboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D701CD40CA0CA21B6CF5E9AF /* LeaderboardManager.swift */; };
 		EFF71C19D14249A8A0D93BA3 /* DailyRewardPopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5254FC611E6AB9E8FCBFEEF4 /* DailyRewardPopupView.swift */; };
+		F39F994824C690B5A147360A /* ReminderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B53CFEDC762245AA19EF244F /* ReminderManager.swift */; };
 		F77F3895380A167907B62727 /* GameEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35410307CB0485E379F242BC /* GameEngine.swift */; };
 		FC330F6E167AD7109DEAAD08 /* ShareScoreCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F2BB2B0939AB4905980F02 /* ShareScoreCardView.swift */; };
-		0270B5BA0B4A36C67D00B6EA /* CandyUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E399175467CDFA8F1D27848 /* CandyUI.swift */; };
-		92F4C61FC06852795FF4A6A4 /* CandyTextures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4731B6EA9293F47AB314512D /* CandyTextures.swift */; };
-		C42FC35214E8804A2D141F17 /* ReviewPromptManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7698FA43EC89CD57A07674 /* ReviewPromptManager.swift */; };
-		EF1AFC0A29E815205184B71D /* AppStoreLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37792A8BCE2501FE7B5277AD /* AppStoreLinks.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		711CBE9F2B31AF8945A41E3D /* DailyMissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyMissionsView.swift; sourceTree = "<group>"; };
-		0474B63DA41EF6022092C4B9 /* MissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionManager.swift; sourceTree = "<group>"; };
-		F621B821F0A0D69014D7BC16 /* DailyChallengeShare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallengeShare.swift; sourceTree = "<group>"; };
-		ECBB7485E9AD45DE129A3B5B /* DailyMission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyMission.swift; sourceTree = "<group>"; };
-		1C11A42E1490FD9312A534E6 /* GameMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameMode.swift; sourceTree = "<group>"; };
-		8569D01AE4AB814041C4988A /* TutorialLessons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialLessons.swift; sourceTree = "<group>"; };
-		EC2B6645174396711C8FDA7C /* DailyChallengeDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallengeDate.swift; sourceTree = "<group>"; };
 		0E4B34606C9F107E759C97C6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		119C3D166F54AD84A0A49128 /* ReviewPromptManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPromptManager.swift; sourceTree = "<group>"; };
 		11D887B5AE0640E0383901BA /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		13A4414DB770DA4814BF15BB /* PowerUpType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerUpType.swift; sourceTree = "<group>"; };
+		16FF838B9303AC65236DDCCA /* CandyUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandyUI.swift; sourceTree = "<group>"; };
 		17D04EC19ABF23F549DC241B /* AppTrackingTransparency.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppTrackingTransparency.framework; path = System/Library/Frameworks/AppTrackingTransparency.framework; sourceTree = SDKROOT; };
+		1A022391280D61D238FC6A66 /* DailyChallengeShare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallengeShare.swift; sourceTree = "<group>"; };
 		1E06AF75DD5A0940662C3210 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
 		20DF822985854CD79D4F7FF3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		287551890F36D3D3784D148B /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
@@ -94,14 +96,17 @@
 		3038A55103F21E16501C242A /* BlockColor+Accessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BlockColor+Accessibility.swift"; sourceTree = "<group>"; };
 		34F4F98851E91ABEFDD49E69 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		35410307CB0485E379F242BC /* GameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngine.swift; sourceTree = "<group>"; };
+		35B58E78C4451833BE063D46 /* PurchaseHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseHistory.swift; sourceTree = "<group>"; };
+		36E4018A7EB79C08FE43929E /* PowerUpInventory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerUpInventory.swift; sourceTree = "<group>"; };
 		3A44657F5C04A49BDBDC5318 /* StreakManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakManager.swift; sourceTree = "<group>"; };
 		3E041E31ABA6640BB69424E1 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
+		460D09618CC27C6E4C3740E2 /* GameMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameMode.swift; sourceTree = "<group>"; };
 		46844794FCD929AB7F973184 /* Piece.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Piece.swift; sourceTree = "<group>"; };
 		47575FCA3D5A3FB0FF1CA4FF /* BlockColor+UIColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BlockColor+UIColor.swift"; sourceTree = "<group>"; };
 		4A0BF26E84A3E7295B8092D1 /* StatsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsManager.swift; sourceTree = "<group>"; };
 		5254FC611E6AB9E8FCBFEEF4 /* DailyRewardPopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyRewardPopupView.swift; sourceTree = "<group>"; };
-		55EB89AB28E413B58A0E8264 /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
 		5984C42DCDD80F769923B18F /* Color+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Theme.swift"; sourceTree = "<group>"; };
+		5C4E357E95271487E5849046 /* AdPacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdPacing.swift; sourceTree = "<group>"; };
 		60E40AA8213878C44047FB5A /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
 		62327C330D30E51A4A3090C2 /* PieceGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieceGenerator.swift; sourceTree = "<group>"; };
 		696D58F30639E0747C85E5A6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -109,7 +114,9 @@
 		719A213C926193F0106142A7 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		7A785F282A852AD9E764699E /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
 		7B7D68A8F55BBCA34CC02990 /* SkinPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkinPickerView.swift; sourceTree = "<group>"; };
+		7E859E54DC1B8A27F55C641A /* AppStoreLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreLinks.swift; sourceTree = "<group>"; };
 		80C54DC31EC0EDB650B8FEA5 /* ScoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreManager.swift; sourceTree = "<group>"; };
+		80CE46A47AC2A5548DB3A72A /* SavedGameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedGameStore.swift; sourceTree = "<group>"; };
 		8191F237D5EADE60FD9E2953 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
 		8727B3C8A84B811BBEC39089 /* SettingsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsManager.swift; sourceTree = "<group>"; };
 		8C8B98F1534C790A14FE761E /* AchievementManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementManager.swift; sourceTree = "<group>"; };
@@ -120,11 +127,18 @@
 		A3E2C122D0174C135707364E /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
 		A900B4DADFC0A78696343DDB /* Block.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Block.swift; sourceTree = "<group>"; };
 		AA06D0D73848C9E78D9550C9 /* StackAndBlast.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StackAndBlast.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ACD2F191CCAE41EE234E711D /* StatusOverlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusOverlays.swift; sourceTree = "<group>"; };
+		AD3D344DF3D50EDF92D493AE /* TutorialLessons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialLessons.swift; sourceTree = "<group>"; };
 		B0DA143612035E002056B863 /* DailyChallengeRewardManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallengeRewardManager.swift; sourceTree = "<group>"; };
 		B18E895F6DF338D02839E2BF /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
+		B2485655769973E91799B5AA /* DailyChallengeDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyChallengeDate.swift; sourceTree = "<group>"; };
+		B32496DE88D6A6E32CCE9FC0 /* DailyMission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyMission.swift; sourceTree = "<group>"; };
 		B3F2BB2B0939AB4905980F02 /* ShareScoreCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareScoreCardView.swift; sourceTree = "<group>"; };
-		BEAD0F332D2157A78EAB3A9D /* StoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreView.swift; sourceTree = "<group>"; };
+		B53CFEDC762245AA19EF244F /* ReminderManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderManager.swift; sourceTree = "<group>"; };
+		B77714AD8EC839C90F39F2A5 /* MissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionManager.swift; sourceTree = "<group>"; };
+		BBC531E8770C77BCBF0EBC2A /* CandyTextures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandyTextures.swift; sourceTree = "<group>"; };
 		C177F1794EA045DC89D21328 /* BlastEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlastEvent.swift; sourceTree = "<group>"; };
+		C2A74D1E8D25BF6B4763448B /* DailyMissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyMissionsView.swift; sourceTree = "<group>"; };
 		CBE6D38D13F0C2C1F091D03B /* AnalyticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsManager.swift; sourceTree = "<group>"; };
 		CDAEEA966180CE3AF299ABBE /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
 		CDD5466C591FCD437983192F /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
@@ -140,10 +154,7 @@
 		ED42FD62CFADAAFD00F55DF3 /* CoinManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinManager.swift; sourceTree = "<group>"; };
 		F3F2C921DEC6745D5B879C3B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F98B45465F8556B9B99E8285 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
-		4E399175467CDFA8F1D27848 /* CandyUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandyUI.swift; sourceTree = "<group>"; };
-		4731B6EA9293F47AB314512D /* CandyTextures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandyTextures.swift; sourceTree = "<group>"; };
-		7D7698FA43EC89CD57A07674 /* ReviewPromptManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPromptManager.swift; sourceTree = "<group>"; };
-		37792A8BCE2501FE7B5277AD /* AppStoreLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreLinks.swift; sourceTree = "<group>"; };
+		FDFEA0A60D3784E06F181550 /* BoosterStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoosterStyle.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -158,7 +169,8 @@
 				B51538869B8370A2CD456713 /* AVFoundation.framework in Frameworks */,
 				D9A8271CB3389FF7A684073D /* CoreHaptics.framework in Frameworks */,
 				9A1A3ECD7E2C1F3FBC5C8CCA /* GoogleMobileAds in Frameworks */,
-				B96AC12A436D355B4911D1D2 /* FirebaseAnalytics in Frameworks */,
+				B96AC12A436D355B4911D1D2 /* GoogleUserMessagingPlatform in Frameworks */,
+				0299F9AE2BC32A0C6F44BCE5 /* FirebaseAnalytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -169,6 +181,7 @@
 			isa = PBXGroup;
 			children = (
 				AF17B56CEC9BC46C891E81D9 /* Achievements */,
+				B843A2E82837297DA5FD3348 /* Components */,
 				1F1726C2C690F40BE3A4A499 /* DailyReward */,
 				BC87EBF728465A73A5255A48 /* Game */,
 				3ACB886ECD2AD0ECEA1A1F54 /* GameOver */,
@@ -178,7 +191,6 @@
 				D36AA3D8299524E88500BD35 /* Share */,
 				DE1BA1B0EDD7558CE842E51E /* Stats */,
 				AE369CE756669C5A15B75F3B /* Store */,
-				C0FB89D5A3635A5E12C05D59 /* Components */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -195,19 +207,21 @@
 		1E30625318DD9CB907582D19 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				F621B821F0A0D69014D7BC16 /* DailyChallengeShare.swift */,
-				ECBB7485E9AD45DE129A3B5B /* DailyMission.swift */,
-				1C11A42E1490FD9312A534E6 /* GameMode.swift */,
-				EC2B6645174396711C8FDA7C /* DailyChallengeDate.swift */,
+				5C4E357E95271487E5849046 /* AdPacing.swift */,
+				7E859E54DC1B8A27F55C641A /* AppStoreLinks.swift */,
 				C177F1794EA045DC89D21328 /* BlastEvent.swift */,
 				A900B4DADFC0A78696343DDB /* Block.swift */,
+				B2485655769973E91799B5AA /* DailyChallengeDate.swift */,
+				1A022391280D61D238FC6A66 /* DailyChallengeShare.swift */,
+				B32496DE88D6A6E32CCE9FC0 /* DailyMission.swift */,
 				E655E6759769F9FD4E92B1BC /* GameConstants.swift */,
+				460D09618CC27C6E4C3740E2 /* GameMode.swift */,
 				7A785F282A852AD9E764699E /* GameState.swift */,
 				8E080DFA663D3EDCC037B192 /* GridPosition.swift */,
 				46844794FCD929AB7F973184 /* Piece.swift */,
 				D2B75ECC7A71F4C7AE9112DC /* PieceDefinitions.swift */,
+				36E4018A7EB79C08FE43929E /* PowerUpInventory.swift */,
 				13A4414DB770DA4814BF15BB /* PowerUpType.swift */,
-				37792A8BCE2501FE7B5277AD /* AppStoreLinks.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -215,7 +229,7 @@
 		1F1726C2C690F40BE3A4A499 /* DailyReward */ = {
 			isa = PBXGroup;
 			children = (
-				711CBE9F2B31AF8945A41E3D /* DailyMissionsView.swift */,
+				C2A74D1E8D25BF6B4763448B /* DailyMissionsView.swift */,
 				5254FC611E6AB9E8FCBFEEF4 /* DailyRewardPopupView.swift */,
 			);
 			path = DailyReward;
@@ -255,10 +269,10 @@
 		4B5AF05769FB0298EE3DBB8F /* Engine */ = {
 			isa = PBXGroup;
 			children = (
-				8569D01AE4AB814041C4988A /* TutorialLessons.swift */,
 				6E516E8BC9128118BF11F630 /* BlastResolver.swift */,
 				35410307CB0485E379F242BC /* GameEngine.swift */,
 				62327C330D30E51A4A3090C2 /* PieceGenerator.swift */,
+				AD3D344DF3D50EDF92D493AE /* TutorialLessons.swift */,
 			);
 			path = Engine;
 			sourceTree = "<group>";
@@ -302,7 +316,6 @@
 		96740C7DEC2F50E8DC1158CF /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				0474B63DA41EF6022092C4B9 /* MissionManager.swift */,
 				8C8B98F1534C790A14FE761E /* AchievementManager.swift */,
 				9004A7DF9DBCD18E17E1D3C6 /* AdManager.swift */,
 				CBE6D38D13F0C2C1F091D03B /* AnalyticsManager.swift */,
@@ -311,14 +324,17 @@
 				B0DA143612035E002056B863 /* DailyChallengeRewardManager.swift */,
 				60E40AA8213878C44047FB5A /* HapticManager.swift */,
 				D701CD40CA0CA21B6CF5E9AF /* LeaderboardManager.swift */,
+				B77714AD8EC839C90F39F2A5 /* MissionManager.swift */,
 				CDAEEA966180CE3AF299ABBE /* NetworkMonitor.swift */,
+				35B58E78C4451833BE063D46 /* PurchaseHistory.swift */,
+				B53CFEDC762245AA19EF244F /* ReminderManager.swift */,
+				119C3D166F54AD84A0A49128 /* ReviewPromptManager.swift */,
+				80CE46A47AC2A5548DB3A72A /* SavedGameStore.swift */,
 				80C54DC31EC0EDB650B8FEA5 /* ScoreManager.swift */,
 				8727B3C8A84B811BBEC39089 /* SettingsManager.swift */,
 				DEA0A61077F854214A7697C6 /* SkinManager.swift */,
 				4A0BF26E84A3E7295B8092D1 /* StatsManager.swift */,
-				55EB89AB28E413B58A0E8264 /* StoreManager.swift */,
 				3A44657F5C04A49BDBDC5318 /* StreakManager.swift */,
-				7D7698FA43EC89CD57A07674 /* ReviewPromptManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -326,7 +342,6 @@
 		AE369CE756669C5A15B75F3B /* Store */ = {
 			isa = PBXGroup;
 			children = (
-				BEAD0F332D2157A78EAB3A9D /* StoreView.swift */,
 			);
 			path = Store;
 			sourceTree = "<group>";
@@ -347,6 +362,16 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		B843A2E82837297DA5FD3348 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				FDFEA0A60D3784E06F181550 /* BoosterStyle.swift */,
+				16FF838B9303AC65236DDCCA /* CandyUI.swift */,
+				ACD2F191CCAE41EE234E711D /* StatusOverlays.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		BB3181D54C2DC477C4B96BD4 /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
@@ -360,9 +385,9 @@
 		BC87EBF728465A73A5255A48 /* Game */ = {
 			isa = PBXGroup;
 			children = (
+				BBC531E8770C77BCBF0EBC2A /* CandyTextures.swift */,
 				8191F237D5EADE60FD9E2953 /* GameScene.swift */,
 				1E06AF75DD5A0940662C3210 /* GameView.swift */,
-				4731B6EA9293F47AB314512D /* CandyTextures.swift */,
 			);
 			path = Game;
 			sourceTree = "<group>";
@@ -407,14 +432,6 @@
 			path = Menu;
 			sourceTree = "<group>";
 		};
-		C0FB89D5A3635A5E12C05D59 /* Components */ = {
-			isa = PBXGroup;
-			children = (
-				4E399175467CDFA8F1D27848 /* CandyUI.swift */,
-			);
-			path = Components;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -433,6 +450,7 @@
 			name = StackAndBlast;
 			packageProductDependencies = (
 				5A547CDAF2AB744276325F8D /* GoogleMobileAds */,
+				3DC0F9FE3E27B4B073AC40B4 /* GoogleUserMessagingPlatform */,
 				889188E2F3FEE4078BAE72E0 /* FirebaseAnalytics */,
 			);
 			productName = StackAndBlast;
@@ -447,9 +465,13 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1661FD8D3C1DCCDBDCC4CEBF = {
+						DevelopmentTeam = 8NKQAWBSBB;
+					};
+				};
 			};
 			buildConfigurationList = 78E5A3C6B7D3723B5247A8E8 /* Build configuration list for PBXProject "StackAndBlast" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -460,9 +482,11 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				D695B2502DF232032C695092 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				EE497BB5BB799A0FA951B1AF /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
 				C347E8F05BDFB3E7C61318FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
+			productRefGroup = B7FBF46E9D7989B34A0F81D6 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -489,30 +513,33 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4785575518ECB2F7417759D5 /* DailyMissionsView.swift in Sources */,
-				CA22372978FB45C8FA806D16 /* MissionManager.swift in Sources */,
-				3FB5FE063FC8EBDAACA4A45E /* DailyChallengeShare.swift in Sources */,
-				7A9AF34EDF49A564AC021F45 /* DailyMission.swift in Sources */,
-				E67EB26D42CF10CE0F0D4FF0 /* GameMode.swift in Sources */,
-				1AA1B76B021B435403FCC662 /* TutorialLessons.swift in Sources */,
-				956B8BF9CEFB0A20E9A79784 /* DailyChallengeDate.swift in Sources */,
 				72C208A5FF0D9F923D532AC6 /* AchievementManager.swift in Sources */,
 				81C4B52D66B2839011324B6F /* AchievementsView.swift in Sources */,
 				D83FE6EA0F54360640D2E01E /* AdManager.swift in Sources */,
+				EB4B8A367D3292FBC692B866 /* AdPacing.swift in Sources */,
 				74CF13F1F8B74B53A94F813C /* AnalyticsManager.swift in Sources */,
+				A152DCC45EF8833D3D48AB47 /* AppStoreLinks.swift in Sources */,
 				56198142E3F158F14D38E7A8 /* AudioManager.swift in Sources */,
 				42BFC259306B7ECAE2FA0020 /* BlastEvent.swift in Sources */,
 				9ECEACB349255265707355EC /* BlastResolver.swift in Sources */,
 				C13C96DEC4CAFA1AE4EC7C85 /* Block.swift in Sources */,
 				E4232C5187B25B37035CFAC8 /* BlockColor+Accessibility.swift in Sources */,
 				51E25C7F60ED892D6B7DAA2F /* BlockColor+UIColor.swift in Sources */,
+				020BBB848657F7D092E85408 /* BoosterStyle.swift in Sources */,
+				E79919EE2E4E88F4D23C7507 /* CandyTextures.swift in Sources */,
+				6F50001A38608711C29FCA28 /* CandyUI.swift in Sources */,
 				7834151F8ED8131DB160BF90 /* CoinManager.swift in Sources */,
 				2E34CA91FABBDE69F783B63B /* Color+Theme.swift in Sources */,
 				4247F864382BB0C75FA7791B /* ContentView.swift in Sources */,
+				D0C5C0EFBEF805C5B6C622E3 /* DailyChallengeDate.swift in Sources */,
 				0B1B80D97E4DDF7AC293AA68 /* DailyChallengeRewardManager.swift in Sources */,
+				44B8301CA361CAE5B4F4FCD9 /* DailyChallengeShare.swift in Sources */,
+				926BE09FA51C9AA270EE4C58 /* DailyMission.swift in Sources */,
+				1FF3AB1C162E66A215A6A678 /* DailyMissionsView.swift in Sources */,
 				EFF71C19D14249A8A0D93BA3 /* DailyRewardPopupView.swift in Sources */,
 				E247F321403DBBC171E44FEA /* GameConstants.swift in Sources */,
 				F77F3895380A167907B62727 /* GameEngine.swift in Sources */,
+				D43BA123A7B0AB8D520BB8E5 /* GameMode.swift in Sources */,
 				318D75F19D5DE21DA81E1AEC /* GameOverView.swift in Sources */,
 				0512834E573C6A359665D939 /* GameScene.swift in Sources */,
 				EEA9F18F232A7244EDFCF1B2 /* GameState.swift in Sources */,
@@ -522,12 +549,18 @@
 				9C11C0EBA703BD31462D105F /* HapticManager.swift in Sources */,
 				EF94B0913B654083332A771A /* LeaderboardManager.swift in Sources */,
 				752B24006740E5B7B62744A5 /* MenuView.swift in Sources */,
+				08E027C7676E3F585CEEA81B /* MissionManager.swift in Sources */,
 				DF6A08FBD68FBECE65285C5B /* NetworkMonitor.swift in Sources */,
 				8F66F8CB5D7576F5DAAAB683 /* OnboardingView.swift in Sources */,
 				9BDD592D2DDEF0D0D52F5461 /* Piece.swift in Sources */,
 				DC3E06C4BFBA187AAA962B0F /* PieceDefinitions.swift in Sources */,
 				D1125AC5FC22790363B29439 /* PieceGenerator.swift in Sources */,
+				0B08A89699B8C26C68ABC66E /* PowerUpInventory.swift in Sources */,
 				3B195C6E5827CE53060CAFCA /* PowerUpType.swift in Sources */,
+				216D601FD65637C050E7955D /* PurchaseHistory.swift in Sources */,
+				F39F994824C690B5A147360A /* ReminderManager.swift in Sources */,
+				7F483E2B526B08B7E03A67E0 /* ReviewPromptManager.swift in Sources */,
+				788DCC4C723C0B4AE50A09AD /* SavedGameStore.swift in Sources */,
 				54BC0DC78619F601FA7549E5 /* ScoreManager.swift in Sources */,
 				3B54C1AFB6D5E18BE7AF2C64 /* SettingsManager.swift in Sources */,
 				7ADBB6EAE769FA1ED250ED1A /* SettingsView.swift in Sources */,
@@ -537,13 +570,9 @@
 				BED56BCD6E45F63FB22F2A4C /* StackAndBlastApp.swift in Sources */,
 				44B0921EC3A088BD0DF0C101 /* StatsManager.swift in Sources */,
 				B851D9D48808B2B55376E186 /* StatsView.swift in Sources */,
-				2C8FF7169319195198C9AA5B /* StoreManager.swift in Sources */,
-				26FA53B575CE9285435E2EF7 /* StoreView.swift in Sources */,
+				8F6D921B360DC4E7145E6F53 /* StatusOverlays.swift in Sources */,
 				BFD87F79964BC83984AE5725 /* StreakManager.swift in Sources */,
-				0270B5BA0B4A36C67D00B6EA /* CandyUI.swift in Sources */,
-				92F4C61FC06852795FF4A6A4 /* CandyTextures.swift in Sources */,
-				C42FC35214E8804A2D141F17 /* ReviewPromptManager.swift in Sources */,
-				EF1AFC0A29E815205184B71D /* AppStoreLinks.swift in Sources */,
+				6DBDE3803593ECAB1AD36913 /* TutorialLessons.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -621,14 +650,14 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = StackAndBlast/StackAndBlast.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 8NKQAWBSBB;
 				INFOPLIST_FILE = StackAndBlast/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.piotrgebski.StackAndBlast;
 				PRODUCT_NAME = "Stack & Blast";
 				SDKROOT = iphoneos;
@@ -645,14 +674,14 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = StackAndBlast/StackAndBlast.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 8NKQAWBSBB;
 				INFOPLIST_FILE = StackAndBlast/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.piotrgebski.StackAndBlast;
 				PRODUCT_NAME = "Stack & Blast";
 				SDKROOT = iphoneos;
@@ -756,12 +785,25 @@
 			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 11.2.0;
+				minimumVersion = 13.13.0;
+			};
+		};
+		EE497BB5BB799A0FA951B1AF /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		3DC0F9FE3E27B4B073AC40B4 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EE497BB5BB799A0FA951B1AF /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
+			productName = GoogleUserMessagingPlatform;
+		};
 		5A547CDAF2AB744276325F8D /* GoogleMobileAds */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D695B2502DF232032C695092 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;

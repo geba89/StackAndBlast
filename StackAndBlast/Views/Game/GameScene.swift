@@ -1,6 +1,6 @@
 import SpriteKit
 
-/// The SpriteKit scene that renders the 9×9 grid, blocks, and blast animations.
+/// The SpriteKit scene that renders the grid, blocks, and blast animations.
 final class GameScene: SKScene {
 
     // MARK: - Constants
@@ -46,7 +46,7 @@ final class GameScene: SKScene {
     private var blocksNode = SKNode()
 
     /// Active block nodes keyed by Block UUID for O(1) lookup.
-    private var blockNodes: [UUID: SKShapeNode] = [:]
+    private var blockNodes: [UUID: SKSpriteNode] = [:]
 
     /// Layer for the piece tray at the bottom of the screen.
     private var trayNode = SKNode()
@@ -71,7 +71,7 @@ final class GameScene: SKScene {
     private var draggedPieceNode: SKNode?
 
     /// Ghost preview nodes showing where the piece will land on the grid.
-    private var ghostNodes: [SKShapeNode] = []
+    private var ghostNodes: [SKNode] = []
 
     /// The current grid position the dragged piece snaps to.
     private var currentHoverPosition: GridPosition?
@@ -184,6 +184,7 @@ final class GameScene: SKScene {
 
         // Collect all blocks currently in the new grid
         var newBlockIDs = Set<UUID>()
+        var addedNodes: [SKSpriteNode] = []
 
         // Walk the grid we were given (not GameConstants.gridSize), so a grid of
         // another size can never index out of range
@@ -200,12 +201,21 @@ final class GameScene: SKScene {
                         existingNode.position = targetPosition
                     }
                 } else {
-                    // New block — create a node (with power-up if present)
-                    let node = createBlockNode(color: block.color, powerUp: block.powerUp)
+                    let node = createBlockNode(color: block.color)
+                    addedNodes.append(node)
                     node.position = targetPosition
                     blocksNode.addChild(node)
                     blockNodes[block.id] = node
                 }
+            }
+        }
+
+        // A piece that was just dropped lands with a little squash. (Many new blocks at
+        // once is a board being set up: no animation.)
+        if addedNodes.count <= 5 {
+            for node in addedNodes {
+                node.setScale(1.12)
+                node.run(.sequence([.scale(to: 0.94, duration: 0.07), .scale(to: 1.0, duration: 0.08)]))
             }
         }
 
@@ -256,16 +266,14 @@ final class GameScene: SKScene {
                 let inset: CGFloat = 1.0
                 let blockSize = CGSize(width: miniCellSize - inset * 2, height: miniCellSize - inset * 2)
                 let miniRadius = max(3, (miniCellSize * 0.2).rounded())
-                let blockNode = SKShapeNode(rectOf: blockSize, cornerRadius: miniRadius)
+                let color = piece.isPowerUp ? CandyPalette.powerUpGold : SkinManager.shared.colorForBlock(piece.color)
+                let blockNode = SKSpriteNode(
+                    texture: CandyTextures.block(color: color, size: blockSize, cornerRadius: miniRadius),
+                    size: blockSize)
                 blockNode.position = CGPoint(x: x, y: y)
-                blockNode.fillColor = .white // shows the candy texture's own colors
-                blockNode.strokeColor = .clear
 
                 if let powerUp = piece.powerUp {
                     // Power-up pieces are golden candy with a pulsing icon
-                    blockNode.fillTexture = CandyTextures.block(color: CandyPalette.powerUpGold,
-                                                                size: blockSize, cornerRadius: miniRadius)
-
                     let label = SKLabelNode(text: powerUp.symbol)
                     label.fontSize = blockSize.width * 0.6
                     label.fontColor = .white
@@ -280,9 +288,6 @@ final class GameScene: SKScene {
                     ])
                     blockNode.run(SKAction.repeatForever(pulse))
                 } else {
-                    blockNode.fillTexture = CandyTextures.block(color: SkinManager.shared.colorForBlock(piece.color),
-                                                                size: blockSize, cornerRadius: miniRadius)
-
                     // Colorblind symbol in tray pieces
                     if SettingsManager.shared.isColorblindMode {
                         let label = SKLabelNode(text: piece.color.colorblindSymbol)
@@ -310,168 +315,78 @@ final class GameScene: SKScene {
 
     // MARK: - Block Node Factory
 
-    /// Create a rounded-rectangle block node with skinned colors and colorblind symbols.
-    private func createBlockNode(color: BlockColor, powerUp: PowerUpType? = nil) -> SKShapeNode {
-        let inset: CGFloat = 1.5 // gap between blocks
-        let bSize = CGSize(width: cellSize - inset * 2, height: cellSize - inset * 2)
+    /// Create a glossy candy block in the skin's color, with its colorblind symbol if enabled.
+    /// A sprite with a texture drawn once per color and size: SpriteKit draws all of them in a
+    /// few batches, and (unlike a shape) it can flash white.
+    private func createBlockNode(color: BlockColor) -> SKSpriteNode {
+        let node = SKSpriteNode(
+            texture: CandyTextures.block(color: SkinManager.shared.colorForBlock(color),
+                                         size: blockSize, cornerRadius: blockCornerRadius),
+            size: blockSize)
 
-        let node = SKShapeNode(rectOf: bSize, cornerRadius: blockCornerRadius)
-        // Glossy candy block in the skin's color: a texture drawn once per color and
-        // size (see CandyTextures). A white fill shows the texture's own colors.
-        node.fillColor = .white
-        node.fillTexture = CandyTextures.block(color: SkinManager.shared.colorForBlock(color),
-                                               size: bSize, cornerRadius: blockCornerRadius)
-        node.strokeColor = .clear // animated skins light up the outline themselves
-        node.lineWidth = 1.0
-
-        // Colorblind symbol overlay
         if SettingsManager.shared.isColorblindMode {
             let label = SKLabelNode(text: color.colorblindSymbol)
-            label.fontSize = bSize.width * 0.5
+            label.fontSize = blockSize.width * 0.5
             label.fontName = "HelveticaNeue-Bold"
             label.fontColor = .white
             label.verticalAlignmentMode = .center
             label.horizontalAlignmentMode = .center
             label.zPosition = 1
-            label.name = "colorblind_symbol"
             node.addChild(label)
         }
 
-        // Power-up icon overlay with pulsing animation
-        if let pu = powerUp {
-            let puLabel = SKLabelNode(text: pu.symbol)
-            puLabel.fontSize = bSize.width * 0.55
-            puLabel.fontColor = .white
-            puLabel.verticalAlignmentMode = .center
-            puLabel.horizontalAlignmentMode = .center
-            puLabel.zPosition = 2
-            puLabel.name = "powerup_icon"
-            node.addChild(puLabel)
-
-            // Pulsing glow effect
-            let pulse = SKAction.sequence([
-                SKAction.scale(to: 1.2, duration: 0.5),
-                SKAction.scale(to: 0.9, duration: 0.5)
-            ])
-            puLabel.run(SKAction.repeatForever(pulse))
+        if let animation = SkinManager.shared.activeSkin.animationType {
+            addSkinAnimation(animation, to: node, color: color)
         }
-
-        // Animated skin effects
-        if let animationType = SkinManager.shared.activeSkin.animationType {
-            applySkinAnimation(to: node, blockColor: color, type: animationType)
-        }
-
         return node
     }
 
-    /// Apply a continuous animation effect to a block node for animated skins.
-    /// Block fillColor is NEVER modified — colors stay fully identifiable.
-    /// Animations use overlay child nodes, stroke effects, and the scene-level
-    /// ambient particles for visual interest.
-    private func applySkinAnimation(to node: SKShapeNode, blockColor: BlockColor, type: SkinAnimationType) {
-        let darkColor = SkinManager.shared.darkColorForBlock(blockColor)
-        var dHue: CGFloat = 0, dSat: CGFloat = 0, dBri: CGFloat = 0, dAlpha: CGFloat = 0
-        darkColor.getHue(&dHue, saturation: &dSat, brightness: &dBri, alpha: &dAlpha)
+    /// A block on the board (the cell minus a small gap).
+    private var blockSize: CGSize { CGSize(width: cellSize - 3, height: cellSize - 3) }
 
-        let phaseOffset = CGFloat.random(in: 0...(.pi * 2))
-        let inset: CGFloat = 1.5
-        let bSize = CGSize(width: cellSize - inset * 2, height: cellSize - inset * 2)
+    /// The living light on blocks of animated skins: one overlay sprite whose transparency or
+    /// tint changes. The block's own color never changes, so colors stay easy to tell apart.
+    private func addSkinAnimation(_ type: SkinAnimationType, to node: SKSpriteNode, color: BlockColor) {
+        let isOutline = type == .neonPulse
+        let overlay = SKSpriteNode(
+            texture: isOutline ? CandyTextures.outline(size: blockSize, cornerRadius: blockCornerRadius)
+                               : CandyTextures.film(size: blockSize, cornerRadius: blockCornerRadius),
+            size: blockSize)
+        overlay.colorBlendFactor = 1
+        overlay.blendMode = .add
+        overlay.zPosition = 2
+        node.addChild(overlay)
 
+        let animation: SKAction
         switch type {
         case .shimmer:
-            // Icy glint: a white overlay that fades in/out periodically + stroke glow
-            let glint = SKShapeNode(rectOf: CGSize(width: bSize.width - 4, height: bSize.height - 4), cornerRadius: blockCornerRadius - 1)
-            glint.fillColor = UIColor.white.withAlphaComponent(0)
-            glint.strokeColor = .clear
-            glint.zPosition = 2
-            glint.name = "skinOverlay"
-            node.addChild(glint)
-
-            let duration: TimeInterval = 2.0
-            let anim = SKAction.customAction(withDuration: duration) { [weak glint] node, elapsed in
-                guard let shape = node as? SKShapeNode, let glint = glint else { return }
-                let t = (elapsed / CGFloat(duration)) * .pi * 2 + phaseOffset
-                // Glint overlay: peaks at 0.18 alpha, then fades
-                let glintAlpha = max(0, 0.18 * sin(t))
-                glint.fillColor = UIColor.white.withAlphaComponent(glintAlpha)
-                // Stroke brightness breathes
-                let strokeBri = min(dBri * (1.0 + 0.3 * sin(t)), 1.0)
-                shape.strokeColor = UIColor(hue: dHue, saturation: dSat, brightness: strokeBri, alpha: dAlpha)
-            }
-            node.run(SKAction.repeatForever(anim), withKey: "skinAnim")
-
+            // Icy glint that comes and goes
+            overlay.color = .white
+            overlay.alpha = 0
+            animation = .sequence([.fadeAlpha(to: 0.28, duration: 0.7), .fadeAlpha(to: 0, duration: 0.7),
+                                   .wait(forDuration: 1.2)])
         case .colorShift:
-            // Holographic sheen: rainbow-tinted translucent overlay at low opacity
-            // Base block color stays untouched — the overlay adds a subtle color film
-            let sheen = SKShapeNode(rectOf: CGSize(width: bSize.width - 4, height: bSize.height - 4), cornerRadius: blockCornerRadius - 1)
-            sheen.fillColor = UIColor.clear
-            sheen.strokeColor = .clear
-            sheen.zPosition = 2
-            sheen.name = "skinOverlay"
-            node.addChild(sheen)
-
-            let duration: TimeInterval = 4.0
-            let anim = SKAction.customAction(withDuration: duration) { [weak sheen] node, elapsed in
-                guard let shape = node as? SKShapeNode, let sheen = sheen else { return }
-                let t = (elapsed / CGFloat(duration)) + CGFloat(phaseOffset / (.pi * 2))
-                // Rainbow hue cycles fully but overlay is very transparent
-                let overlayHue = t.truncatingRemainder(dividingBy: 1.0)
-                sheen.fillColor = UIColor(hue: overlayHue, saturation: 0.8, brightness: 1.0, alpha: 0.12)
-                // Stroke follows with subtle rainbow tint
-                let strokeBri = min(dBri * (0.95 + 0.1 * sin(t * .pi * 2)), 1.0)
-                shape.strokeColor = UIColor(hue: overlayHue, saturation: dSat * 0.5, brightness: strokeBri, alpha: dAlpha)
-            }
-            node.run(SKAction.repeatForever(anim), withKey: "skinAnim")
-
+            // Holographic film drifting through the rainbow
+            overlay.alpha = 0.2
+            animation = .sequence(stride(from: 0.0, to: 1.0, by: 1.0 / 6).map { hue in
+                .colorize(with: UIColor(hue: hue, saturation: 0.9, brightness: 1, alpha: 1),
+                          colorBlendFactor: 1, duration: 0.7)
+            })
         case .ember:
-            // Firelight: warm-tinted overlay that flickers chaotically like firelight
-            let firelight = SKShapeNode(rectOf: CGSize(width: bSize.width - 4, height: bSize.height - 4), cornerRadius: blockCornerRadius - 1)
-            firelight.fillColor = UIColor.clear
-            firelight.strokeColor = .clear
-            firelight.zPosition = 2
-            firelight.name = "skinOverlay"
-            node.addChild(firelight)
-
-            let duration: TimeInterval = 3.0
-            let freq2 = CGFloat.random(in: 2.3...3.1)
-            let freq3 = CGFloat.random(in: 4.5...6.0)
-            let anim = SKAction.customAction(withDuration: duration) { [weak firelight] node, elapsed in
-                guard let shape = node as? SKShapeNode, let firelight = firelight else { return }
-                let t = (elapsed / CGFloat(duration)) * .pi * 2 + phaseOffset
-                // Three overlapping sine waves for organic flickering
-                let flicker1 = sin(t)
-                let flicker2 = 0.4 * sin(t * freq2 + 0.8)
-                let flicker3 = 0.2 * sin(t * freq3 + 2.1)
-                let combined = (flicker1 + flicker2 + flicker3) / 1.6
-                // Warm orange overlay at low opacity, flickers with fire rhythm
-                let warmAlpha = max(0, 0.15 * combined)
-                firelight.fillColor = UIColor(red: 1.0, green: 0.5, blue: 0.1, alpha: warmAlpha)
-                // Stroke flickers brighter on peaks
-                let strokeBri = min(dBri * (0.9 + 0.35 * max(combined, 0)), 1.0)
-                shape.strokeColor = UIColor(hue: dHue, saturation: dSat, brightness: strokeBri, alpha: dAlpha)
-            }
-            node.run(SKAction.repeatForever(anim), withKey: "skinAnim")
-
+            // Firelight: uneven flicker
+            overlay.color = UIColor(hex: 0xFF7A1A)
+            overlay.alpha = 0.1
+            animation = .sequence((0..<7).map { _ in
+                .fadeAlpha(to: .random(in: 0.04...0.32), duration: .random(in: 0.15...0.5))
+            })
         case .neonPulse:
-            // Electric neon: breathing stroke width + stroke glow, fill untouched
-            let duration: TimeInterval = 2.5
-            let neon = SKAction.customAction(withDuration: duration) { node, elapsed in
-                guard let shape = node as? SKShapeNode else { return }
-                let t = (elapsed / CGFloat(duration)) * .pi * 2 + phaseOffset
-                let pulse = 0.5 + 0.5 * sin(t)
-                // Stroke width breathes between thin and thick
-                shape.lineWidth = 1.0 + 2.0 * pulse
-                // Stroke brightness pulses
-                let strokeBri = min(dBri * (1.0 + 0.5 * pulse), 1.0)
-                shape.strokeColor = UIColor(hue: dHue, saturation: dSat * (0.8 + 0.2 * pulse), brightness: strokeBri, alpha: dAlpha)
-                // Random micro-flicker on stroke only
-                if CGFloat.random(in: 0...1) < 0.03 {
-                    shape.lineWidth = 4.5
-                    shape.strokeColor = UIColor(hue: dHue, saturation: dSat * 0.5, brightness: min(dBri * 1.8, 1.0), alpha: 1.0)
-                }
-            }
-            node.run(SKAction.repeatForever(neon), withKey: "skinAnim")
+            // A tube of light around the block, breathing
+            overlay.color = SkinManager.shared.colorForBlock(color).mixed(with: .white, 0.5)
+            overlay.alpha = 0.4
+            animation = .sequence([.fadeAlpha(to: 1, duration: 1.1), .fadeAlpha(to: 0.35, duration: 1.1)])
         }
+        // Start each block at its own moment, so the board glitters instead of blinking
+        overlay.run(.sequence([.wait(forDuration: .random(in: 0...1.5)), .repeatForever(animation)]))
     }
 
     // MARK: - Scene-Level Ambient Particles
@@ -749,13 +664,15 @@ final class GameScene: SKScene {
 
         // Find nodes to detonate by block ID (more reliable than position matching)
         let idsToDetonate = Set(event.clearedBlockIDs)
-        var nodesToDetonate: [SKShapeNode] = []
+        var nodesToDetonate: [SKSpriteNode] = []
         for (id, node) in blockNodes where idsToDetonate.contains(id) {
             nodesToDetonate.append(node)
         }
 
         // Run detonation on all cleared blocks simultaneously
         for node in nodesToDetonate {
+            node.removeAllActions() // the landing squash would fight over the scale
+            node.zPosition = 3
             node.run(detonateAction) {
                 node.removeFromParent()
             }
@@ -780,7 +697,7 @@ final class GameScene: SKScene {
             self.spawnExplosionParticles(event: event)
 
             // Phase 3: SCREEN SHAKE — intensity scales with group size
-            self.runScreenShake(intensity: event.groupSize)
+            self.runScreenShake(intensity: event.groupSize + event.cascadeLevel * 4)
 
             // Phase 4: CIRCULAR SHOCKWAVE from group center
             self.spawnShockwaveRing(event: event)
@@ -1057,102 +974,103 @@ final class GameScene: SKScene {
         }
     }
 
-    /// Spawn color-matched particle explosions at each cleared cell.
+    /// Candy shards and sparks flying from each cleared cell, and a glow from the group's center.
     private func spawnExplosionParticles(event: BlastEvent) {
-        let baseColor = SkinManager.shared.colorForBlock(event.groupColor)
-        let isLargeGroup = event.groupSize >= 8
-        let particlesPerCell = isLargeGroup ? 8 : 6
-
+        let color = SkinManager.shared.colorForBlock(event.groupColor)
         for pos in event.clearedPositions {
-            let scenePos = scenePosition(for: pos)
-
-            for i in 0..<particlesPerCell {
-                // Mix of particle sizes
-                let isLarge = i < 2
-                let particleSize: CGFloat = isLarge ? 5 : 3
-
-                let particle = SKShapeNode(rectOf: CGSize(width: particleSize, height: particleSize), cornerRadius: 1)
-                particle.strokeColor = .clear
-                particle.zPosition = 5
-                particle.position = scenePos
-
-                // Color variation: base color, lighter highlights, white sparkles
-                if i == 0 {
-                    // White sparkle
-                    particle.fillColor = UIColor.white.withAlphaComponent(0.9)
-                } else if i < 3 {
-                    // Lighter tint
-                    particle.fillColor = baseColor.withAlphaComponent(0.7)
-                } else {
-                    // Full color
-                    particle.fillColor = baseColor
-                }
-
-                addChild(particle)
-
-                // Random direction and distance
-                let angle = CGFloat.random(in: 0...(2 * .pi))
-                let distance = CGFloat.random(in: 20...(isLargeGroup ? 80 : 60))
-                let dx = cos(angle) * distance
-                let dy = sin(angle) * distance
-                let duration = CGFloat.random(in: 0.25...0.4)
-
-                let move = SKAction.moveBy(x: dx, y: dy, duration: duration)
-                move.timingMode = .easeOut
-                let fade = SKAction.fadeOut(withDuration: duration)
-                let shrink = SKAction.scale(to: 0.1, duration: duration)
-
-                particle.run(SKAction.group([move, fade, shrink])) {
-                    particle.removeFromParent()
-                }
-            }
+            spawnShards(at: scenePosition(for: pos), color: color)
         }
-
-        // White flash overlay at the center of the group
-        spawnCenterFlash(positions: event.clearedPositions)
+        spawnGlow(at: center(of: event.clearedPositions), color: color,
+                  size: cellSize * CGFloat(min(event.groupSize, 14)) * 0.7)
     }
 
-    /// Brief white flash at the center of a cleared group.
-    private func spawnCenterFlash(positions: [GridPosition]) {
-        guard !positions.isEmpty else { return }
+    /// Pieces of a burst block: a few chunks thrown up that fall under gravity, plus sparks.
+    private func spawnShards(at position: CGPoint, color: UIColor) {
+        // Someone who asked iOS for less motion still sees the flash, without the confetti
+        let isCalm = UIAccessibility.isReduceMotionEnabled
 
-        let avgRow = CGFloat(positions.map(\.row).reduce(0, +)) / CGFloat(positions.count)
-        let avgCol = CGFloat(positions.map(\.col).reduce(0, +)) / CGFloat(positions.count)
-        let centerPos = CGPoint(
-            x: gridOrigin.x + avgCol * cellSize + cellSize / 2,
-            y: gridOrigin.y - avgRow * cellSize - cellSize / 2
-        )
+        for _ in 0..<(isCalm ? 0 : 4) {
+            let side = cellSize * .random(in: 0.16...0.3)
+            let shard = SKSpriteNode(texture: CandyTextures.block(color: color, size: CGSize(width: 12, height: 12),
+                                                                  cornerRadius: 3),
+                                     size: CGSize(width: side, height: side))
+            shard.position = position
+            shard.zPosition = 5
+            addChild(shard)
 
-        let flashSize = cellSize * CGFloat(min(positions.count, 6)) * 0.6
-        let flash = SKShapeNode(circleOfRadius: flashSize / 2)
-        flash.fillColor = UIColor.white.withAlphaComponent(0.5)
-        flash.strokeColor = .clear
-        flash.position = centerPos
-        flash.zPosition = 6
-        flash.setScale(0.3)
-        addChild(flash)
+            let duration = TimeInterval.random(in: 0.5...0.8)
+            let rise = SKAction.moveBy(x: 0, y: cellSize * .random(in: 0.4...1.8), duration: duration * 0.4)
+            rise.timingMode = .easeOut
+            let fall = SKAction.moveBy(x: 0, y: -cellSize * .random(in: 1.5...3.5), duration: duration * 0.6)
+            fall.timingMode = .easeIn
+            shard.run(.sequence([
+                .group([
+                    .sequence([rise, fall]),
+                    .moveBy(x: cellSize * .random(in: -1.8...1.8), y: 0, duration: duration),
+                    .rotate(byAngle: .random(in: -6...6), duration: duration),
+                    .sequence([.wait(forDuration: duration * 0.6), .fadeOut(withDuration: duration * 0.4)]),
+                ]),
+                .removeFromParent(),
+            ]))
+        }
 
-        let expand = SKAction.scale(to: 1.0, duration: 0.15)
-        let fade = SKAction.fadeOut(withDuration: 0.2)
-        flash.run(SKAction.sequence([expand, fade])) {
-            flash.removeFromParent()
+        for _ in 0..<(isCalm ? 1 : 3) {
+            let spark = SKSpriteNode(texture: CandyTextures.glow, size: CGSize(width: cellSize * 0.35, height: cellSize * 0.35))
+            spark.color = color.mixed(with: .white, 0.6)
+            spark.colorBlendFactor = 1
+            spark.blendMode = .add
+            spark.position = position
+            spark.zPosition = 6
+            addChild(spark)
+            let angle = CGFloat.random(in: 0...(2 * .pi))
+            let distance = cellSize * .random(in: 0.6...2)
+            let duration = TimeInterval.random(in: 0.25...0.45)
+            let move = SKAction.moveBy(x: cos(angle) * distance, y: sin(angle) * distance, duration: duration)
+            move.timingMode = .easeOut
+            spark.run(.sequence([.group([move, .fadeOut(withDuration: duration), .scale(to: 0.2, duration: duration)]),
+                                 .removeFromParent()]))
         }
     }
 
-    /// Screen shake — intensity scales with group size.
+    /// A burst of colored light.
+    private func spawnGlow(at position: CGPoint, color: UIColor, size: CGFloat) {
+        let glow = SKSpriteNode(texture: CandyTextures.glow, size: CGSize(width: size, height: size))
+        glow.color = color.mixed(with: .white, 0.35)
+        glow.colorBlendFactor = 1
+        glow.blendMode = .add
+        glow.position = position
+        glow.zPosition = 4
+        glow.setScale(0.4)
+        addChild(glow)
+        let expand = SKAction.scale(to: 1.4, duration: 0.35)
+        expand.timingMode = .easeOut
+        glow.run(.sequence([.group([expand, .sequence([.wait(forDuration: 0.08), .fadeOut(withDuration: 0.3)])]),
+                            .removeFromParent()]))
+    }
+
+    /// The middle of a group of cells, in scene coordinates.
+    private func center(of positions: [GridPosition]) -> CGPoint {
+        guard !positions.isEmpty else { return .zero }
+        let points = positions.map(scenePosition(for:))
+        return CGPoint(x: points.map(\.x).reduce(0, +) / CGFloat(points.count),
+                       y: points.map(\.y).reduce(0, +) / CGFloat(points.count))
+    }
+
+    /// Shake the board and its blocks; bigger blasts and longer chains shake harder.
     private func runScreenShake(intensity groupSize: Int = 4) {
-        let amplitude = min(CGFloat(groupSize) * 0.5, 5.0)
-        let originalPosition = gridNode.position
-        let shakeAction = SKAction.customAction(withDuration: 0.2) { node, elapsed in
-            let progress = min(elapsed / 0.2, 1.0) // clamp — elapsed can overshoot duration
-            let currentAmplitude = amplitude * (1.0 - progress)
-            node.position = CGPoint(
-                x: originalPosition.x + CGFloat.random(in: -currentAmplitude...currentAmplitude),
-                y: originalPosition.y + CGFloat.random(in: -currentAmplitude...currentAmplitude)
-            )
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
+        let amplitude = min(CGFloat(groupSize) * 0.5, 9)
+        // Always relative to zero: a second shake used to start from wherever the first one
+        // happened to be, and left the board slightly out of place
+        var steps: [SKAction] = (0..<8).map { step in
+            let strength = amplitude * (1 - CGFloat(step) / 8)
+            return .move(to: CGPoint(x: .random(in: -strength...strength), y: .random(in: -strength...strength)),
+                         duration: 0.028)
         }
-        let resetPosition = SKAction.move(to: originalPosition, duration: 0.02)
-        gridNode.run(SKAction.sequence([shakeAction, resetPosition]))
+        steps.append(.move(to: .zero, duration: 0.028))
+        for layer in [gridNode, blocksNode] {
+            layer.run(.sequence(steps), withKey: "shake")
+        }
     }
 
     /// Spawn a circular expanding ring from the center of the cleared group.
@@ -1323,7 +1241,7 @@ final class GameScene: SKScene {
         }
 
         if event.cascadeLevel > 0 {
-            let chain = SKLabelNode.candy("CHAIN ×\(1 << event.cascadeLevel)", size: 13, color: .white)
+            let chain = SKLabelNode.candy(String(localized: "CHAIN ×\(1 << event.cascadeLevel)"), size: 13, color: .white)
             chain.verticalAlignmentMode = .top
             chain.position = CGPoint(x: 0, y: -fontSize * 0.6)
             popup.addChild(chain)
@@ -1342,13 +1260,19 @@ final class GameScene: SKScene {
 
     /// Celebrate beating the player's previous best score for this mode.
     func showNewBestBanner(previousBest: Int, delay: TimeInterval = 0) {
-        showBanner(title: "NEW BEST!", subtitle: "Previous best: \(previousBest)",
+        showBanner(title: String(localized: "NEW BEST!"), subtitle: String(localized: "Previous best: \(previousBest)"),
                    color: previewGold, delay: delay)
+    }
+
+    /// The charge meter filled up and gave a free booster.
+    func showBoosterBanner(_ booster: BoosterType) {
+        showBanner(title: booster.earnedTitle, subtitle: booster.hint, color: UIColor(hex: 0x8CF0C0), delay: 0)
     }
 
     /// Explain why the GOAL number just went up.
     func showGoalRaisedBanner(goal: Int, delay: TimeInterval = 0) {
-        showBanner(title: "GOAL \(goal)", subtitle: "Blasts now need \(goal) connected blocks",
+        showBanner(title: String(localized: "GOAL \(goal)"),
+                   subtitle: String(localized: "Blasts now need \(goal) connected blocks"),
                    color: UIColor(red: 1.0, green: 0.6, blue: 0.2, alpha: 1), delay: delay)
     }
 
@@ -1402,7 +1326,7 @@ final class GameScene: SKScene {
 
         let color: UIColor = level >= 4 ? CandyPalette.gold          // gold
             : level >= 3 ? UIColor(hex: 0xFF5A3C) : UIColor(hex: 0xFF9A3C) // red-orange, orange
-        let text = "COMBO \u{00D7}\(level)!"
+        let text = String(localized: "COMBO ×\(level)!")
         let label = SKLabelNode.candy(text, size: 36, color: color, weight: .black)
         let drop = SKLabelNode.candy(text, size: 36, color: CandyPalette.ink.withAlphaComponent(0.8), weight: .black)
         drop.position = CGPoint(x: 0, y: -3)
@@ -1454,7 +1378,7 @@ final class GameScene: SKScene {
         clearBombPreview()
 
         let idsToRemove = Set(result.clearedBlockIDs)
-        var nodesToExplode: [SKShapeNode] = []
+        var nodesToExplode: [SKSpriteNode] = []
         for (id, node) in blockNodes where idsToRemove.contains(id) {
             nodesToExplode.append(node)
         }
@@ -1486,40 +1410,9 @@ final class GameScene: SKScene {
         // Fire-colored particle burst at each position
         for pos in result.clearedPositions {
             let scenePos = scenePosition(for: pos)
-            for _ in 0..<10 {
-                let particle = SKShapeNode(rectOf: CGSize(width: CGFloat.random(in: 3...6),
-                                                          height: CGFloat.random(in: 3...6)),
-                                           cornerRadius: 1)
-                // Fire colors: orange, red, yellow mix
-                let fireColors: [UIColor] = [
-                    UIColor(red: 1.0, green: 0.4, blue: 0.1, alpha: 1),
-                    UIColor(red: 1.0, green: 0.6, blue: 0.0, alpha: 1),
-                    UIColor.red,
-                    UIColor.yellow
-                ]
-                particle.fillColor = fireColors.randomElement()!
-                particle.strokeColor = .clear
-                particle.position = scenePos
-                particle.zPosition = 6
-                addChild(particle)
-
-                let angle = CGFloat.random(in: 0...(2 * .pi))
-                let distance = CGFloat.random(in: 30...100)
-                let dx = cos(angle) * distance
-                let dy = sin(angle) * distance
-                let duration = CGFloat.random(in: 0.3...0.5)
-
-                let move = SKAction.moveBy(x: dx, y: dy, duration: duration)
-                move.timingMode = .easeOut
-                particle.run(SKAction.group([
-                    move,
-                    SKAction.fadeOut(withDuration: duration),
-                    SKAction.scale(to: 0.1, duration: duration)
-                ])) {
-                    particle.removeFromParent()
-                }
-            }
+            spawnShards(at: scenePos, color: [UIColor(hex: 0xFF661A), UIColor(hex: 0xFF9900), .red, .yellow].randomElement()!)
         }
+        spawnGlow(at: center(of: result.clearedPositions), color: .orange, size: cellSize * 9)
 
         // Large expanding shockwave circle from center of bomb area
         if !result.clearedPositions.isEmpty {
@@ -1593,20 +1486,17 @@ final class GameScene: SKScene {
 
     // MARK: - Touch Handling
 
+    /// Whether a tap on the board drops a bomb instead of picking up a piece.
+    private var isPlacingBomb: Bool {
+        viewModel?.isBombMode == true || viewModel?.isBombTargeting == true
+    }
+
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard !isAnimating, let touch = touches.first else { return }
         let location = touch.location(in: self)
 
-        // Bomb mode: tap grid to place bomb (ad-based after game over)
-        if viewModel?.isBombMode == true {
-            if let gridPos = gridPosition(for: location) {
-                updateBombPreview(at: gridPos)
-            }
-            return
-        }
-
-        // Coin bomb mode: tap grid to place coin-purchased bomb (during gameplay)
-        if viewModel?.isCoinBombMode == true {
+        // Choosing a spot for a bomb (the continue, or an earned one)
+        if isPlacingBomb {
             if let gridPos = gridPosition(for: location) {
                 updateBombPreview(at: gridPos)
             }
@@ -1639,8 +1529,8 @@ final class GameScene: SKScene {
         guard let touch = touches.first else { return }
         let location = touch.location(in: self)
 
-        // Bomb mode: update preview as finger moves
-        if viewModel?.isBombMode == true || viewModel?.isCoinBombMode == true {
+        // Bomb: update preview as finger moves
+        if isPlacingBomb {
             if let gridPos = gridPosition(for: location) {
                 updateBombPreview(at: gridPos)
             }
@@ -1651,24 +1541,12 @@ final class GameScene: SKScene {
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        // Bomb mode: place bomb at last touched grid position
-        if viewModel?.isBombMode == true {
-            if let touch = touches.first {
-                let location = touch.location(in: self)
-                if let gridPos = gridPosition(for: location) {
+        if isPlacingBomb {
+            if let touch = touches.first, let gridPos = gridPosition(for: touch.location(in: self)) {
+                if viewModel?.isBombMode == true {
                     viewModel?.placeBomb(at: gridPos)
-                }
-            }
-            clearBombPreview()
-            return
-        }
-
-        // Coin bomb mode: place coin-purchased bomb during gameplay
-        if viewModel?.isCoinBombMode == true {
-            if let touch = touches.first {
-                let location = touch.location(in: self)
-                if let gridPos = gridPosition(for: location) {
-                    viewModel?.placeCoinBomb(at: gridPos)
+                } else {
+                    viewModel?.placeEarnedBomb(at: gridPos)
                 }
             }
             clearBombPreview()
@@ -1813,13 +1691,11 @@ final class GameScene: SKScene {
 
             if let powerUp = piece.powerUp {
                 // Power-up drag node: golden block with power-up symbol
-                let inset: CGFloat = 1.5
-                let bSize = CGSize(width: cellSize - inset * 2, height: cellSize - inset * 2)
-                let blockNode = SKShapeNode(rectOf: bSize, cornerRadius: blockCornerRadius)
-                blockNode.fillColor = .white
-                blockNode.fillTexture = CandyTextures.block(color: CandyPalette.powerUpGold,
-                                                            size: bSize, cornerRadius: blockCornerRadius)
-                blockNode.strokeColor = .clear
+                let bSize = blockSize
+                let blockNode = SKSpriteNode(
+                    texture: CandyTextures.block(color: CandyPalette.powerUpGold, size: bSize,
+                                                 cornerRadius: blockCornerRadius),
+                    size: bSize)
                 blockNode.position = CGPoint(x: x, y: y)
 
                 let label = SKLabelNode(text: powerUp.symbol)
@@ -1922,7 +1798,11 @@ final class GameScene: SKScene {
                 ghostNodes.append(outline)
             }
 
-            showGroupSizeBadge(size: group.count, goal: goal, willBlast: willBlast, pieceCells: positions)
+            // What the drop would really set off: arrows for the pushes, and the chain length
+            let blasts = willBlast ? (viewModel?.engine.previewBlasts(for: piece, at: origin) ?? []) : []
+            if let first = blasts.first { showPushPreview(first.pushedBlocks, awayFrom: first.clearedPositions) }
+            showGroupSizeBadge(size: group.count, goal: goal, willBlast: willBlast,
+                               chain: blasts.count, pieceCells: positions)
         }
 
         // A soft tick the moment the drop point starts making a blast
@@ -1932,27 +1812,68 @@ final class GameScene: SKScene {
         previewWillBlast = willBlast
     }
 
+    /// Small arrows on the blocks a blast will push (red if they'll be pushed off the board).
+    private func showPushPreview(_ pushes: [PushedBlock], awayFrom cleared: [GridPosition]) {
+        let blast = center(of: cleared)
+        for push in pushes {
+            let from = scenePosition(for: push.from)
+            // Pushed off the board: there's no target cell, so point to the nearest edge outward
+            let to = push.to.map(scenePosition(for:)) ?? outwardNeighbor(of: push.from, from: blast)
+            let arrow = SKSpriteNode(texture: CandyTextures.arrow, size: CGSize(width: cellSize * 0.5, height: cellSize * 0.5))
+            arrow.color = push.to == nil ? UIColor(hex: 0xFF4D6D) : .white
+            arrow.colorBlendFactor = 1
+            arrow.zRotation = atan2(to.y - from.y, to.x - from.x) // the texture points right
+            arrow.position = CGPoint(x: from.x + (to.x - from.x) * 0.25, y: from.y + (to.y - from.y) * 0.25)
+            arrow.zPosition = 3
+            addChild(arrow)
+            ghostNodes.append(arrow)
+        }
+    }
+
+    /// The point one cell off the board from an edge cell.
+    private func outwardNeighbor(of cell: GridPosition, from blast: CGPoint) -> CGPoint {
+        let point = scenePosition(for: cell)
+        let last = GameConstants.gridSize - 1
+        // A corner cell has two ways off the board: take the one pointing away from the blast
+        let prefersColumn = abs(point.x - blast.x) >= abs(point.y - blast.y)
+        let isSide = cell.col == 0 || cell.col == last
+        let isTopOrBottom = cell.row == 0 || cell.row == last
+        if isSide && (prefersColumn || !isTopOrBottom) {
+            return CGPoint(x: point.x + (cell.col == 0 ? -cellSize : cellSize), y: point.y)
+        }
+        return CGPoint(x: point.x, y: point.y + (cell.row == 0 ? cellSize : -cellSize))
+    }
+
     /// Gold used by the blast preview.
     private let previewGold = UIColor(red: 1.0, green: 0.78, blue: 0.2, alpha: 1)
 
-    /// Small pill above the piece: "7/10" while building, "BLAST! 12" when it will blast.
-    private func showGroupSizeBadge(size: Int, goal: Int, willBlast: Bool, pieceCells: [GridPosition]) {
+    /// Small pill above the piece: "7/10" while building, "BLAST! 12" when it will blast, and
+    /// "CHAIN ×3" when that sets off more blasts.
+    private func showGroupSizeBadge(size: Int, goal: Int, willBlast: Bool, chain: Int, pieceCells: [GridPosition]) {
         guard let topRow = pieceCells.map(\.row).min() else { return }
         let columns = pieceCells.map(\.col)
         let centerCol = CGFloat(columns.min()! + columns.max()!) / 2
 
         // Just above the piece's top edge, but never higher than slightly above
         // the grid (the SwiftUI HUD sits over the scene up there)
-        let x = gridOrigin.x + centerCol * cellSize + cellSize / 2
+        var x = gridOrigin.x + centerCol * cellSize + cellSize / 2
         let y = min(gridOrigin.y - CGFloat(topRow) * cellSize + cellSize * 0.45,
                     gridOrigin.y + cellSize * 0.5)
 
-        let text = willBlast ? "BLAST! \(size)" : "\(size)/\(goal)"
+        let text: String
+        if chain > 1 {
+            text = String(localized: "CHAIN ×\(chain)!")
+        } else {
+            text = willBlast ? String(localized: "BLAST! \(size)") : "\(size)/\(goal)"
+        }
         let fontSize = max(13, cellSize * 0.4)
         let label = SKLabelNode.candy(text, size: fontSize,
                                       color: willBlast ? UIColor(hex: 0x3A2200) : .white, weight: .black)
 
         let padding = fontSize * 0.6
+        // Keep the whole pill on the screen at the left and right edges
+        let halfWidth = label.frame.width / 2 + padding + 4
+        x = min(max(x, halfWidth), self.size.width - halfWidth)
         let pill = SKShapeNode(rectOf: CGSize(width: label.frame.width + padding * 2,
                                               height: fontSize + padding),
                                cornerRadius: (fontSize + padding) / 2)
@@ -1973,139 +1894,43 @@ final class GameScene: SKScene {
         }
     }
 
-    /// Spawn skin-aware drag trail particles. Each animated skin gets a unique trail;
-    /// static skins get the default color-matched particle trail.
-    /// All trails are long-lived and highly visible.
+    /// A few glowing sparks behind the dragged piece; animated skins have their own colors and drift.
     private func spawnDragTrailParticle(at position: CGPoint, color: BlockColor) {
-        let skin = SkinManager.shared.activeSkin
-        let skinColor = SkinManager.shared.colorForBlock(color)
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
+        let animation = SkinManager.shared.activeSkin.animationType
 
-        switch skin.animationType {
-        case .shimmer:
-            // Frost trail: large bright ice crystals that drift downward slowly
-            for _ in 0..<4 {
-                let size = CGFloat.random(in: 4...8)
-                let sparkle = SKShapeNode(rectOf: CGSize(width: size, height: size), cornerRadius: size * 0.3)
-                let iceHue = CGFloat.random(in: 0.55...0.62)
-                sparkle.fillColor = UIColor(hue: iceHue, saturation: 0.3, brightness: 1.0, alpha: 1.0)
-                sparkle.strokeColor = UIColor.white.withAlphaComponent(0.6)
-                sparkle.lineWidth = 0.5
-                sparkle.position = CGPoint(
-                    x: position.x + CGFloat.random(in: -12...12),
-                    y: position.y + CGFloat.random(in: -8...8)
-                )
-                sparkle.zPosition = 9
-                addChild(sparkle)
-                let duration = CGFloat.random(in: 0.6...1.0)
-                sparkle.run(SKAction.group([
-                    SKAction.moveBy(x: CGFloat.random(in: -15...15), y: CGFloat.random(in: -35...(-15)), duration: duration),
-                    SKAction.fadeOut(withDuration: duration),
-                    SKAction.scale(to: 0.2, duration: duration),
-                    SKAction.rotate(byAngle: CGFloat.random(in: -2...2), duration: duration)
-                ])) { sparkle.removeFromParent() }
+        for _ in 0..<(animation == nil ? 2 : 3) {
+            let tint: UIColor
+            let drift: CGVector
+            switch animation {
+            case .shimmer: // frost sinking down
+                tint = UIColor(hue: .random(in: 0.55...0.62), saturation: 0.3, brightness: 1, alpha: 1)
+                drift = CGVector(dx: .random(in: -15...15), dy: .random(in: -35 ... -15))
+            case .colorShift: // rainbow in every direction
+                tint = UIColor(hue: .random(in: 0...1), saturation: 1, brightness: 1, alpha: 1)
+                drift = CGVector(dx: .random(in: -35...35), dy: .random(in: -35...35))
+            case .ember: // embers rising
+                tint = UIColor(hue: .random(in: 0...0.12), saturation: 0.95, brightness: 1, alpha: 1)
+                drift = CGVector(dx: .random(in: -15...15), dy: .random(in: 30...60))
+            case .neonPulse: // electric sparks
+                tint = .white
+                drift = CGVector(dx: .random(in: -45...45), dy: .random(in: -45...45))
+            case nil:
+                tint = SkinManager.shared.colorForBlock(color).mixed(with: .white, 0.3)
+                drift = CGVector(dx: .random(in: -15...15), dy: .random(in: -25 ... -10))
             }
-
-        case .colorShift:
-            // Rainbow trail: vivid color dots that spiral outward and linger
-            for _ in 0..<5 {
-                let size = CGFloat.random(in: 4...7)
-                let dot = SKShapeNode(circleOfRadius: size)
-                let hue = CGFloat.random(in: 0...1)
-                dot.fillColor = UIColor(hue: hue, saturation: 1.0, brightness: 1.0, alpha: 0.9)
-                dot.strokeColor = UIColor(hue: hue, saturation: 0.8, brightness: 1.0, alpha: 0.4)
-                dot.lineWidth = 1.0
-                let angle = CGFloat.random(in: 0...(.pi * 2))
-                let spread: CGFloat = CGFloat.random(in: 4...10)
-                dot.position = CGPoint(
-                    x: position.x + cos(angle) * spread,
-                    y: position.y + sin(angle) * spread
-                )
-                dot.zPosition = 9
-                addChild(dot)
-                let duration = CGFloat.random(in: 0.6...1.0)
-                let outward = CGFloat.random(in: 20...40)
-                dot.run(SKAction.group([
-                    SKAction.moveBy(x: cos(angle) * outward, y: sin(angle) * outward, duration: duration),
-                    SKAction.fadeOut(withDuration: duration),
-                    SKAction.scale(to: 0.15, duration: duration)
-                ])) { dot.removeFromParent() }
-            }
-
-        case .ember:
-            // Ember trail: large warm sparks that rise high like campfire embers
-            for _ in 0..<5 {
-                let size = CGFloat.random(in: 4...8)
-                let ember = SKShapeNode(circleOfRadius: size)
-                let warmHue = CGFloat.random(in: 0.0...0.12)
-                ember.fillColor = UIColor(hue: warmHue, saturation: 0.95, brightness: 1.0, alpha: 1.0)
-                ember.strokeColor = UIColor(hue: warmHue, saturation: 0.5, brightness: 1.0, alpha: 0.5)
-                ember.lineWidth = 1.0
-                ember.position = CGPoint(
-                    x: position.x + CGFloat.random(in: -10...10),
-                    y: position.y + CGFloat.random(in: -6...6)
-                )
-                ember.zPosition = 9
-                addChild(ember)
-                let duration = CGFloat.random(in: 0.7...1.2)
-                let riseHeight = CGFloat.random(in: 30...60)
-                ember.run(SKAction.group([
-                    SKAction.moveBy(x: CGFloat.random(in: -15...15), y: riseHeight, duration: duration),
-                    SKAction.fadeOut(withDuration: duration),
-                    SKAction.scale(to: 0.1, duration: duration)
-                ])) { ember.removeFromParent() }
-            }
-
-        case .neonPulse:
-            // Electric trail: bright sparks that zip outward with long travel
-            for _ in 0..<6 {
-                let size = CGFloat.random(in: 3...6)
-                let spark = SKShapeNode(circleOfRadius: size)
-                spark.fillColor = UIColor.white.withAlphaComponent(0.95)
-                spark.strokeColor = skinColor.withAlphaComponent(0.7)
-                spark.lineWidth = 1.5
-                let angle = CGFloat.random(in: 0...(.pi * 2))
-                spark.position = CGPoint(
-                    x: position.x + CGFloat.random(in: -6...6),
-                    y: position.y + CGFloat.random(in: -6...6)
-                )
-                spark.zPosition = 9
-                addChild(spark)
-                let duration = CGFloat.random(in: 0.3...0.6)
-                let distance = CGFloat.random(in: 25...50)
-                spark.run(SKAction.group([
-                    SKAction.moveBy(x: cos(angle) * distance, y: sin(angle) * distance, duration: duration),
-                    SKAction.sequence([
-                        SKAction.wait(forDuration: 0.05),
-                        SKAction.fadeOut(withDuration: duration - 0.05)
-                    ]),
-                    SKAction.scale(to: 0.1, duration: duration)
-                ])) { spark.removeFromParent() }
-            }
-
-        case nil:
-            // Default: color-matched particles, larger and longer than before
-            for _ in 0..<3 {
-                let size = CGFloat.random(in: 4...7)
-                let particle = SKShapeNode(rectOf: CGSize(width: size, height: size), cornerRadius: 2)
-                particle.fillColor = skinColor.withAlphaComponent(0.85)
-                particle.strokeColor = .clear
-                particle.position = CGPoint(
-                    x: position.x + CGFloat.random(in: -10...10),
-                    y: position.y + CGFloat.random(in: -8...8)
-                )
-                particle.zPosition = 9
-                addChild(particle)
-                let duration = CGFloat.random(in: 0.5...0.8)
-                let drift = SKAction.moveBy(x: CGFloat.random(in: -15...15),
-                                             y: CGFloat.random(in: -25...(-10)),
-                                             duration: duration)
-                drift.timingMode = .easeOut
-                particle.run(SKAction.group([
-                    drift,
-                    SKAction.fadeOut(withDuration: duration),
-                    SKAction.scale(to: 0.15, duration: duration)
-                ])) { particle.removeFromParent() }
-            }
+            let side = CGFloat.random(in: 10...18)
+            let spark = SKSpriteNode(texture: CandyTextures.glow, size: CGSize(width: side, height: side))
+            spark.color = tint
+            spark.colorBlendFactor = 1
+            spark.blendMode = .add
+            spark.position = CGPoint(x: position.x + .random(in: -12...12), y: position.y + .random(in: -8...8))
+            spark.zPosition = 9
+            addChild(spark)
+            let duration = TimeInterval.random(in: 0.4...0.8)
+            spark.run(.sequence([.group([.move(by: drift, duration: duration), .fadeOut(withDuration: duration),
+                                         .scale(to: 0.2, duration: duration)]),
+                                 .removeFromParent()]))
         }
     }
 

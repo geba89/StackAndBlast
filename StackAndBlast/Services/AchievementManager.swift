@@ -27,8 +27,9 @@ final class AchievementManager {
         didSet { defaults.set(Array(unlockedIDs), forKey: "achievements_unlockedIDs") }
     }
 
-    /// Most recently unlocked achievement (for toast display). Cleared after showing.
-    var recentlyUnlocked: Achievement?
+    /// Unlocked achievements still waiting for their toast, oldest first. One game can unlock
+    /// several; they are shown one after the other.
+    var toastQueue: [Achievement] = []
 
     /// All achievement definitions.
     let achievements: [Achievement]
@@ -150,7 +151,7 @@ final class AchievementManager {
 
     private func unlockAchievement(_ achievement: Achievement) {
         unlockedIDs.insert(achievement.id)
-        recentlyUnlocked = achievement
+        toastQueue.append(achievement)
 
         CoinManager.shared.earn(achievement.coinReward, source: "achievement_\(achievement.id)")
         AnalyticsManager.shared.logAchievementUnlocked(

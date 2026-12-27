@@ -5,18 +5,19 @@ import FirebaseCore
 struct StackAndBlastApp: App {
 
     init() {
-        // Initialize Firebase Analytics (requires GoogleService-Info.plist in bundle)
+        // Initialize Firebase Analytics (needs GoogleService-Info.plist). It collects nothing until
+        // AdManager has the player's privacy answer
         FirebaseApp.configure()
 
         // Apply saved settings to audio and haptic managers
         AudioManager.shared.setSoundEnabled(SettingsManager.shared.isSoundEnabled)
+        AudioManager.shared.setMusicEnabled(SettingsManager.shared.isMusicEnabled)
         HapticManager.shared.setHapticsEnabled(SettingsManager.shared.isHapticsEnabled)
 
-        // Start listening for StoreKit transactions (IAP)
-        StoreManager.shared.startTransactionListener()
+        // Purchases from earlier versions (nothing is sold any more)
+        PurchaseHistory.shared.start()
 
-        // Remember the first launch — the rating prompt waits a couple of days
-        _ = ReviewPromptManager.shared
+        ReminderManager.shared.reschedule()
     }
 
     var body: some Scene {

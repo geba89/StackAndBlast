@@ -9,6 +9,15 @@ struct DailyRewardPopupView: View {
 
     private let streak = StreakManager.shared
 
+    /// Today's place in the 7-day row. Claiming moves the streak on to tomorrow, but this
+    /// popup keeps showing the day that was just claimed.
+    private var todayIndex: Int {
+        let claimedDays = claimedAmount == nil ? streak.currentStreak : max(0, streak.currentStreak - 1)
+        return claimedDays % 7
+    }
+
+    private var dayNumber: Int { claimedAmount == nil ? streak.currentStreak + 1 : streak.currentStreak }
+
     var body: some View {
         ZStack {
             CandyBackground()
@@ -19,7 +28,7 @@ struct DailyRewardPopupView: View {
                     Text("DAILY REWARD")
                         .font(.system(size: 28, weight: .black, design: .rounded))
                         .foregroundStyle(.white)
-                    Text("Day \(streak.currentStreak + 1)")
+                    Text("Day \(dayNumber)")
                         .font(.system(.title3, design: .rounded))
                         .fontWeight(.bold)
                         .foregroundStyle(Color(red: 0.882, green: 0.439, blue: 0.333))
@@ -31,9 +40,9 @@ struct DailyRewardPopupView: View {
                         DayRewardCell(
                             day: index + 1,
                             coins: StreakManager.rewardSchedule[index],
-                            isCompleted: index < streak.currentStreak % 7,
-                            isCurrent: index == streak.currentStreak % 7,
-                            isClaimed: claimedAmount != nil && index == (streak.currentStreak - 1) % 7
+                            isCompleted: index < todayIndex,
+                            isCurrent: index == todayIndex,
+                            isClaimed: claimedAmount != nil && index == todayIndex
                         )
                     }
                 }

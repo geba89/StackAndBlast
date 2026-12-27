@@ -54,9 +54,10 @@ final class StatsManager {
 
     // MARK: - Recording
 
-    /// Record accumulative stats once per game (totals that should not be double-counted).
-    func recordGameTotals(score: Int, blasts: Int, piecesPlaced: Int) {
-        totalGamesPlayed += 1
+    /// Add a game to the lifetime totals.
+    /// - Parameter isNewGame: `false` for what a continued game added after it was counted.
+    func recordGameTotals(score: Int, blasts: Int, piecesPlaced: Int, isNewGame: Bool) {
+        if isNewGame { totalGamesPlayed += 1 }
         totalScore += score
         totalBlasts += blasts
         totalPiecesPlaced += piecesPlaced

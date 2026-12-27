@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// Central coin currency manager. Tracks balance, earnings, and spending.
-/// Coins are earned from gameplay, ads, achievements, daily rewards, and IAP.
+/// Coins are earned by playing and only buy block skins: they never affect a score.
 @Observable
 final class CoinManager {
 

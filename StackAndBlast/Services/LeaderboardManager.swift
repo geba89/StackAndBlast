@@ -10,7 +10,10 @@ final class LeaderboardManager: NSObject {
     // MARK: - Leaderboard IDs (must match App Store Connect configuration)
 
     private enum LeaderboardID {
-        static let classic = "classic_highscore"
+        /// 9×9 keeps the original board; the other sizes have their own.
+        static func classic(gridSize: Int) -> String {
+            gridSize == 9 ? "classic_highscore" : "classic_highscore_\(gridSize)"
+        }
         static let blastRush = "blast_rush_highscore"
         static let dailyChallenge = "daily_challenge_highscore"
     }
@@ -20,7 +23,13 @@ final class LeaderboardManager: NSObject {
     /// Whether the local player is authenticated with Game Center.
     private(set) var isAuthenticated: Bool = false
 
+    /// Best scores not yet accepted by Game Center (offline, or not signed in), by leaderboard.
+    @ObservationIgnored private var unsent: [String: Int] {
+        didSet { UserDefaults.standard.set(unsent, forKey: "leaderboard_unsent") }
+    }
+
     private override init() {
+        unsent = UserDefaults.standard.dictionary(forKey: "leaderboard_unsent") as? [String: Int] ?? [:]
         super.init()
     }
 
@@ -48,7 +57,7 @@ final class LeaderboardManager: NSObject {
             DispatchQueue.main.async {
                 self.isAuthenticated = authenticated
                 if authenticated {
-                    print("[LeaderboardManager] Authenticated as \(GKLocalPlayer.local.displayName)")
+                    self.sendUnsentScores()
                 }
             }
         }
@@ -56,14 +65,26 @@ final class LeaderboardManager: NSObject {
 
     // MARK: - Score Submission
 
-    /// Submit a score to the leaderboard matching the given game mode.
-    func submitScore(_ score: Int, mode: GameMode) {
-        guard isAuthenticated, score > 0, let leaderboardID = leaderboardID(for: mode) else { return }
+    /// Submit a score to the leaderboard for the mode (and, in Classic, the board size).
+    /// It's kept until Game Center has accepted it.
+    func submitScore(_ score: Int, mode: GameMode, gridSize: Int) {
+        guard score > 0, let id = leaderboardID(for: mode, gridSize: gridSize) else { return }
+        unsent[id] = max(score, unsent[id] ?? 0)
+        sendUnsentScores()
+    }
 
-        GKLeaderboard.submitScore(score, context: 0, player: GKLocalPlayer.local,
-                                   leaderboardIDs: [leaderboardID]) { error in
-            if let error {
-                print("[LeaderboardManager] Score submit failed: \(error.localizedDescription)")
+    private func sendUnsentScores() {
+        guard isAuthenticated else { return }
+        for (id, score) in unsent {
+            GKLeaderboard.submitScore(score, context: 0, player: GKLocalPlayer.local,
+                                      leaderboardIDs: [id]) { [weak self] error in
+                DispatchQueue.main.async {
+                    if let error {
+                        print("[LeaderboardManager] Score submit failed: \(error.localizedDescription)")
+                    } else if self?.unsent[id] == score { // not beaten in the meantime
+                        self?.unsent[id] = nil
+                    }
+                }
             }
         }
     }
@@ -82,9 +103,9 @@ final class LeaderboardManager: NSObject {
     // MARK: - Helpers
 
     /// The leaderboard for a mode, or `nil` if the mode has none (tutorial).
-    private func leaderboardID(for mode: GameMode) -> String? {
+    private func leaderboardID(for mode: GameMode, gridSize: Int) -> String? {
         switch mode {
-        case .classic:        return LeaderboardID.classic
+        case .classic:        return LeaderboardID.classic(gridSize: gridSize)
         case .blastRush:      return LeaderboardID.blastRush
         case .dailyChallenge: return LeaderboardID.dailyChallenge
         case .tutorial:       return nil

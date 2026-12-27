@@ -2,11 +2,8 @@ import Foundation
 
 /// Links to the game's App Store page.
 enum AppStoreLinks {
-    /// TODO before release: the app's Apple ID — the number App Store Connect shows
-    /// under the app → App Information → General Information → Apple ID
-    /// (e.g. "6471234567"). Until it's set, share texts carry no link and Settings
-    /// hides "Rate Stack & Blast".
-    static let appID = ""
+    /// The app's Apple ID (App Store Connect → App Information → Apple ID).
+    static let appID = "6759009763"
 
     /// The app's App Store page (for share texts), once the ID is set.
     static var appPage: URL? { appPageURL(appID: appID) }

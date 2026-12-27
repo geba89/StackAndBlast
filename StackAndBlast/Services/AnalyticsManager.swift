@@ -31,12 +31,12 @@ final class AnalyticsManager {
         Analytics.logEvent("bomb_ad_watched", parameters: ["score_at_watch": score])
     }
 
-    func logDoubleScoreAdWatched(originalScore: Int) {
-        Analytics.logEvent("double_score_ad_watched", parameters: ["original_score": originalScore])
+    func logDoubleCoinsAdWatched(coins: Int) {
+        Analytics.logEvent("double_coins_ad_watched", parameters: ["coins": coins])
     }
 
-    func logInterstitialShown(sessionGameCount: Int) {
-        Analytics.logEvent("interstitial_shown", parameters: ["session_game_count": sessionGameCount])
+    func logInterstitialShown() {
+        Analytics.logEvent("interstitial_shown", parameters: nil)
     }
 
     // MARK: - Retention Events
@@ -69,22 +69,10 @@ final class AnalyticsManager {
         ])
     }
 
-    // MARK: - Coin Power-Up Events
+    // MARK: - Booster Events
 
-    func logCoinPowerUpUsed(type: String, price: Int) {
-        Analytics.logEvent("coin_powerup_used", parameters: [
-            "type": type,
-            "price": price
-        ])
-    }
-
-    // MARK: - IAP Events
-
-    func logIAPPurchase(productID: String, price: String) {
-        Analytics.logEvent("iap_purchase", parameters: [
-            "product_id": productID,
-            "price": price
-        ])
+    func logBoosterUsed(type: String) {
+        Analytics.logEvent("booster_used", parameters: ["type": type])
     }
 
     // MARK: - Leaderboard Events

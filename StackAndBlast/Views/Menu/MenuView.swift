@@ -8,7 +8,7 @@ struct MenuView: View {
     @State private var showSettings = false
     @State private var showStats = false
     @State private var showAchievements = false
-    @State private var showStore = false
+    @State private var showSkins = false
     @State private var showMissions = false
 
     /// Hold a reference so SwiftUI's Observation tracks mission progress.
@@ -17,12 +17,12 @@ struct MenuView: View {
     @AppStorage("lastDailyBonusDate") private var lastDailyBonusDate = ""
     @AppStorage("hasCompletedTutorial") private var hasCompletedTutorial = false
 
-    /// Hold reference so SwiftUI's Observation framework can track property changes.
-    private let networkMonitor = NetworkMonitor.shared
+    /// Games to continue, by mode.
+    private var savedScores: [GameMode: Int] { SavedGameStore.shared.scores }
 
     /// Whether today's daily challenge has already been completed.
     private var isDailyChallengeCompleted: Bool {
-        lastDailyChallengeDate == DailyChallengeDate.key()
+        lastDailyChallengeDate == DailyChallengeDate.key() && savedScores[.dailyChallenge] == nil
     }
 
     /// Whether the daily bonus ad has been watched today.
@@ -30,7 +30,10 @@ struct MenuView: View {
         lastDailyBonusDate == DailyChallengeDate.key()
     }
 
-    /// Best Classic score, shown under the logo.
+    /// Daily Challenges played on consecutive days.
+    private var dailyStreak: Int { DailyChallengeRewardManager.shared.currentStreak }
+
+    /// Best Classic score on the current board size, shown under the logo.
     private var bestScore: Int { ScoreManager.shared.highScore(for: .classic) }
 
     /// Brand-new players get the tutorial when they tap PLAY.
@@ -67,8 +70,8 @@ struct MenuView: View {
                     CandyIconButton(systemName: "trophy.fill", size: 38, label: "Achievements") {
                         showAchievements = true
                     }
-                    CandyIconButton(systemName: "cart.fill", size: 38, label: "Store") {
-                        showStore = true
+                    CandyIconButton(systemName: "paintpalette.fill", size: 38, label: "Block skins") {
+                        showSkins = true
                     }
                     CandyIconButton(systemName: "chart.bar.fill", size: 38, label: "Stats") {
                         showStats = true
@@ -105,10 +108,10 @@ struct MenuView: View {
                             .foregroundStyle(Color(hex: 0xFFD76A))
                             .candyChip()
                         }
-                        if StreakManager.shared.currentStreak > 0 {
+                        if dailyStreak > 0 {
                             HStack(spacing: 6) {
                                 Image(systemName: "flame.fill")
-                                Text("\(StreakManager.shared.currentStreak)-day streak")
+                                Text("\(dailyStreak)-day streak")
                             }
                             .font(.system(size: 14, weight: .heavy, design: .rounded))
                             .foregroundStyle(Color(hex: 0xFF9A3C))
@@ -119,27 +122,21 @@ struct MenuView: View {
 
                     Spacer(minLength: 14)
 
-                    // Offline banner — gameplay still works, only ads are unavailable
-                    if !networkMonitor.isConnected {
-                        HStack(spacing: 8) {
-                            Image(systemName: "wifi.slash")
-                            Text("Offline mode — ads unavailable")
-                        }
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
-                        .candyChip()
-                        .padding(.bottom, 12)
-                    }
-
                     // Menu buttons
                     VStack(spacing: 12) {
                         Button {
                             // Brand-new players learn by doing first; everyone else goes straight in
                             selectedMode = isNewPlayer ? .tutorial : .classic
                         } label: {
-                            CandyMenuLabel(icon: "play.fill", title: "PLAY",
-                                           subtitle: isNewPlayer ? "Quick lesson first" : "Classic · endless",
-                                           big: true)
+                            if let score = savedScores[.classic] {
+                                CandyMenuLabel(icon: "play.fill", title: String(localized: "CONTINUE"),
+                                               subtitle: String(localized: "Your game · \(score.grouped) points"), big: true)
+                            } else {
+                                CandyMenuLabel(icon: "play.fill", title: String(localized: "PLAY"),
+                                               subtitle: isNewPlayer ? String(localized: "Quick lesson first")
+                                                                     : String(localized: "Classic · endless"),
+                                               big: true)
+                            }
                         }
                         .buttonStyle(ChunkyButtonStyle(colors: .green))
 
@@ -150,11 +147,11 @@ struct MenuView: View {
                             }
                         } label: {
                             CandyMenuLabel(icon: isDailyChallengeCompleted ? "checkmark.seal.fill" : "calendar",
-                                           title: isDailyChallengeCompleted ? "DAILY DONE" : "DAILY CHALLENGE",
-                                           subtitle: isDailyChallengeCompleted
-                                               ? "A new board tomorrow"
-                                               : "Today's board · \(Int(GameConstants.dailyChallengeDuration)) seconds",
-                                           tag: isDailyChallengeCompleted ? nil : "NEW")
+                                           title: isDailyChallengeCompleted ? String(localized: "DAILY DONE")
+                                                                            : String(localized: "DAILY CHALLENGE"),
+                                           subtitle: dailySubtitle,
+                                           tag: isDailyChallengeCompleted || savedScores[.dailyChallenge] != nil
+                                               ? nil : String(localized: "NEW"))
                         }
                         .buttonStyle(ChunkyButtonStyle(colors: .blue))
                         .disabled(isDailyChallengeCompleted)
@@ -162,9 +159,10 @@ struct MenuView: View {
                         Button {
                             selectedMode = .blastRush
                         } label: {
-                            CandyMenuLabel(icon: "bolt.fill", title: "BLAST RUSH",
-                                           subtitle: "\(Int(GameConstants.blastRushDuration)) seconds · "
-                                               + "+\(Int(GameConstants.blastRushTimeBonusPerBlast))s per blast")
+                            CandyMenuLabel(icon: "bolt.fill", title: String(localized: "BLAST RUSH"),
+                                           subtitle: savedScores[.blastRush] != nil
+                                               ? String(localized: "Continue your run")
+                                               : String(localized: "\(Int(GameConstants.blastRushDuration)) seconds · +\(Int(GameConstants.blastRushTimeBonusPerBlast))s per blast"))
                         }
                         .buttonStyle(ChunkyButtonStyle(colors: .orange))
 
@@ -183,8 +181,8 @@ struct MenuView: View {
                             }
                         }
 
-                        // Daily bonus ad button — only shown when an ad is actually loaded
-                        if networkMonitor.isConnected && !hasDailyBonusToday && AdManager.shared.isRewardedAdReady {
+                        // Daily bonus: 50 coins for an ad, once a day
+                        if !hasDailyBonusToday {
                             Button {
                                 watchDailyBonusAd()
                             } label: {
@@ -218,8 +216,8 @@ struct MenuView: View {
         .fullScreenCover(isPresented: $showAchievements) {
             AchievementsView()
         }
-        .fullScreenCover(isPresented: $showStore) {
-            StoreView()
+        .fullScreenCover(isPresented: $showSkins) {
+            SkinPickerView()
         }
         .sheet(isPresented: $showMissions) {
             DailyMissionsView()
@@ -235,19 +233,19 @@ struct MenuView: View {
         }
     }
 
-    /// Watch a rewarded ad for 50 bonus coins (once per day).
-    /// Button is only visible when an ad is preloaded, so this should always succeed.
-    private func watchDailyBonusAd() {
-        guard let topVC = AdManager.shared.topViewController() else { return }
+    private var dailySubtitle: String {
+        if isDailyChallengeCompleted { return String(localized: "A new board tomorrow") }
+        if savedScores[.dailyChallenge] != nil { return String(localized: "Continue your run") }
+        return String(localized: "Today's board · \(Int(GameConstants.dailyChallengeDuration)) seconds")
+    }
 
-        AdManager.shared.showRewardedAd(from: topVC) { success in
-            DispatchQueue.main.async {
-                if success {
-                    CoinManager.shared.earn(50, source: "daily_bonus_ad")
-                    AnalyticsManager.shared.logCoinsEarned(amount: 50, source: "daily_bonus_ad")
-                    lastDailyBonusDate = DailyChallengeDate.key()
-                }
-            }
+    /// Watch a rewarded ad for 50 bonus coins (once per day).
+    private func watchDailyBonusAd() {
+        AdManager.shared.showRewarded {
+            guard !hasDailyBonusToday else { return }
+            CoinManager.shared.earn(50, source: "daily_bonus_ad")
+            AnalyticsManager.shared.logCoinsEarned(amount: 50, source: "daily_bonus_ad")
+            lastDailyBonusDate = DailyChallengeDate.key()
         }
     }
 }
@@ -257,7 +255,7 @@ struct MenuView: View {
 /// Smaller glass menu button (MISSIONS, HOW TO PLAY) with an optional badge like "1/3".
 private struct SecondaryMenuButton: View {
     let icon: String
-    let title: String
+    let title: LocalizedStringKey
     let badge: String?
     let action: () -> Void
 

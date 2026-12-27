@@ -27,8 +27,8 @@ let package = Package(
                 "Services/AnalyticsManager.swift", "Services/AudioManager.swift",
                 "Services/DailyChallengeRewardManager.swift", "Services/HapticManager.swift",
                 "Services/LeaderboardManager.swift", "Services/NetworkMonitor.swift",
-                "Services/ScoreManager.swift", "Services/SkinManager.swift",
-                "Services/StatsManager.swift", "Services/StoreManager.swift",
+                "Services/PurchaseHistory.swift", "Services/ReminderManager.swift",
+                "Services/SkinManager.swift", "Services/StatsManager.swift",
                 "Services/StreakManager.swift",
             ],
             sources: [
@@ -38,6 +38,8 @@ let package = Package(
                 "Services/CoinManager.swift",
                 "Services/MissionManager.swift",
                 "Services/ReviewPromptManager.swift",
+                "Services/SavedGameStore.swift",
+                "Services/ScoreManager.swift",
             ]
         ),
         .testTarget(

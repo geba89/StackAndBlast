@@ -6,10 +6,11 @@ struct ContentView: View {
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var selectedMode: GameMode?
     @State private var viewModel = GameViewModel()
-    @State private var sessionGameCount = 0
     @State private var showDailyReward = false
     @State private var achievementToast: Achievement?
     @State private var missionToast: DailyMission?
+    private let network = NetworkMonitor.shared
+    private let ads = AdManager.shared
     @Environment(\.scenePhase) private var scenePhase
     /// Apple's "Enjoying Stack & Blast?" rating prompt (see maybeAskForReview)
     @Environment(\.requestReview) private var requestReview
@@ -43,63 +44,23 @@ struct ContentView: View {
                 // final blast animation has played (the engine reports game over instantly)
                 if viewModel.engine.state == .gameOver && !viewModel.isBombMode && !viewModel.isAnimating {
                     GameOverView(
-                        score: viewModel.engine.score,
-                        bestScore: max(ScoreManager.shared.highScore(for: viewModel.gameMode), viewModel.engine.score),
-                        isNewBest: viewModel.isNewBest,
-                        maxCombo: viewModel.engine.maxCombo,
-                        totalBlasts: viewModel.engine.totalBlasts,
-                        piecesPlaced: viewModel.engine.piecesPlaced,
-                        hasContinued: viewModel.engine.hasContinued,
-                        gameMode: viewModel.gameMode,
-                        hasDoubledScore: viewModel.hasDoubledScore,
-                        coinsEarned: viewModel.coinsEarnedThisGame,
-                        dailyChallengeTier: viewModel.dailyChallengeTier,
-                        playAgainTitle: viewModel.gameMode == .dailyChallenge ? "PLAY CLASSIC" : "PLAY AGAIN",
-                        canUndo: viewModel.canUseUndo,
-                        onUseBomb: {
-                            viewModel.watchAdForBomb()
-                        },
-                        onDoubleScore: {
-                            viewModel.watchAdForDoubleScore()
-                        },
-                        onUndo: {
-                            viewModel.useUndo()
-                        },
-                        onShare: {
-                            ShareHelper.shareScoreCard(
-                                score: viewModel.engine.score,
-                                blasts: viewModel.engine.totalBlasts,
-                                maxCombo: viewModel.engine.maxCombo,
-                                piecesPlaced: viewModel.engine.piecesPlaced,
-                                gameMode: viewModel.gameMode,
-                                dailySummary: viewModel.dailyShareText
-                            )
-                        },
+                        viewModel: viewModel,
                         onPlayAgain: {
-                            sessionGameCount += 1
-                            if viewModel.gameMode == .dailyChallenge {
-                                // One daily per day: "playing again" used to start a random,
-                                // untimed game that still posted to the daily leaderboard.
-                                // Switching the mode starts Classic via onChange below.
-                                selectedMode = .classic
-                            } else {
-                                viewModel.startGame(mode: viewModel.gameMode)
+                            leaveFinishedGame {
+                                if viewModel.gameMode == .dailyChallenge {
+                                    // One Daily per day; changing the mode starts Classic (see below)
+                                    selectedMode = .classic
+                                } else {
+                                    viewModel.startGame(mode: viewModel.gameMode)
+                                }
                             }
                         },
                         onMainMenu: {
-                            sessionGameCount += 1
-                            // Show interstitial before returning to menu
-                            AdManager.shared.showInterstitialIfNeeded(sessionGameCount: sessionGameCount) {
-                                DispatchQueue.main.async {
-                                    withAnimation {
-                                        selectedMode = nil
-                                    }
-                                }
-                            }
+                            leaveFinishedGame { withAnimation { selectedMode = nil } }
                         }
                     )
                     .transition(.opacity)
-                    // A happy game over (new best, gold medal)? Maybe ask for a rating
+                    // After a few games: ask for a rating, once
                     .task { await maybeAskForReview() }
                 }
             } else {
@@ -112,54 +73,60 @@ struct ContentView: View {
             // Purely informational, so touches pass through to the game underneath.
             VStack(spacing: 8) {
                 if let achievement = achievementToast {
-                    AchievementToast(achievement: achievement)
+                    RewardToast(icon: achievement.icon, caption: "Achievement unlocked!",
+                                title: achievement.name, coins: achievement.coinReward)
                         .transition(.move(edge: .top).combined(with: .opacity))
-                        .onAppear {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                                withAnimation {
-                                    achievementToast = nil
-                                }
-                            }
-                        }
                 }
                 if let mission = missionToast {
-                    MissionToast(mission: mission)
+                    RewardToast(icon: "checkmark.circle.fill", caption: "Mission complete!",
+                                title: mission.title, coins: mission.reward)
                         .transition(.move(edge: .top).combined(with: .opacity))
-                        .onAppear {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                                withAnimation {
-                                    missionToast = nil
-                                }
-                            }
-                        }
                 }
                 Spacer()
             }
             .padding(.top, 60)
             .allowsHitTesting(false)
+
+            if ads.isLoadingOffer {
+                LoadingAdView().transition(.opacity)
+            }
+            if isOffline {
+                OfflineView().transition(.opacity)
+            }
         }
+        .animation(.easeInOut(duration: 0.25), value: isOffline)
+        .animation(.easeInOut(duration: 0.2), value: ads.isLoadingOffer)
         .animation(.easeInOut(duration: 0.3), value: selectedMode)
         .preferredColorScheme(.dark)
         .onChange(of: selectedMode) { _, newMode in
             if let mode = newMode {
-                viewModel.startGame(mode: mode)
+                viewModel.startOrResume(mode: mode)
             } else {
                 // Returned to menu — check daily reward
                 checkDailyReward()
             }
         }
-        .task {
-            // Screenshot runs skip ads, tracking and Game Center prompts
-            guard !isScreenshotRun else { return }
-
-            // Request ATT permission once UI is visible, then start AdMob SDK.
+        .onChange(of: isOffline) { _, offline in
+            if offline {
+                viewModel.pauseIfPlaying()
+                showDailyReward = false // a sheet would lie on top of the offline screen
+            } else {
+                ads.refresh()
+                checkDailyReward()
+            }
+        }
+        // Every way an ad can be missing ends up here, so the player is always told
+        .alert("No ad right now", isPresented: Binding(get: { ads.notice != nil }, set: { if !$0 { ads.notice = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(ads.notice ?? "")
+        }
+        // Privacy, tracking and Game Center questions wait until onboarding is done, so a new
+        // player sees the game before any system dialog — and then only one at a time
+        .task(id: hasSeenOnboarding) {
+            guard hasSeenOnboarding, !isScreenshotRun else { return }
             try? await Task.sleep(for: .seconds(1))
-            AdManager.shared.requestTrackingThenConfigure()
-
-            // Load IAP products
-            await StoreManager.shared.loadProducts()
-
-            // Authenticate with Game Center for leaderboards
+            ads.start()
             LeaderboardManager.shared.configure()
         }
         // Tutorial finished or skipped: straight into a real game
@@ -171,17 +138,9 @@ struct ContentView: View {
             }
         }
         .onChange(of: viewModel.wantsQuitToMenu) { _, wantsQuit in
-            if wantsQuit {
-                sessionGameCount += 1
-                AdManager.shared.showInterstitialIfNeeded(sessionGameCount: sessionGameCount) {
-                    DispatchQueue.main.async {
-                        withAnimation {
-                            selectedMode = nil
-                        }
-                        viewModel.wantsQuitToMenu = false
-                    }
-                }
-            }
+            guard wantsQuit else { return }
+            viewModel.wantsQuitToMenu = false
+            ads.showInterstitialIfDue { withAnimation { selectedMode = nil } }
         }
         // Show daily reward popup on first appear
         .onAppear {
@@ -199,6 +158,7 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             MissionManager.shared.refreshIfNewDay()
+            if hasSeenOnboarding && !isScreenshotRun { ads.refresh() }
             if DailyChallengeDate.key() != lastDailyRewardCheckDay {
                 checkDailyReward()
             }
@@ -206,24 +166,35 @@ struct ContentView: View {
         .sheet(isPresented: $showDailyReward) {
             DailyRewardPopupView()
         }
-        // Watch for new achievement unlocks
-        .onChange(of: AchievementManager.shared.recentlyUnlocked?.id) { _, newID in
-            if newID != nil {
-                withAnimation {
-                    achievementToast = AchievementManager.shared.recentlyUnlocked
-                }
-                AchievementManager.shared.recentlyUnlocked = nil
-            }
+        // Achievements, one toast after the other
+        .task(id: AchievementManager.shared.toastQueue.first?.id) {
+            guard let achievement = AchievementManager.shared.toastQueue.first else { return }
+            withAnimation { achievementToast = achievement }
+            try? await Task.sleep(for: .seconds(2.5))
+            withAnimation { achievementToast = nil }
+            try? await Task.sleep(for: .seconds(0.4))
+            // Moving on changes the task's id, which starts the next toast
+            if !AchievementManager.shared.toastQueue.isEmpty { AchievementManager.shared.toastQueue.removeFirst() }
         }
-        // ...and for completed daily missions
+        // Completed missions: a newer one replaces the older, and restarts the time
         .onChange(of: MissionManager.shared.recentlyCompleted) { _, mission in
-            if let mission {
-                withAnimation {
-                    missionToast = mission
-                }
-                MissionManager.shared.recentlyCompleted = nil
-            }
+            guard let mission else { return }
+            withAnimation { missionToast = mission }
+            MissionManager.shared.recentlyCompleted = nil
         }
+        .task(id: missionToast) {
+            guard missionToast != nil, (try? await Task.sleep(for: .seconds(3))) != nil else { return }
+            withAnimation { missionToast = nil }
+        }
+    }
+
+    /// The game is only playable online. (Onboarding isn't blocked: it needs nothing.)
+    private var isOffline: Bool { network.isOffline && hasSeenOnboarding && !isScreenshotRun }
+
+    /// Between games: count the finished one, show an ad if it's time, then go on.
+    private func leaveFinishedGame(then next: @escaping () -> Void) {
+        ads.gameFinished()
+        ads.showInterstitialIfDue(then: next)
     }
 
     #if DEBUG
@@ -236,9 +207,8 @@ struct ContentView: View {
             selectedMode = .classic
         case "board", "gameover":
             if scenario == "gameover" {
-                // A previous best to beat (→ NEW BEST) and coins to pay for UNDO
-                ScoreManager.shared.submitScore(2_980, mode: .classic)
-                CoinManager.shared.earn(300, source: "screenshots")
+                // A previous best to beat (→ NEW BEST)
+                ScoreManager.shared.submitScore(2_980, mode: .classic, gridSize: SettingsManager.shared.gridSize)
             }
             selectedMode = .classic
             // Give the game screen a moment to appear, then swap in the hand-made board
@@ -261,10 +231,9 @@ struct ContentView: View {
     }
     #endif
 
-    /// Ask for an App Store rating after a happy game (a new personal best, a gold
-    /// medal) from a regular player — ReviewPromptManager has the rules. Apple's own
-    /// prompt does the asking and decides whether it really appears (at most 3 times
-    /// a year; never in TestFlight builds). No rewards: the App Store rules forbid them.
+    /// Ask for an App Store rating, once, after a few games — ReviewPromptManager has the rules.
+    /// Apple's own prompt does the asking and decides whether it really appears (never in
+    /// TestFlight builds). No rewards: the App Store rules forbid them.
     @MainActor
     private func maybeAskForReview() async {
         guard !isScreenshotRun else { return }
@@ -276,10 +245,12 @@ struct ContentView: View {
             return
         }
         let reviews = ReviewPromptManager.shared
-        guard reviews.shouldAsk(isNewBest: viewModel.isNewBest && viewModel.bestScoreBeforeGame > 0,
-                                isGoldMedal: viewModel.dailyChallengeTier == .gold,
+        let isHappyMoment = (viewModel.isNewBest && viewModel.bestScoreBeforeGame > 0)
+            || viewModel.dailyChallengeTier == .gold
+        guard reviews.shouldAsk(isHappyMoment: isHappyMoment,
                                 gamesPlayed: StatsManager.shared.totalGamesPlayed) else { return }
         reviews.didAsk()
+        ads.postponeInterstitial() // not a rating prompt and an ad right after each other
         requestReview()
     }
 
@@ -288,10 +259,10 @@ struct ContentView: View {
         lastDailyRewardCheckDay = DailyChallengeDate.key()
         // The app may have been suspended for days — make sure the popup shows the right day
         StreakManager.shared.resetStreakIfDayWasMissed()
-        if hasSeenOnboarding && selectedMode == nil && !StreakManager.shared.hasClaimedToday {
+        if hasSeenOnboarding && selectedMode == nil && !isOffline && !StreakManager.shared.hasClaimedToday {
             // Small delay to let the view settle
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                showDailyReward = true
+                if selectedMode == nil && !isOffline { showDailyReward = true }
             }
         }
     }
@@ -309,89 +280,3 @@ enum ScreenshotScenario {
     static let current = ProcessInfo.processInfo.environment["SCREENSHOT_SCENARIO"]
 }
 #endif
-
-// MARK: - Mission Toast
-
-/// "Mission complete!" banner, styled like the achievement toast.
-private struct MissionToast: View {
-    let mission: DailyMission
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.title2)
-                .foregroundStyle(Color(red: 0.0, green: 0.722, blue: 0.580))
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Mission complete!")
-                    .font(.system(.caption2, design: .rounded))
-                    .foregroundStyle(Color.candyMuted)
-                Text(mission.title)
-                    .font(.system(.subheadline, design: .rounded))
-                    .fontWeight(.bold)
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
-            }
-
-            Spacer()
-
-            HStack(spacing: 4) {
-                CoinIcon(size: 18)
-                Text("+\(mission.reward)")
-                    .font(.system(.subheadline, design: .rounded))
-                    .fontWeight(.bold)
-                    .foregroundStyle(.yellow)
-            }
-        }
-        .padding(16)
-        .frame(maxWidth: 400)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color.candyInk.opacity(0.95))
-                .shadow(color: .black.opacity(0.5), radius: 10)
-        )
-        .padding(.horizontal, 20)
-    }
-}
-
-// MARK: - Achievement Toast
-
-private struct AchievementToast: View {
-    let achievement: Achievement
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: achievement.icon)
-                .font(.title2)
-                .foregroundStyle(Color(red: 0.882, green: 0.439, blue: 0.333))
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Achievement Unlocked!")
-                    .font(.system(.caption2, design: .rounded))
-                    .foregroundStyle(Color.candyMuted)
-                Text(achievement.name)
-                    .font(.system(.headline, design: .rounded))
-                    .fontWeight(.bold)
-                    .foregroundStyle(.white)
-            }
-
-            Spacer()
-
-            HStack(spacing: 4) {
-                CoinIcon(size: 18)
-                Text("+\(achievement.coinReward)")
-                    .font(.system(.subheadline, design: .rounded))
-                    .fontWeight(.bold)
-                    .foregroundStyle(.yellow)
-            }
-        }
-        .padding(16)
-        .frame(maxWidth: 400)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color.candyInk.opacity(0.95))
-                .shadow(color: .black.opacity(0.5), radius: 10)
-        )
-        .padding(.horizontal, 20)
-    }
-}

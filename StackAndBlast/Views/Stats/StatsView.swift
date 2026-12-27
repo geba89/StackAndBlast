@@ -30,7 +30,7 @@ struct StatsView: View {
                             StatCard(title: "Best Combo", value: "\(stats.highestCombo)x", icon: "bolt.fill")
                             StatCard(title: "Best Score", value: formatNumber(stats.highestSingleGameScore), icon: "trophy.fill")
                             StatCard(title: "Coins Earned", value: formatNumber(coinManager.totalEarned), icon: "star.circle.fill")
-                            StatCard(title: "Coins Spent", value: formatNumber(coinManager.totalSpent), icon: "cart.fill")
+                            StatCard(title: "Coins Spent", value: formatNumber(coinManager.totalSpent), icon: "paintpalette.fill")
                         }
 
                         // Daily challenges completed
@@ -48,9 +48,15 @@ struct StatsView: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(.bottom, 12)
 
-                            HighScoreRow(label: "Classic", score: scoreManager.classicHighScore, icon: "flame.fill")
-                            HighScoreRow(label: "Daily Challenge", score: scoreManager.dailyChallengeHighScore, icon: "calendar")
-                            HighScoreRow(label: "Blast Rush", score: scoreManager.blastRushHighScore, icon: "bolt.fill")
+                            // Classic has a best per board size: list the ones that were played
+                            ForEach([8, 9, 10, 12].filter {
+                                $0 == SettingsManager.shared.gridSize || scoreManager.highScore(for: .classic, gridSize: $0) > 0
+                            }, id: \.self) { size in
+                                HighScoreRow(label: "Classic \(size)×\(size)",
+                                             score: scoreManager.highScore(for: .classic, gridSize: size), icon: "flame.fill")
+                            }
+                            HighScoreRow(label: "Daily Challenge", score: scoreManager.highScore(for: .dailyChallenge), icon: "calendar")
+                            HighScoreRow(label: "Blast Rush", score: scoreManager.highScore(for: .blastRush), icon: "bolt.fill")
                         }
                         .padding(16)
                         .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
@@ -110,7 +116,7 @@ struct StatsView: View {
 // MARK: - High Score Row
 
 private struct HighScoreRow: View {
-    let label: String
+    let label: LocalizedStringKey
     let score: Int
     let icon: String
 

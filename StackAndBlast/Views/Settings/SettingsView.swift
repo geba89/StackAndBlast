@@ -9,7 +9,10 @@ struct SettingsView: View {
     @State private var isColorblindMode = SettingsManager.shared.isColorblindMode
     @State private var selectedGridSize = SettingsManager.shared.gridSize
     @State private var showSkinPicker = false
-    @State private var showStore = false
+    @State private var isMusicEnabled = SettingsManager.shared.isMusicEnabled
+    @State private var isReminderEnabled = ReminderManager.shared.isEnabled
+    /// Result of a tapped "Restore Purchases", or why the reminder couldn't be turned on.
+    @State private var message: String?
 
     private let gridSizeOptions = [8, 9, 10, 12]
 
@@ -29,6 +32,12 @@ struct SettingsView: View {
                         )
                         Divider().background(Color.white.opacity(0.1))
                         SettingsToggleRow(
+                            icon: "music.note",
+                            title: "Music",
+                            isOn: $isMusicEnabled
+                        )
+                        Divider().background(Color.white.opacity(0.1))
+                        SettingsToggleRow(
                             icon: "iphone.radiowaves.left.and.right",
                             title: "Haptics",
                             isOn: $isHapticsEnabled
@@ -38,6 +47,12 @@ struct SettingsView: View {
                             icon: "eye",
                             title: "Colorblind Mode",
                             isOn: $isColorblindMode
+                        )
+                        Divider().background(Color.white.opacity(0.1))
+                        SettingsToggleRow(
+                            icon: "bell.fill",
+                            title: "Daily Challenge reminder",
+                            isOn: $isReminderEnabled
                         )
                     }
                     .background(Color.white.opacity(0.05))
@@ -63,7 +78,7 @@ struct SettingsView: View {
                         }
                         .pickerStyle(.segmented)
 
-                        Text("Takes effect on your next game · Daily Challenge is always 9×9")
+                        Text("For Classic, from your next game on. Blast Rush and the Daily Challenge are always 9×9.")
                             .font(.system(.caption2, design: .rounded))
                             .foregroundStyle(Color.candyMuted)
                     }
@@ -91,34 +106,24 @@ struct SettingsView: View {
                     }
                     .padding(.horizontal)
 
-                    // Store + Restore Purchases
-                    VStack(spacing: 12) {
-                        Button {
-                            showStore = true
-                        } label: {
-                            HStack {
-                                Image(systemName: "cart.fill")
-                                    .font(.title3)
-                                Text("STORE")
-                                    .font(.system(.headline, design: .rounded))
-                                    .fontWeight(.bold)
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
+                    // Boosters: how to earn them
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("BOOSTERS")
+                            .font(.system(.caption, design: .rounded))
+                            .fontWeight(.bold)
+                            .foregroundStyle(Color.candyMuted)
+                        Text("Every blast charges your next free booster. Chain reactions charge twice as fast!")
+                            .font(.system(.caption2, design: .rounded))
+                            .foregroundStyle(Color.candyMuted)
+                        ForEach(BoosterType.allCases, id: \.self) { booster in
+                            LegendRow(title: booster.name, text: booster.hint) {
+                                Image(systemName: booster.icon).font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
                             }
-                            .foregroundStyle(.white)
-                            .padding()
-                            .background(Color(red: 0.0, green: 0.722, blue: 0.580), in: RoundedRectangle(cornerRadius: 12))
-                        }
-
-                        Button {
-                            Task { await StoreManager.shared.restorePurchases() }
-                        } label: {
-                            Text("Restore Purchases")
-                                .font(.system(.subheadline, design: .rounded))
-                                .foregroundStyle(Color.candyMuted)
                         }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
                     .padding(.horizontal)
 
                     // Power-up legend
@@ -133,20 +138,8 @@ struct SettingsView: View {
                             .foregroundStyle(Color.candyMuted)
 
                         ForEach(PowerUpType.allCases, id: \.rawValue) { powerUp in
-                            HStack(spacing: 12) {
-                                Text(powerUp.symbol)
-                                    .font(.system(size: 24))
-                                    .frame(width: 36, height: 36)
-                                    .background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(powerUp.name)
-                                        .font(.system(.subheadline, design: .rounded))
-                                        .fontWeight(.semibold)
-                                        .foregroundStyle(.white)
-                                    Text(powerUp.description)
-                                        .font(.system(.caption2, design: .rounded))
-                                        .foregroundStyle(Color.candyMuted)
-                                }
+                            LegendRow(title: powerUp.name, text: powerUp.description) {
+                                Text(powerUp.symbol).font(.system(size: 24))
                             }
                         }
                     }
@@ -172,6 +165,17 @@ struct SettingsView: View {
                         Divider().background(Color.white.opacity(0.1))
                         SettingsLinkRow(icon: "envelope", title: "Contact Us",
                                         url: URL(string: "mailto:piotr@gebski.cloud")!)
+                        if AdManager.shared.needsPrivacyOptions {
+                            Divider().background(Color.white.opacity(0.1))
+                            SettingsButtonRow(icon: "hand.raised", title: "Privacy choices") {
+                                AdManager.shared.showPrivacyOptions()
+                            }
+                        }
+                        Divider().background(Color.white.opacity(0.1))
+                        // For purchases from versions before 1.2
+                        SettingsButtonRow(icon: "arrow.clockwise", title: "Restore Purchases") {
+                            Task { await restorePurchases() }
+                        }
                     }
                     .background(Color.white.opacity(0.05))
                     .cornerRadius(12)
@@ -193,8 +197,23 @@ struct SettingsView: View {
             .fullScreenCover(isPresented: $showSkinPicker) {
                 SkinPickerView()
             }
-            .fullScreenCover(isPresented: $showStore) {
-                StoreView()
+            .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+                Button("OK", role: .cancel) {}
+            }
+            .onChange(of: isMusicEnabled) { _, newValue in
+                SettingsManager.shared.isMusicEnabled = newValue
+                AudioManager.shared.setMusicEnabled(newValue)
+                AnalyticsManager.shared.logSettingChanged(setting: "music", value: "\(newValue)")
+            }
+            .onChange(of: isReminderEnabled) { _, newValue in
+                guard newValue != ReminderManager.shared.isEnabled else { return }
+                Task {
+                    let isOn = await ReminderManager.shared.setEnabled(newValue)
+                    if newValue && !isOn {
+                        isReminderEnabled = false
+                        message = String(localized: "Allow notifications for Stack & Blast in the Settings app to get a reminder.")
+                    }
+                }
             }
             .onChange(of: isSoundEnabled) { _, newValue in
                 SettingsManager.shared.isSoundEnabled = newValue
@@ -219,11 +238,71 @@ struct SettingsView: View {
     }
 }
 
+// MARK: - Rows
+
+private extension SettingsView {
+    @MainActor func restorePurchases() async {
+        switch await PurchaseHistory.shared.restore() {
+        case true?: message = String(localized: "Your purchases are restored.")
+        case false?: message = String(localized: "There are no purchases to restore.")
+        case nil: message = String(localized: "The App Store couldn't be reached. Please try again.")
+        }
+    }
+}
+
+/// An icon with a name and one line of explanation (boosters, power-ups).
+private struct LegendRow<Icon: View>: View {
+    let title: String
+    let text: String
+    @ViewBuilder let icon: Icon
+
+    var body: some View {
+        HStack(spacing: 12) {
+            icon
+                .frame(width: 36, height: 36)
+                .background(Color.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text(text)
+                    .font(.system(.caption2, design: .rounded))
+                    .foregroundStyle(Color.candyMuted)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct SettingsButtonRow: View {
+    let icon: String
+    let title: LocalizedStringKey
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                Image(systemName: icon)
+                    .font(.title3)
+                    .foregroundStyle(.white.opacity(0.7))
+                    .frame(width: 30)
+                Text(title)
+                    .font(.system(.body, design: .rounded))
+                    .foregroundStyle(.white)
+                Spacer()
+            }
+            .padding(.horizontal)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
+        }
+    }
+}
+
 // MARK: - Link Row
 
 private struct SettingsLinkRow: View {
     let icon: String
-    let title: String
+    let title: LocalizedStringKey
     let url: URL
 
     var body: some View {
@@ -251,7 +330,7 @@ private struct SettingsLinkRow: View {
 
 private struct SettingsToggleRow: View {
     let icon: String
-    let title: String
+    let title: LocalizedStringKey
     @Binding var isOn: Bool
 
     var body: some View {
@@ -264,7 +343,7 @@ private struct SettingsToggleRow: View {
                 .font(.system(.body, design: .rounded))
                 .foregroundStyle(.white)
             Spacer()
-            Toggle("", isOn: $isOn)
+            Toggle(title, isOn: $isOn) // the label is hidden, but VoiceOver reads it
                 .labelsHidden()
                 .tint(Color(red: 0.0, green: 0.722, blue: 0.580))
         }

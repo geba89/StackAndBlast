@@ -2,29 +2,19 @@ import SwiftUI
 
 /// Score summary screen shown when the game ends.
 struct GameOverView: View {
-    let score: Int
-    /// Best score for this mode (including this game).
-    let bestScore: Int
-    /// Whether this game set a new personal best.
-    let isNewBest: Bool
-    let maxCombo: Int
-    let totalBlasts: Int
-    let piecesPlaced: Int
-    let hasContinued: Bool
-    let gameMode: GameMode
-    let hasDoubledScore: Bool
-    let coinsEarned: Int
-    let dailyChallengeTier: DailyChallengeTier?
-    /// "PLAY AGAIN", or "PLAY CLASSIC" after the (once-a-day) Daily Challenge.
-    let playAgainTitle: String
-    /// Whether the last move can be taken back for coins (Classic only).
-    let canUndo: Bool
-    let onUseBomb: () -> Void
-    let onDoubleScore: () -> Void
-    let onUndo: () -> Void
-    let onShare: () -> Void
+    let viewModel: GameViewModel
     let onPlayAgain: () -> Void
     let onMainMenu: () -> Void
+
+    @State private var isReminderOn = ReminderManager.shared.isEnabled
+    @State private var isReminderBlocked = false
+
+    private var engine: GameEngine { viewModel.engine }
+    private var isDaily: Bool { viewModel.gameMode == .dailyChallenge }
+    /// Best score for this mode and board size (including this game).
+    private var bestScore: Int {
+        max(engine.score, ScoreManager.shared.highScore(for: viewModel.gameMode, gridSize: GameConstants.gridSize))
+    }
 
     var body: some View {
         ZStack {
@@ -54,10 +44,10 @@ struct GameOverView: View {
                     .font(.system(size: 13, weight: .heavy, design: .rounded))
                     .tracking(1.2)
                     .foregroundStyle(.white.opacity(0.6))
-                OutlinedTitle(text: score.grouped, size: 54)
+                OutlinedTitle(text: engine.score.grouped, size: 54)
 
                 // Personal best: celebrate a new one, otherwise show the target to beat
-                if isNewBest {
+                if viewModel.isNewBest {
                     NewBestRibbon()
                         .padding(.top, 6)
                 } else if bestScore > 0 {
@@ -72,71 +62,81 @@ struct GameOverView: View {
                 }
             }
 
-            // Coin earnings + daily challenge medal
-            if coinsEarned > 0 || dailyChallengeTier != nil {
-                HStack(spacing: 8) {
-                    if coinsEarned > 0 {
-                        HStack(spacing: 6) {
-                            CoinIcon(size: 20)
-                            Text("+\(coinsEarned)")
-                                .font(.system(size: 17, weight: .black, design: .rounded))
-                                .foregroundStyle(Color.candyGold)
-                        }
+            // Coin earnings, daily challenge medal and streak
+            HStack(spacing: 8) {
+                if viewModel.coinsEarnedThisGame > 0 {
+                    CoinAmount(amount: viewModel.coinsEarnedThisGame, size: 17)
+                        .contentTransition(.numericText())
                         .candyChip()
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(coinsEarned) coins earned")
-                    }
-                    if let tier = dailyChallengeTier {
-                        DailyChallengeTierBadge(tier: tier)
-                    }
+                }
+                if let tier = viewModel.dailyChallengeTier {
+                    DailyChallengeTierBadge(tier: tier)
+                }
+                if isDaily {
+                    Label("\(DailyChallengeRewardManager.shared.currentStreak)", systemImage: "flame.fill")
+                        .font(.system(size: 15, weight: .black, design: .rounded))
+                        .foregroundStyle(Color(hex: 0xFF9A3C))
+                        .candyChip()
+                        .accessibilityLabel("\(DailyChallengeRewardManager.shared.currentStreak)-day streak")
                 }
             }
 
             // Stats
             HStack(spacing: 10) {
-                StatTile(label: "BLASTS", value: "\(totalBlasts)")
-                StatTile(label: "BEST COMBO", value: maxCombo > 0 ? "×\(maxCombo)" : "-")
-                StatTile(label: "PIECES", value: "\(piecesPlaced)")
+                StatTile(label: "BLASTS", value: "\(engine.totalBlasts)")
+                StatTile(label: "BEST COMBO", value: engine.maxCombo > 0 ? "×\(engine.maxCombo)" : "-")
+                StatTile(label: "PIECES", value: "\(engine.piecesPlaced)")
             }
 
             // Action buttons
             VStack(spacing: 10) {
-                // USE BOMB — classic mode only, when ad is loaded and not yet used.
-                // Hidden once the score is doubled: a doubled score is final, and
-                // continuing would carry the doubled score into more play.
-                if gameMode == .classic && !hasContinued && !hasDoubledScore && AdManager.shared.isRewardedAdReady {
-                    Button(action: onUseBomb) {
-                        AdOfferLabel(icon: "flame.fill", title: "USE BOMB", subtitle: "Watch an ad to clear a 6×6 area")
+                // Ad offers are always shown when they apply: if no ad is available, tapping
+                // one says so, instead of the button silently being absent
+                if viewModel.gameMode == .classic && !engine.hasContinued {
+                    Button(action: viewModel.watchAdToContinue) {
+                        AdOfferLabel(icon: "flame.fill", title: "CONTINUE",
+                                     subtitle: "Watch an ad, clear a 6×6 area, play on")
                     }
                     .buttonStyle(ChunkyButtonStyle(colors: .orange, cornerRadius: 18, depth: 5))
                 }
 
-                // DOUBLE SCORE — classic mode only, when ad is loaded and not yet used
-                if gameMode == .classic && !hasDoubledScore && AdManager.shared.isDoubleScoreAdReady {
-                    Button(action: onDoubleScore) {
-                        AdOfferLabel(icon: "arrow.up.forward", title: "DOUBLE SCORE", subtitle: "Watch an ad to 2× your score")
+                if viewModel.coinsEarnedThisGame > 0 && !viewModel.hasDoubledCoins {
+                    Button(action: viewModel.watchAdForDoubleCoins) {
+                        AdOfferLabel(icon: "star.circle.fill", title: "DOUBLE COINS",
+                                     subtitle: "Watch an ad for +\(viewModel.coinsEarnedThisGame) coins")
                     }
                     .buttonStyle(ChunkyButtonStyle(colors: .blue, cornerRadius: 18, depth: 5))
                 }
 
-                // UNDO — take back the move that ended the game, for coins
-                if canUndo {
-                    Button(action: onUndo) {
-                        HStack(spacing: 8) {
-                            Image(systemName: "arrow.uturn.backward")
-                                .font(.system(size: 16, weight: .bold))
-                            Text("UNDO LAST MOVE")
-                                .font(.system(size: 16, weight: .black, design: .rounded))
-                            CoinAmount(amount: GameConstants.coinUndoPrice, size: 14)
+                // Take back the move that ended the game, if there's an undo left
+                if viewModel.canUse(.undo) {
+                    Button(action: viewModel.useUndo) {
+                        Label("UNDO LAST MOVE", systemImage: "arrow.uturn.backward")
+                            .font(.system(size: 16, weight: .black, design: .rounded))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 48)
+                    }
+                    .buttonStyle(ChunkyButtonStyle(colors: .purple, cornerRadius: 16, depth: 5))
+                }
+
+                if isDaily && !isReminderOn {
+                    Button {
+                        Task {
+                            isReminderOn = await ReminderManager.shared.setEnabled(true)
+                            isReminderBlocked = !isReminderOn
                         }
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 48)
+                    } label: {
+                        Label("REMIND ME TOMORROW", systemImage: "bell.fill")
+                            .font(.system(size: 16, weight: .black, design: .rounded))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 48)
                     }
                     .buttonStyle(ChunkyButtonStyle(colors: .purple, cornerRadius: 16, depth: 5))
                 }
 
                 Button(action: onPlayAgain) {
-                    Label(playAgainTitle, systemImage: "play.fill")
+                    // The Daily is once a day
+                    Label(isDaily ? "PLAY CLASSIC" : "PLAY AGAIN", systemImage: "play.fill")
                         .font(.system(size: 21, weight: .black, design: .rounded))
                         .frame(maxWidth: .infinity)
                         .frame(height: 58)
@@ -144,7 +144,7 @@ struct GameOverView: View {
                 .buttonStyle(ChunkyButtonStyle(colors: .green, cornerRadius: 20, depth: 6))
 
                 HStack(spacing: 10) {
-                    Button(action: onShare) {
+                    Button(action: share) {
                         Label("SHARE", systemImage: "square.and.arrow.up")
                             .font(.system(size: 15, weight: .black, design: .rounded))
                             .frame(maxWidth: .infinity)
@@ -171,6 +171,18 @@ struct GameOverView: View {
         .overlay(RoundedRectangle(cornerRadius: 32, style: .continuous).strokeBorder(.white.opacity(0.14), lineWidth: 1.5))
         .shadow(color: .black.opacity(0.45), radius: 28, y: 14)
         .padding(.horizontal, 20)
+        .alert("Notifications are off", isPresented: $isReminderBlocked) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Allow notifications for Stack & Blast in the Settings app to get a reminder.")
+        }
+    }
+
+    private func share() {
+        ShareHelper.shareScoreCard(
+            score: engine.score, blasts: engine.totalBlasts, maxCombo: engine.maxCombo,
+            piecesPlaced: engine.piecesPlaced, gameMode: viewModel.gameMode,
+            dailySummary: viewModel.dailyShareText)
     }
 }
 
@@ -205,8 +217,8 @@ private struct NewBestRibbon: View {
 /// Label for a rewarded-ad offer: icon, title and a line about what the ad gives.
 private struct AdOfferLabel: View {
     let icon: String
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
 
     var body: some View {
         HStack(spacing: 12) {
@@ -257,7 +269,7 @@ private struct DailyChallengeTierBadge: View {
 // MARK: - Stat Tile
 
 private struct StatTile: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String
 
     var body: some View {

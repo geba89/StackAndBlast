@@ -97,9 +97,9 @@ final class GameEngine {
     // MARK: - Public API
 
     /// Start a new game: reset grid, score, and deal the first tray.
-    func startNewGame() {
-        // Lock in the grid size from Settings for this whole game
-        GameConstants.useGridSize(SettingsManager.shared.gridSize)
+    /// - Parameter gridSize: the board for this whole game; by default the one from Settings.
+    func startNewGame(gridSize: Int = SettingsManager.shared.gridSize) {
+        GameConstants.useGridSize(gridSize)
         pieceGenerator.clearSeed()
         resetBoard()
         inventory = .standard

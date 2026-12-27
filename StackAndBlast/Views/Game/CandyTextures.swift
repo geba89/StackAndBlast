@@ -113,14 +113,38 @@ enum CandyTextures {
                                locations: [0, 0.48, 1],
                                from: CGPoint(x: 0, y: 0), to: CGPoint(x: 0, y: size.height))
 
-            // Bevel: a dark band along the bottom makes the block look thick
-            color.mixed(with: .black, 0.42).setFill()
+            // Thickness: the block's side shows below its face, following the rounded corners
             let bevel = max(2, (size.height * 0.1).rounded())
-            UIRectFill(CGRect(x: 0, y: size.height - bevel, width: size.width, height: bevel))
+            let side = UIBezierPath(rect: rect)
+            side.append(UIBezierPath(roundedRect: CGRect(x: 0, y: -bevel, width: size.width, height: size.height),
+                                     cornerRadius: cornerRadius))
+            side.usesEvenOddFillRule = true
+            cg.saveGState()
+            cg.clip(to: CGRect(x: 0, y: size.height / 2, width: size.width, height: size.height / 2))
+            color.mixed(with: .black, 0.45).setFill()
+            side.fill()
+            cg.restoreGState()
 
-            // Rim light along the top edge
-            UIColor.white.withAlphaComponent(0.45).setFill()
-            UIRectFill(CGRect(x: 0, y: 0, width: size.width, height: max(1, size.height * 0.05)))
+            // Rim light: a bright line inside the edge that fades out toward the bottom
+            let line = max(1, size.width * 0.045)
+            let rim = UIBezierPath(roundedRect: rect.insetBy(dx: line / 2, dy: line / 2), cornerRadius: cornerRadius)
+            cg.saveGState()
+            cg.addPath(rim.cgPath)
+            cg.setLineWidth(line)
+            cg.replacePathWithStrokedPath()
+            cg.clip()
+            drawLinearGradient(in: cg, colors: [UIColor.white.withAlphaComponent(0.75), UIColor.white.withAlphaComponent(0)],
+                               locations: [0, 0.7], from: .zero, to: CGPoint(x: 0, y: size.height))
+            cg.restoreGState()
+
+            // Light shining through the candy from below, in the block's own color
+            cg.saveGState()
+            cg.translateBy(x: size.width * 0.62, y: size.height * 0.74)
+            cg.scaleBy(x: 1, y: 0.6)
+            let shine = color.mixed(with: .white, 0.45)
+            drawRadialGradient(in: cg, colors: [shine.withAlphaComponent(0.5), shine.withAlphaComponent(0)],
+                               radius: size.width * 0.42)
+            cg.restoreGState()
 
             // Gloss: a soft white glow toward the top-left
             cg.saveGState()
@@ -158,6 +182,65 @@ enum CandyTextures {
                                colors: [UIColor.black.withAlphaComponent(0.32), UIColor.black.withAlphaComponent(0)],
                                locations: [0, 1],
                                from: .zero, to: CGPoint(x: 0, y: size.height * 0.3))
+        }
+        return store(SKTexture(image: image), key)
+    }
+
+    // MARK: Effects
+
+    /// A soft white dot. Tinted and added to what's behind it, it becomes a spark or a glow.
+    static let glow: SKTexture = {
+        let side: CGFloat = 64
+        return SKTexture(image: UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).image {
+            $0.cgContext.translateBy(x: side / 2, y: side / 2)
+            drawRadialGradient(in: $0.cgContext, colors: [.white, UIColor.white.withAlphaComponent(0)], radius: side / 2)
+        })
+    }()
+
+    /// A bold chevron pointing right, with a dark edge so it reads on every block color.
+    static let arrow: SKTexture = {
+        let side: CGFloat = 48
+        return SKTexture(image: UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).image { _ in
+            let path = UIBezierPath()
+            path.move(to: CGPoint(x: 17, y: 11))
+            path.addLine(to: CGPoint(x: 31, y: 24))
+            path.addLine(to: CGPoint(x: 17, y: 37))
+            path.lineCapStyle = .round
+            path.lineJoinStyle = .round
+            path.lineWidth = 14
+            CandyPalette.ink.withAlphaComponent(0.7).setStroke()
+            path.stroke()
+            path.lineWidth = 7
+            UIColor.white.setStroke()
+            path.stroke()
+        })
+    }()
+
+    /// A white film in the shape of a block, tinted by the animated skins.
+    static func film(size: CGSize, cornerRadius: CGFloat) -> SKTexture {
+        shape("film", size: size) { rect in
+            UIColor.white.setFill()
+            UIBezierPath(roundedRect: rect, cornerRadius: cornerRadius).fill()
+        }
+    }
+
+    /// The outline of a block (neon skin).
+    static func outline(size: CGSize, cornerRadius: CGFloat) -> SKTexture {
+        shape("outline", size: size) { rect in
+            let width = max(2, rect.width * 0.08)
+            let path = UIBezierPath(roundedRect: rect.insetBy(dx: width / 2, dy: width / 2), cornerRadius: cornerRadius)
+            path.lineWidth = width
+            UIColor.white.setStroke()
+            path.stroke()
+        }
+    }
+
+    private static func shape(_ name: String, size requested: CGSize, draw: (CGRect) -> Void) -> SKTexture {
+        let size = drawable(requested)
+        let key = "\(name)|\(size.width)x\(size.height)"
+        if let cached = cache[key] { return cached }
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            draw(CGRect(origin: .zero, size: size))
         }
         return store(SKTexture(image: image), key)
     }

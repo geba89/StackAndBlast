@@ -71,29 +71,10 @@ private struct SkinCard: View {
     let onSelect: () -> Void
     let onCoinPurchase: () -> Void
 
-    /// Check if skin is unlocked via gameplay, coin purchase, OR IAP bundle.
+    /// Unlocked by playing, bought with coins, or bought in an earlier version.
     private var isUnlocked: Bool {
-        // Touch purchaseTrigger to ensure SwiftUI re-evaluates after coin buys
-        _ = purchaseTrigger
-        if skin.isUnlocked() { return true }
-        // Check IAP skin bundles
-        let store = StoreManager.shared
-        if skin.id == "neon" && store.purchasedSkinBundles.contains(StoreManager.ProductID.skinBundleNeon.rawValue) {
-            return true
-        }
-        if skin.id == "galaxy" && store.purchasedSkinBundles.contains(StoreManager.ProductID.skinBundleGalaxy.rawValue) {
-            return true
-        }
-        return false
-    }
-
-    /// Whether this skin can be bought via IAP.
-    private var iapProductID: StoreManager.ProductID? {
-        switch skin.id {
-        case "neon": return .skinBundleNeon
-        case "galaxy": return .skinBundleGalaxy
-        default: return nil
-        }
+        _ = purchaseTrigger // makes SwiftUI check again after a coin purchase
+        return skin.isUnlocked() || PurchaseHistory.shared.ownsSkin(skin.id)
     }
 
     var body: some View {
@@ -133,21 +114,7 @@ private struct SkinCard: View {
 
             // Lock/unlock/buy status
             if !isUnlocked {
-                if let productID = iapProductID,
-                   let product = StoreManager.shared.product(for: productID) {
-                    // Can buy via IAP
-                    Button {
-                        Task { await StoreManager.shared.purchase(product) }
-                    } label: {
-                        Text("Buy \(product.displayPrice)")
-                            .font(.system(.caption, design: .rounded))
-                            .fontWeight(.bold)
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(Color(red: 0.424, green: 0.361, blue: 0.906), in: Capsule())
-                    }
-                } else if let price = skin.coinPrice {
+                if let price = skin.coinPrice {
                     // Can buy with coins
                     Button {
                         if SkinManager.shared.purchaseSkin(skin.id) {

@@ -66,55 +66,28 @@ struct GameView: View {
                     }
                     .frame(height: 64)
 
-                    // Second row: goal (+ the clock in timed modes) · coin power-ups
+                    // Second row: goal (+ the clock in timed modes) · boosters
                     HStack(spacing: 8) {
                         GoalChip(goal: viewModel.engine.currentMinGroupSize)
                         if viewModel.gameMode == .blastRush || viewModel.gameMode == .dailyChallenge {
-                            TimerChip(timeRemaining: viewModel.timeRemaining)
+                            TimerChip(viewModel: viewModel)
                         }
                         Spacer(minLength: 4)
 
-                        // Coin power-ups — usable during active play only, so they fade out
-                        // when paused or at game over. They keep their space, so the board never moves.
+                        // Boosters — usable during active play only, so they fade out when paused or
+                        // at game over. They keep their space, so the board never moves.
+                        // (The Daily Challenge has none: the same tools for everyone.)
                         HStack(spacing: 10) {
-                            CoinPowerUpButton(
-                                icon: "flame.fill",
-                                name: "Bomb",
-                                remaining: GameConstants.maxCoinBombsPerGame - viewModel.coinBombsUsed,
-                                price: GameConstants.coinBombPrice,
-                                isEnabled: viewModel.canUseCoinBomb,
-                                isActive: viewModel.isCoinBombMode
-                            ) {
-                                // Tapping again while targeting backs out (coins are only spent on detonation)
-                                if viewModel.isCoinBombMode {
-                                    viewModel.cancelCoinBomb()
-                                } else {
-                                    viewModel.activateCoinBomb()
-                                }
-                            }
-
-                            // Shuffle and Undo (hidden in Daily Challenge — its pieces are fixed)
-                            if viewModel.gameMode != .dailyChallenge {
-                                CoinPowerUpButton(
-                                    icon: "shuffle",
-                                    name: "Shuffle",
-                                    remaining: GameConstants.maxShufflesPerGame - viewModel.shufflesUsed,
-                                    price: GameConstants.coinShufflePrice,
-                                    isEnabled: viewModel.canUseShuffle,
-                                    isActive: false
-                                ) {
-                                    viewModel.useShuffle()
-                                }
-
-                                CoinPowerUpButton(
-                                    icon: "arrow.uturn.backward",
-                                    name: "Undo",
-                                    remaining: GameConstants.maxUndosPerGame - viewModel.undosUsed,
-                                    price: GameConstants.coinUndoPrice,
-                                    isEnabled: viewModel.canUseUndo,
-                                    isActive: false
-                                ) {
-                                    viewModel.useUndo()
+                            if viewModel.engine.inventory.isEnabled {
+                                ForEach(BoosterType.allCases, id: \.self) { booster in
+                                    BoosterButton(
+                                        booster: booster,
+                                        inventory: viewModel.engine.inventory,
+                                        isEnabled: viewModel.canUse(booster),
+                                        isActive: booster == .bomb && viewModel.isBombTargeting
+                                    ) {
+                                        viewModel.use(booster)
+                                    }
                                 }
                             }
                         }
@@ -131,10 +104,10 @@ struct GameView: View {
                     })
 
                     // Targeting hint — after the bomb ad nothing else tells the player what to do
-                    if viewModel.isBombMode || viewModel.isCoinBombMode {
+                    if viewModel.isBombMode || viewModel.isBombTargeting {
                         HintBanner(
                             icon: "flame.fill",
-                            text: viewModel.isCoinBombMode
+                            text: viewModel.isBombTargeting
                                 ? "Tap the grid to drop your bomb · tap 🔥 again to cancel"
                                 : "Tap the grid to drop your bomb"
                         )
@@ -145,7 +118,7 @@ struct GameView: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.top, 6)
-                .animation(.easeInOut(duration: 0.2), value: viewModel.isBombMode || viewModel.isCoinBombMode)
+                .animation(.easeInOut(duration: 0.2), value: viewModel.isBombMode || viewModel.isBombTargeting)
             }
 
             // Pause overlay
@@ -186,7 +159,7 @@ struct GameView: View {
 
     @State private var showSettings = false
 
-    /// Whether the coin power-up row is usable (active play, not paused).
+    /// Whether the booster row is usable (active play, not paused).
     private var showsPowerUps: Bool {
         viewModel.engine.state == .playing && !viewModel.isPaused
     }
@@ -278,7 +251,10 @@ private struct GoalChip: View {
 
 /// Countdown for Blast Rush and the Daily Challenge. Turns red and blinks under 10 seconds.
 private struct TimerChip: View {
-    let timeRemaining: TimeInterval
+    /// The clock is read here and not in GameView, so its ten updates a second redraw only this chip.
+    let viewModel: GameViewModel
+
+    private var timeRemaining: TimeInterval { viewModel.timeRemaining }
 
     private var isUrgent: Bool { timeRemaining < 10 }
 
@@ -305,42 +281,50 @@ private struct TimerChip: View {
     }
 }
 
-/// A coin power-up: a chunky purple button with a count badge, its price below.
-private struct CoinPowerUpButton: View {
-    let icon: String
-    let name: String
-    let remaining: Int
-    let price: Int
+/// A booster button with a badge for how many the player has. The one the charge meter is
+/// filling up for shows the progress below it.
+private struct BoosterButton: View {
+    let booster: BoosterType
+    let inventory: PowerUpInventory
     let isEnabled: Bool
-    /// Bomb targeting in progress (tap again to cancel).
+    /// Choosing a spot for the bomb (tap again to cancel).
     let isActive: Bool
     let action: () -> Void
 
-    private var isUsable: Bool { isEnabled || isActive }
+    private var count: Int { inventory.count(of: booster) }
+    private var isNext: Bool { inventory.nextReward == booster }
 
     var body: some View {
-        VStack(spacing: 1) {
+        VStack(spacing: 4) {
             Button(action: action) {
-                Image(systemName: icon)
+                Image(systemName: booster.icon)
                     .font(.system(size: 19, weight: .bold))
                     .frame(width: 44, height: 40)
             }
             .buttonStyle(ChunkyButtonStyle(colors: isActive ? .orange : .purple, cornerRadius: 14, depth: 4))
-            .disabled(!isUsable)
+            .disabled(!isEnabled && !isActive)
             .overlay(alignment: .topTrailing) {
-                Text("\(remaining)")
-                    .font(.system(size: 11, weight: .black, design: .rounded))
+                Text("\(count)")
+                    .font(.system(size: 12, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
-                    .frame(minWidth: 18, minHeight: 18)
-                    .background(Circle().fill(Color(hex: 0xFF4D6D)))
+                    .frame(minWidth: 19, minHeight: 19)
+                    .background(Circle().fill(count > 0 ? Color(hex: 0x1FBF6B) : Color(hex: 0x6B6796)))
                     .offset(x: 6, y: -6)
-                    .opacity(isUsable ? 1 : 0.6)
             }
-            CoinAmount(amount: price, size: 11)
-                .opacity(isUsable ? 1 : 0.55)
+
+            HStack(spacing: 2) {
+                ForEach(0..<GameConstants.chargePerPowerUp, id: \.self) { step in
+                    Capsule()
+                        .fill(step < inventory.charge ? Color.candyGold : .white.opacity(0.2))
+                        .frame(width: 9, height: 4)
+                }
+            }
+            .opacity(isNext ? 1 : 0)
+            .animation(.spring(duration: 0.3), value: inventory.charge)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(name), \(remaining) left, \(price) coins")
+        .accessibilityLabel("\(booster.name), \(count) left")
+        .accessibilityHint(booster.hint)
     }
 }
 
@@ -387,7 +371,7 @@ private struct PauseOverlay: View {
 }
 
 private struct PauseButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let icon: String
     let colors: CandyButtonColors
     let action: () -> Void
@@ -464,7 +448,7 @@ private struct TutorialCardView: View {
 /// Touches pass straight through it to the board underneath.
 private struct HintBanner: View {
     let icon: String
-    let text: String
+    let text: LocalizedStringKey
 
     var body: some View {
         HStack(spacing: 8) {
