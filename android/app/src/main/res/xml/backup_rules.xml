@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the player's progress. Privacy answers and ad data belong to this device. -->
+<full-backup-content>
+    <include domain="sharedpref" path="game.xml" />
+    <include domain="file" path="saves/" />
+</full-backup-content>

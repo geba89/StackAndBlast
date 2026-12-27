@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same wording as the iOS app (StackAndBlast/Resources/Localizable.xcstrings) -->
+<resources>
+
+    <!-- General -->
+    <string name="logo_spoken">Stack and Blast</string>
+    <string name="back">Wstecz</string>
+    <string name="close">Zamknij</string>
+    <string name="ok">OK</string>
+    <string name="next">DALEJ</string>
+    <string name="skip">Pomiń</string>
+    <string name="menu">MENU</string>
+    <string name="score">WYNIK</string>
+    <string name="best">Najlepszy wynik</string>
+    <string name="score_spoken">Wynik: %1$d</string>
+    <string name="best_score">REKORD %1$s</string>
+    <string name="new_best">NOWY REKORD!</string>
+    <string name="previous_best">Poprzedni rekord: %1$s</string>
+    <string name="blast_rush">Blast Rush</string>
+    <string name="daily_challenge">Wyzwanie dnia</string>
+
+    <!-- Menu -->
+    <string name="play">GRAJ</string>
+    <string name="play_new">Najpierw krótka lekcja</string>
+    <string name="play_classic_text">Klasyczny · bez końca</string>
+    <string name="play_saved">Twoja gra · %1$s pkt</string>
+    <string name="continue_run">Dokończ grę</string>
+    <string name="daily_challenge_title">WYZWANIE DNIA</string>
+    <string name="daily_text">Dzisiejsza plansza · %1$d sekund</string>
+    <string name="daily_done">WYZWANIE ZALICZONE</string>
+    <string name="daily_done_text">Jutro nowa plansza</string>
+    <string name="daily_streak">Seria wyzwań: %1$d</string>
+    <string name="new_tag">NOWE</string>
+    <string name="blast_rush_title">BLAST RUSH</string>
+    <string name="blast_rush_text">%1$d sekund · +%2$d s za wybuch</string>
+    <string name="missions_title">MISJE</string>
+    <string name="how_to_play">JAK GRAĆ</string>
+    <string name="bonus_ad">OBEJRZYJ REKLAMĘ: +%1$d MONET</string>
+
+    <!-- Game -->
+    <string name="pause">Pauza</string>
+    <string name="paused">PAUZA</string>
+    <string name="resume">WZNÓW</string>
+    <string name="restart">OD NOWA</string>
+    <string name="quit">WYJDŹ</string>
+    <string name="goal">CEL</string>
+    <string name="goal_spoken">Cel, połączone klocki: %1$d</string>
+    <string name="goal_raised">CEL %1$d</string>
+    <string name="goal_raised_text">Wybuch wymaga teraz tylu połączonych klocków: %1$d</string>
+    <string name="time_left">Pozostały czas</string>
+    <string name="combo_hud">COMBO ×%1$d</string>
+    <string name="combo">COMBO ×%1$d!</string>
+    <string name="chain_badge">ŁAŃCUCH ×%1$d!</string>
+    <string name="preview_blast">WYBUCH! %1$d</string>
+    <string name="preview_chain">ŁAŃCUCH ×%1$d</string>
+    <string name="board_spoken">Plansza %1$d na %2$d, pod nią Twoje elementy. Przeciągnij element na planszę.</string>
+
+    <!-- Boosters and power-ups -->
+    <string name="boosters">DOPALACZE</string>
+    <string name="boosters_note">Każdy wybuch ładuje kolejny darmowy dopalacz. Reakcje łańcuchowe ładują dwa razy szybciej!</string>
+    <string name="bomb">Bomba</string>
+    <string name="bomb_hint">Czyści obszar 6×6</string>
+    <string name="bomb_earned">ZDOBYTA BOMBA!</string>
+    <string name="bomb_place">Dotknij planszy, aby zrzucić bombę</string>
+    <string name="bomb_place_cancel">Dotknij planszy, aby zrzucić bombę · dotknij 🔥, aby anulować</string>
+    <string name="shuffle">Tasowanie</string>
+    <string name="shuffle_hint">Wymienia elementy na nowe</string>
+    <string name="shuffle_earned">ZDOBYTE TASOWANIE!</string>
+    <string name="undo">Cofnij</string>
+    <string name="undo_hint">Cofa ostatni ruch</string>
+    <string name="undo_earned">ZDOBYTE COFNIĘCIE!</string>
+    <string name="booster_spoken">%1$s, pozostało: %2$d. %3$s.</string>
+    <string name="charge_spoken">Ładowanie kolejnego: %1$d z %2$d.</string>
+    <string name="power_ups">MOCE SPECJALNE</string>
+    <string name="power_ups_note">Moce specjalne pojawiają się co kilka rund wśród elementów. Połóż je na planszy, aby zadziałały!</string>
+    <string name="color_bomb">Bomba koloru</string>
+    <string name="color_bomb_text">Usuwa WSZYSTKIE klocki najczęstszego koloru na planszy</string>
+    <string name="row_blast">Wybuch rzędu</string>
+    <string name="row_blast_text">Usuwa cały rząd, w którym go położysz</string>
+    <string name="column_blast">Wybuch kolumny</string>
+    <string name="column_blast_text">Usuwa całą kolumnę, w której go położysz</string>
+
+    <!-- Game over -->
+    <string name="game_over">KONIEC GRY</string>
+    <string name="blasts">WYBUCHY</string>
+    <string name="best_combo">NAJLEPSZE COMBO</string>
+    <string name="pieces">ELEMENTY</string>
+    <string name="continue_title">GRAJ DALEJ</string>
+    <string name="continue_text">Obejrzyj reklamę, wyczyść 6×6 i graj</string>
+    <string name="double_coins">PODWÓJ MONETY</string>
+    <string name="double_coins_text">Obejrzyj reklamę, monety: +%1$d</string>
+    <string name="undo_last_move">COFNIJ OSTATNI RUCH</string>
+    <string name="remind_me">PRZYPOMNIJ JUTRO</string>
+    <string name="play_again">ZAGRAJ PONOWNIE</string>
+    <string name="play_classic">GRAJ W KLASYCZNY</string>
+    <string name="share">UDOSTĘPNIJ</string>
+    <string name="bronze">Brąz</string>
+    <string name="silver">Srebro</string>
+    <string name="gold">Złoto</string>
+    <string name="share_score">Mój wynik w Stack &amp; Blast: %1$s! Pobijesz go?</string>
+    <string name="share_daily">Stack &amp; Blast, wyzwanie dnia %1$s</string>
+    <string name="share_combo">najlepsze combo ×%1$d</string>
+    <string name="share_more">i jeszcze wybuchów: %1$d</string>
+
+    <!-- Tutorial -->
+    <string name="lesson_blast">ZRÓB WYBUCH</string>
+    <string name="lesson_blast_do">Przeciągnij niebieski element na świecące pola. Gdy połączy się tyle klocków jednego koloru: %1$d, wybuchną!</string>
+    <string name="lesson_blast_done">Bum! 💥 Stykające się klocki jednego koloru tworzą grupę. Gdy osiągnie cel, wybucha i daje punkty.</string>
+    <string name="lesson_push">PODMUCH</string>
+    <string name="lesson_push_do">Wybuch odpycha klocki dookoła. Upuść fioletowy element i patrz, jak sąsiedzi odlatują!</string>
+    <string name="lesson_push_done">Klocki obok wybuchu przesuwają się o jedno pole, a te wypchnięte za krawędź znikają!</string>
+    <string name="lesson_chain">REAKCJA ŁAŃCUCHOWA</string>
+    <string name="lesson_chain_do">Rozbij koralowe klocki. Podmuch przesunie samotny zielony klocek w górę, prosto w lukę…</string>
+    <string name="lesson_chain_done">ŁAŃCUCH! Przesunięty klocek domknął zielony rząd. Każde ogniwo łańcucha podwaja punkty: ×2, ×4, ×8…</string>
+    <string name="lesson_power_ups">MOCE SPECJALNE</string>
+    <string name="lesson_power_ups_do">Złote elementy to moce specjalne. Upuść ★ bombę koloru na świecące pole.</string>
+    <string name="lesson_power_ups_done">★ usunęła wszystkie różowe klocki, czyli najczęstszy kolor! Wypatruj też → wybuchu rzędu i ↓ wybuchu kolumny.</string>
+    <string name="lesson_ready">WSZYSTKO JASNE!</string>
+    <string name="lesson_ready_text">CEL na górze pokazuje, ile połączonych klocków potrzeba do wybuchu: na start %1$d, potem coraz więcej. Każdy wybuch ładuje darmowy dopalacz. Gra kończy się, gdy żaden element się nie mieści. Powodzenia!</string>
+    <string name="lets_play">GRAMY!</string>
+
+    <!-- Onboarding -->
+    <string name="intro_place">UKŁADAJ ELEMENTY</string>
+    <string name="intro_place_text">Przeciągaj elementy z dołu na planszę</string>
+    <string name="intro_match">ŁĄCZ KOLORY</string>
+    <string name="intro_match_text">Połącz co najmniej tyle klocków jednego koloru: %1$d. Aktualną liczbę pokazuje CEL</string>
+    <string name="intro_chain">PODMUCH</string>
+    <string name="intro_chain_text">Wybuchy odpychają sąsiednie klocki</string>
+    <string name="intro_bomb">UŻYJ BOMBY</string>
+    <string name="intro_bomb_text">Koniec gry w trybie klasycznym? Obejrzyj reklamę, wyczyść obszar 6×6 i graj dalej</string>
+
+    <!-- Settings -->
+    <string name="settings">Ustawienia</string>
+    <string name="settings_button">USTAWIENIA</string>
+    <string name="sound">Dźwięk</string>
+    <string name="music">Muzyka</string>
+    <string name="haptics">Wibracje</string>
+    <string name="color_blind">Tryb dla daltonistów</string>
+    <string name="grid_size">Rozmiar planszy</string>
+    <string name="grid_size_note">Dla trybu klasycznego, od następnej gry. Blast Rush i wyzwanie dnia mają zawsze planszę 9×9.</string>
+    <string name="rate">Oceń Stack &amp; Blast</string>
+    <string name="privacy_policy">Polityka prywatności</string>
+    <string name="privacy_choices">Ustawienia prywatności</string>
+    <string name="privacy_failed">Nie udało się otworzyć ustawień prywatności. Spróbuj ponownie.</string>
+    <string name="terms">Regulamin</string>
+    <string name="faq">FAQ i pomoc</string>
+    <string name="contact">Kontakt</string>
+    <string name="version">Wersja %1$s</string>
+
+    <!-- Reminder -->
+    <string name="reminder">Przypomnienie o wyzwaniu dnia</string>
+    <string name="reminder_channel">Przypomnienie o wyzwaniu dnia</string>
+    <string name="reminder_title">Dzisiejsze wyzwanie dnia czeka 💥</string>
+    <string name="reminder_text">60 sekund, jedna próba. Nie przerywaj serii!</string>
+    <string name="notifications_off">Powiadomienia są wyłączone</string>
+    <string name="notifications_off_text">Aby dostawać przypomnienia, zezwól na powiadomienia Stack &amp; Blast w ustawieniach Androida.</string>
+    <string name="open_settings">Otwórz ustawienia</string>
+
+    <!-- Ads and connection -->
+    <string name="loading_ad">Wczytywanie reklamy…</string>
+    <string name="no_ad">Brak reklamy</string>
+    <string name="no_ad_text">Teraz nie ma dostępnej reklamy. Spróbuj ponownie za chwilę.</string>
+    <string name="offline">Brak internetu</string>
+    <string name="offline_text">Stack &amp; Blast jest za darmo dzięki reklamom, dlatego wymaga połączenia z internetem. Twoja gra jest zapisana.</string>
+    <string name="offline_waiting">Czekam na połączenie…</string>
+    <string name="leaderboards">Rankingi</string>
+
+    <!-- Daily login reward -->
+    <string name="daily_reward">NAGRODA DNIA</string>
+    <string name="day_number">Dzień %1$d</string>
+    <string name="day_short">D%1$d</string>
+    <string name="day_spoken">Dzień %1$d, monety: %2$d</string>
+    <string name="claim_coins">ODBIERZ MONETY: %1$d</string>
+    <string name="continue_button">DALEJ</string>
+
+    <!-- Missions -->
+    <string name="missions">Misje dnia</string>
+    <string name="missions_left">Nowe misje za %1$d godz. %2$d min</string>
+    <string name="missions_all">Ukończ wszystkie 3 misje</string>
+    <string name="missions_note">Misje liczą się w trybie klasycznym, Blast Rush i wyzwaniu dnia. Monety dostajesz od razu po ukończeniu misji.</string>
+    <string name="mission_complete">Misja ukończona!</string>
+    <string name="mission_big_blast">Rozbij grupę %1$d+ klocków</string>
+    <string name="mission_combo">Zrób combo ×%1$d w jednym ruchu</string>
+    <string name="mission_score">Zdobądź %1$s pkt w jednej grze</string>
+    <string name="mission_blast_rush">Zagraj w Blast Rush</string>
+    <string name="mission_daily">Ukończ dzisiejsze wyzwanie dnia</string>
+
+    <!-- Statistics -->
+    <string name="stats">Statystyki</string>
+    <string name="stat_games">Rozegrane gry</string>
+    <string name="stat_score">Suma punktów</string>
+    <string name="stat_blasts">Wszystkie wybuchy</string>
+    <string name="stat_pieces">Ułożone elementy</string>
+    <string name="stat_combo">Najlepsze combo</string>
+    <string name="stat_best">Najlepszy wynik</string>
+    <string name="stat_earned">Zdobyte monety</string>
+    <string name="stat_spent">Wydane monety</string>
+    <string name="stat_dailies">Wyzwania dnia</string>
+    <string name="high_scores">REKORDY</string>
+    <string name="classic_size">Klasyczny %1$d×%2$d</string>
+
+    <!-- Achievements -->
+    <string name="achievements">Osiągnięcia</string>
+    <string name="achievements_button">OSIĄGNIĘCIA</string>
+    <string name="achievement_unlocked">Osiągnięcie odblokowane!</string>
+    <string name="earned">Zdobyte</string>
+    <string name="ach_first_blast">Pierwszy wybuch</string>
+    <string name="ach_first_blast_text">Wywołaj pierwszy wybuch</string>
+    <string name="ach_chain_master">Mistrz łańcuchów</string>
+    <string name="ach_chain_master_text">Zrób combo ×3 w jednym ruchu</string>
+    <string name="ach_centurion">Centurion</string>
+    <string name="ach_centurion_text">Zdobądź 100+ pkt w jednej grze</string>
+    <string name="ach_speed_demon">Demon prędkości</string>
+    <string name="ach_speed_demon_text">Ułóż 50 elementów w jednej grze</string>
+    <string name="ach_marathoner">Maratończyk</string>
+    <string name="ach_marathoner_text">Zagraj 25 gier</string>
+    <string name="ach_high_roller">Gracz o wysokie stawki</string>
+    <string name="ach_high_roller_text">Zdobądź 500+ pkt w jednej grze</string>
+    <string name="ach_blast_legend">Legenda wybuchów</string>
+    <string name="ach_blast_legend_text">Wywołaj łącznie 500 wybuchów</string>
+    <string name="ach_piece_master">Mistrz układania</string>
+    <string name="ach_piece_master_text">Ułóż łącznie 1000 elementów</string>
+    <string name="ach_cascade_king">Król kaskad</string>
+    <string name="ach_cascade_king_text">Zrób combo ×5 w jednym ruchu</string>
+    <string name="ach_five_thousand">Pięć tysięcy</string>
+    <string name="ach_five_thousand_text">Zdobądź 5000+ pkt w jednej grze</string>
+
+    <!-- Skins -->
+    <string name="skins">Skórki klocków</string>
+    <string name="skins_button">SKÓRKI KLOCKÓW</string>
+    <string name="animated">Animowana</string>
+    <string name="skin_active">Wybrana</string>
+    <string name="skin_select">Dotknij, aby wybrać</string>
+    <string name="skin_buy">Kup: %1$s, monety: %2$d</string>
+    <string name="unlock_games">Zagraj %1$d gier</string>
+    <string name="unlock_score">Zdobądź %1$s+ pkt w jednej grze</string>
+    <string name="unlock_blasts">Wywołaj %1$d wybuchów</string>
+    <string name="unlock_score_blasts">Zdobądź %1$s+ pkt i wywołaj %2$d wybuchów</string>
+    <string name="skin_default">Domyślna</string>
+    <string name="skin_neon">Neon</string>
+    <string name="skin_pastel">Pastele</string>
+    <string name="skin_retro">Retro</string>
+    <string name="skin_monochrome">Czerń i biel</string>
+    <string name="skin_galaxy">Galaktyka</string>
+    <string name="skin_ocean">Ocean</string>
+    <string name="skin_sunset">Zachód słońca</string>
+    <string name="skin_forest">Las</string>
+    <string name="skin_candy">Cukierki</string>
+    <string name="skin_ice">Lód</string>
+    <string name="skin_holographic">Hologram</string>
+    <string name="skin_lava">Lawa</string>
+    <string name="skin_arctic">Arktyka</string>
+    <string name="skin_sakura">Sakura</string>
+    <string name="skin_midnight">Północ</string>
+    <string name="skin_tropical">Tropiki</string>
+    <string name="skin_ember">Żar</string>
+    <string name="skin_prismatic">Pryzmat</string>
+    <string name="skin_void">Pustka</string>
+
+    <!-- Texts that change with the number -->
+    <plurals name="coins">
+        <item quantity="one">%1$d moneta</item>
+        <item quantity="few">%1$d monety</item>
+        <item quantity="many">%1$d monet</item>
+        <item quantity="other">%1$d monet</item>
+    </plurals>
+    <plurals name="mission_blasts">
+        <item quantity="one">Wywołaj %1$d wybuch</item>
+        <item quantity="few">Wywołaj %1$d wybuchy</item>
+        <item quantity="many">Wywołaj %1$d wybuchów</item>
+        <item quantity="other">Wywołaj %1$d wybuchów</item>
+    </plurals>
+    <plurals name="mission_pieces">
+        <item quantity="one">Ułóż %1$d element</item>
+        <item quantity="few">Ułóż %1$d elementy</item>
+        <item quantity="many">Ułóż %1$d elementów</item>
+        <item quantity="other">Ułóż %1$d elementów</item>
+    </plurals>
+    <plurals name="mission_power_ups">
+        <item quantity="one">Użyj mocy specjalnej</item>
+        <item quantity="few">Użyj mocy specjalnych: %1$d</item>
+        <item quantity="many">Użyj mocy specjalnych: %1$d</item>
+        <item quantity="other">Użyj mocy specjalnych: %1$d</item>
+    </plurals>
+    <plurals name="mission_coral">
+        <item quantity="one">Rozbij %1$d koralową grupę</item>
+        <item quantity="few">Rozbij %1$d koralowe grupy</item>
+        <item quantity="many">Rozbij %1$d koralowych grup</item>
+        <item quantity="other">Rozbij %1$d koralowych grup</item>
+    </plurals>
+    <plurals name="mission_blue">
+        <item quantity="one">Rozbij %1$d niebieską grupę</item>
+        <item quantity="few">Rozbij %1$d niebieskie grupy</item>
+        <item quantity="many">Rozbij %1$d niebieskich grup</item>
+        <item quantity="other">Rozbij %1$d niebieskich grup</item>
+    </plurals>
+    <plurals name="mission_purple">
+        <item quantity="one">Rozbij %1$d fioletową grupę</item>
+        <item quantity="few">Rozbij %1$d fioletowe grupy</item>
+        <item quantity="many">Rozbij %1$d fioletowych grup</item>
+        <item quantity="other">Rozbij %1$d fioletowych grup</item>
+    </plurals>
+    <plurals name="mission_green">
+        <item quantity="one">Rozbij %1$d zieloną grupę</item>
+        <item quantity="few">Rozbij %1$d zielone grupy</item>
+        <item quantity="many">Rozbij %1$d zielonych grup</item>
+        <item quantity="other">Rozbij %1$d zielonych grup</item>
+    </plurals>
+    <plurals name="mission_yellow">
+        <item quantity="one">Rozbij %1$d żółtą grupę</item>
+        <item quantity="few">Rozbij %1$d żółte grupy</item>
+        <item quantity="many">Rozbij %1$d żółtych grup</item>
+        <item quantity="other">Rozbij %1$d żółtych grup</item>
+    </plurals>
+    <plurals name="mission_pink">
+        <item quantity="one">Rozbij %1$d różową grupę</item>
+        <item quantity="few">Rozbij %1$d różowe grupy</item>
+        <item quantity="many">Rozbij %1$d różowych grup</item>
+        <item quantity="other">Rozbij %1$d różowych grup</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#2E2B8F</color>
+    <!-- The background of the icon, so its soft edges disappear -->
+    <color name="splash_background">#2A363F</color>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the player's progress. Privacy answers and ad data belong to this device. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="game.xml" />
+        <include domain="file" path="saves/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="game.xml" />
+        <include domain="file" path="saves/" />
+    </device-transfer>
+</data-extraction-rules>

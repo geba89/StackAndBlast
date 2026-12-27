@@ -1,0 +1,48 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.5.0"
+# Compose 1.12.1. Compose 1.13 (BOM 2026.11.01 and later) needs SDK platform 37.1 as compileSdk
+composeBom = "2026.09.00"
+# Google froze the icon set at this version; the Compose BOM no longer manages it
+materialIcons = "1.7.8"
+activity = "1.13.1"
+lifecycle = "2.11.1"
+core = "1.20.0"
+splashscreen = "1.2.0"
+work = "2.12.0"
+serialization = "1.13.0"
+coroutines = "1.11.0"
+ads = "25.6.0"
+ump = "4.0.0"
+review = "2.0.2"
+junit = "4.13.2"
+# Runs the real screens on the computer, without an emulator
+robolectric = "4.18.1"
+
+[libraries]
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-material-icons = { module = "androidx.compose.material:material-icons-extended", version.ref = "materialIcons" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "core" }
+core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "splashscreen" }
+work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "ads" }
+ump = { module = "com.google.android.ump:user-messaging-platform", version.ref = "ump" }
+play-review = { module = "com.google.android.play:review-ktx", version.ref = "review" }
+junit = { module = "junit:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+compose-ui-test = { module = "androidx.compose.ui:ui-test-junit4" }
+work-testing = { module = "androidx.work:work-testing", version.ref = "work" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

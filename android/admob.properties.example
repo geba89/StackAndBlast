@@ -1,0 +1,6 @@
+# Copy to admob.properties (git-ignored) and fill in the IDs of the ANDROID app in AdMob.
+# The iOS app's IDs must not be used here: AdMob apps and ad units belong to one platform.
+# Debug builds never read this file; they always use Google's public test ads.
+admob.appId=ca-app-pub-0000000000000000~0000000000
+admob.rewardedId=ca-app-pub-0000000000000000/0000000000
+admob.interstitialId=ca-app-pub-0000000000000000/0000000000

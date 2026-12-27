@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- General -->
+    <string name="app_name" translatable="false">Stack &amp; Blast</string>
+    <string name="logo_spoken">Stack and Blast</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="ok">OK</string>
+    <string name="next">NEXT</string>
+    <string name="skip">Skip</string>
+    <string name="menu">MENU</string>
+    <string name="score">SCORE</string>
+    <string name="best">Best score</string>
+    <string name="score_spoken">Score: %1$d</string>
+    <string name="best_score">BEST %1$s</string>
+    <string name="new_best">NEW BEST!</string>
+    <string name="previous_best">Previous best: %1$s</string>
+    <string name="blast_rush">Blast Rush</string>
+    <string name="daily_challenge">Daily Challenge</string>
+
+    <!-- Menu -->
+    <string name="play">PLAY</string>
+    <string name="play_new">Quick lesson first</string>
+    <string name="play_classic_text">Classic · endless</string>
+    <string name="play_saved">Your game · %1$s points</string>
+    <string name="continue_run">Continue your run</string>
+    <string name="daily_challenge_title">DAILY CHALLENGE</string>
+    <string name="daily_text">Today’s board · %1$d seconds</string>
+    <string name="daily_done">DAILY DONE</string>
+    <string name="daily_done_text">A new board tomorrow</string>
+    <string name="daily_streak">Daily streak: %1$d</string>
+    <string name="new_tag">NEW</string>
+    <string name="blast_rush_title">BLAST RUSH</string>
+    <string name="blast_rush_text">%1$d seconds · +%2$ds per blast</string>
+    <string name="missions_title">MISSIONS</string>
+    <string name="how_to_play">HOW TO PLAY</string>
+    <string name="bonus_ad">WATCH AD FOR %1$d COINS</string>
+
+    <!-- Game -->
+    <string name="pause">Pause</string>
+    <string name="paused">PAUSED</string>
+    <string name="resume">RESUME</string>
+    <string name="restart">RESTART</string>
+    <string name="quit">QUIT</string>
+    <string name="goal">GOAL</string>
+    <string name="goal_spoken">Goal: %1$d connected blocks</string>
+    <string name="goal_raised">GOAL %1$d</string>
+    <string name="goal_raised_text">Blasts now need %1$d connected blocks</string>
+    <string name="time_left">Time left</string>
+    <string name="combo_hud">COMBO ×%1$d</string>
+    <string name="combo">COMBO ×%1$d!</string>
+    <string name="chain_badge">CHAIN ×%1$d!</string>
+    <string name="preview_blast">BLAST! %1$d</string>
+    <string name="preview_chain">CHAIN ×%1$d</string>
+    <string name="board_spoken">Game board, %1$d by %2$d, with your pieces below. Drag a piece onto the board.</string>
+
+    <!-- Boosters and power-ups -->
+    <string name="boosters">BOOSTERS</string>
+    <string name="boosters_note">Every blast charges your next free booster. Chain reactions charge twice as fast!</string>
+    <string name="bomb">Bomb</string>
+    <string name="bomb_hint">Clears a 6×6 area</string>
+    <string name="bomb_earned">BOMB EARNED!</string>
+    <string name="bomb_place">Tap the grid to drop your bomb</string>
+    <string name="bomb_place_cancel">Tap the grid to drop your bomb · tap 🔥 again to cancel</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="shuffle_hint">Swaps your pieces for new ones</string>
+    <string name="shuffle_earned">SHUFFLE EARNED!</string>
+    <string name="undo">Undo</string>
+    <string name="undo_hint">Takes back your last move</string>
+    <string name="undo_earned">UNDO EARNED!</string>
+    <string name="booster_spoken">%1$s, %2$d left. %3$s.</string>
+    <string name="charge_spoken">Charge for the next one: %1$d of %2$d.</string>
+    <string name="power_ups">POWER-UPS</string>
+    <string name="power_ups_note">Power-ups appear in your piece tray every few rounds. Place them on the grid to trigger their effect!</string>
+    <string name="color_bomb">Color Bomb</string>
+    <string name="color_bomb_text">Clears ALL blocks of the most common color on the grid</string>
+    <string name="row_blast">Row Blast</string>
+    <string name="row_blast_text">Clears the entire row where placed</string>
+    <string name="column_blast">Column Blast</string>
+    <string name="column_blast_text">Clears the entire column where placed</string>
+
+    <!-- Game over -->
+    <string name="game_over">GAME OVER</string>
+    <string name="blasts">BLASTS</string>
+    <string name="best_combo">BEST COMBO</string>
+    <string name="pieces">PIECES</string>
+    <string name="continue_title">CONTINUE</string>
+    <string name="continue_text">Watch an ad, clear a 6×6 area, play on</string>
+    <string name="double_coins">DOUBLE COINS</string>
+    <string name="double_coins_text">Watch an ad for +%1$d coins</string>
+    <string name="undo_last_move">UNDO LAST MOVE</string>
+    <string name="remind_me">REMIND ME TOMORROW</string>
+    <string name="play_again">PLAY AGAIN</string>
+    <string name="play_classic">PLAY CLASSIC</string>
+    <string name="share">SHARE</string>
+    <string name="bronze">Bronze</string>
+    <string name="silver">Silver</string>
+    <string name="gold">Gold</string>
+    <string name="share_score">I scored %1$s in Stack &amp; Blast! Can you beat me?</string>
+    <string name="share_daily">Stack &amp; Blast Daily %1$s</string>
+    <string name="share_combo">best combo ×%1$d</string>
+    <string name="share_more">+%1$d more blasts</string>
+
+    <!-- Tutorial -->
+    <string name="lesson_blast">MAKE A BLAST</string>
+    <string name="lesson_blast_do">Drag the blue piece onto the glowing cells. When %1$d blocks of one color touch, they BLAST!</string>
+    <string name="lesson_blast_done">Boom! 💥 Touching blocks of the same color form a group. Reach the goal and the group explodes for points.</string>
+    <string name="lesson_push">PUSH</string>
+    <string name="lesson_push_do">Blasts shove the blocks around them outward. Drop the purple piece and watch the neighbors fly!</string>
+    <string name="lesson_push_done">Blocks next to a blast get pushed one step away — and a block pushed off the edge is destroyed!</string>
+    <string name="lesson_chain">CHAIN REACTION</string>
+    <string name="lesson_chain_do">Blast the coral blocks. The push will slide the lone green block up into the gap…</string>
+    <string name="lesson_chain_done">CHAIN! The pushed block completed the green row. Each link in a chain doubles its points: ×2, ×4, ×8…</string>
+    <string name="lesson_power_ups">POWER-UPS</string>
+    <string name="lesson_power_ups_do">Golden pieces in your tray are power-ups. Drop the ★ Color Bomb on the glowing cell.</string>
+    <string name="lesson_power_ups_done">The ★ cleared every pink block — the most common color! Also watch for → Row Blast and ↓ Column Blast.</string>
+    <string name="lesson_ready">YOU’RE READY!</string>
+    <string name="lesson_ready_text">The GOAL at the top shows how many connected blocks a blast needs: %1$d to start, rising as you score. Every blast charges a free booster. The game ends when no piece fits. Good luck!</string>
+    <string name="lets_play">LET’S PLAY!</string>
+
+    <!-- Onboarding -->
+    <string name="intro_place">PLACE PIECES</string>
+    <string name="intro_place_text">Drag pieces from the tray onto the grid</string>
+    <string name="intro_match">MATCH COLORS</string>
+    <string name="intro_match_text">Connect %1$d+ same-color blocks to blast them — watch the GOAL number</string>
+    <string name="intro_chain">CHAIN PUSH</string>
+    <string name="intro_chain_text">Blasts push nearby blocks outward</string>
+    <string name="intro_bomb">USE THE BOMB</string>
+    <string name="intro_bomb_text">Game over in Classic? Watch an ad to clear a 6×6 area and keep playing</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="settings_button">SETTINGS</string>
+    <string name="sound">Sound</string>
+    <string name="music">Music</string>
+    <string name="haptics">Haptics</string>
+    <string name="color_blind">Colorblind Mode</string>
+    <string name="grid_size">Grid Size</string>
+    <string name="grid_size_note">For Classic, from your next game on. Blast Rush and the Daily Challenge are always 9×9.</string>
+    <string name="rate">Rate Stack &amp; Blast</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="privacy_choices">Privacy choices</string>
+    <string name="privacy_failed">Privacy choices couldn’t be opened. Please try again.</string>
+    <string name="terms">Terms of Use</string>
+    <string name="faq">FAQ &amp; Support</string>
+    <string name="contact">Contact Us</string>
+    <string name="version">Version %1$s</string>
+
+    <!-- Reminder -->
+    <string name="reminder">Daily Challenge reminder</string>
+    <string name="reminder_channel">Daily Challenge reminder</string>
+    <string name="reminder_title">Today’s Daily Challenge is waiting 💥</string>
+    <string name="reminder_text">60 seconds, one try. Keep your streak going!</string>
+    <string name="notifications_off">Notifications are off</string>
+    <string name="notifications_off_text">Allow notifications for Stack &amp; Blast in Android’s settings to get a reminder.</string>
+    <string name="open_settings">Open settings</string>
+
+    <!-- Ads and connection -->
+    <string name="loading_ad">Loading ad…</string>
+    <string name="no_ad">No ad right now</string>
+    <string name="no_ad_text">No ad available right now. Please try again in a moment.</string>
+    <string name="offline">You’re offline</string>
+    <string name="offline_text">Stack &amp; Blast is free thanks to ads, so it needs an internet connection. Your game is saved.</string>
+    <string name="offline_waiting">Waiting for a connection…</string>
+    <string name="leaderboards">Leaderboards</string>
+
+    <!-- Daily login reward -->
+    <string name="daily_reward">DAILY REWARD</string>
+    <string name="day_number">Day %1$d</string>
+    <string name="day_short">D%1$d</string>
+    <string name="day_spoken">Day %1$d: %2$d coins</string>
+    <string name="claim_coins">CLAIM %1$d COINS</string>
+    <string name="continue_button">CONTINUE</string>
+
+    <!-- Missions -->
+    <string name="missions">Daily Missions</string>
+    <string name="missions_left">New missions in %1$d h %2$d min</string>
+    <string name="missions_all">Complete all 3 missions</string>
+    <string name="missions_note">Missions count in Classic, Blast Rush and the Daily Challenge. Coins are added as soon as a mission is done.</string>
+    <string name="mission_complete">Mission complete!</string>
+    <string name="mission_big_blast">Blast a group of %1$d+ blocks</string>
+    <string name="mission_combo">Get a ×%1$d combo in one move</string>
+    <string name="mission_score">Score %1$s in one game</string>
+    <string name="mission_blast_rush">Play a game of Blast Rush</string>
+    <string name="mission_daily">Finish today’s Daily Challenge</string>
+
+    <!-- Statistics -->
+    <string name="stats">Lifetime Stats</string>
+    <string name="stat_games">Games Played</string>
+    <string name="stat_score">Total Score</string>
+    <string name="stat_blasts">Total Blasts</string>
+    <string name="stat_pieces">Pieces Placed</string>
+    <string name="stat_combo">Best Combo</string>
+    <string name="stat_best">Best Score</string>
+    <string name="stat_earned">Coins Earned</string>
+    <string name="stat_spent">Coins Spent</string>
+    <string name="stat_dailies">Daily Challenges</string>
+    <string name="high_scores">HIGH SCORES</string>
+    <string name="classic_size">Classic %1$d×%2$d</string>
+
+    <!-- Achievements -->
+    <string name="achievements">Achievements</string>
+    <string name="achievements_button">ACHIEVEMENTS</string>
+    <string name="achievement_unlocked">Achievement unlocked!</string>
+    <string name="earned">Earned</string>
+    <string name="ach_first_blast">First Blast</string>
+    <string name="ach_first_blast_text">Trigger your first blast</string>
+    <string name="ach_chain_master">Chain Master</string>
+    <string name="ach_chain_master_text">Get a 3x combo in a single move</string>
+    <string name="ach_centurion">Centurion</string>
+    <string name="ach_centurion_text">Score 100+ in a single game</string>
+    <string name="ach_speed_demon">Speed Demon</string>
+    <string name="ach_speed_demon_text">Place 50 pieces in a single game</string>
+    <string name="ach_marathoner">Marathoner</string>
+    <string name="ach_marathoner_text">Play 25 games</string>
+    <string name="ach_high_roller">High Roller</string>
+    <string name="ach_high_roller_text">Score 500+ in a single game</string>
+    <string name="ach_blast_legend">Blast Legend</string>
+    <string name="ach_blast_legend_text">Trigger 500 total blasts</string>
+    <string name="ach_piece_master">Piece Master</string>
+    <string name="ach_piece_master_text">Place 1,000 pieces total</string>
+    <string name="ach_cascade_king">Cascade King</string>
+    <string name="ach_cascade_king_text">Get a 5x combo in a single move</string>
+    <string name="ach_five_thousand">Five Thousand</string>
+    <string name="ach_five_thousand_text">Score 5,000+ in a single game</string>
+
+    <!-- Skins -->
+    <string name="skins">Block Skins</string>
+    <string name="skins_button">BLOCK SKINS</string>
+    <string name="animated">Animated</string>
+    <string name="skin_active">Active</string>
+    <string name="skin_select">Tap to select</string>
+    <string name="skin_buy">Buy %1$s for %2$d coins</string>
+    <string name="unlock_games">Play %1$d games</string>
+    <string name="unlock_score">Score %1$s+ in one game</string>
+    <string name="unlock_blasts">Trigger %1$d blasts</string>
+    <string name="unlock_score_blasts">Score %1$s+ and trigger %2$d blasts</string>
+    <string name="skin_default">Default</string>
+    <string name="skin_neon">Neon</string>
+    <string name="skin_pastel">Pastel</string>
+    <string name="skin_retro">Retro</string>
+    <string name="skin_monochrome">Monochrome</string>
+    <string name="skin_galaxy">Galaxy</string>
+    <string name="skin_ocean">Ocean</string>
+    <string name="skin_sunset">Sunset</string>
+    <string name="skin_forest">Forest</string>
+    <string name="skin_candy">Candy</string>
+    <string name="skin_ice">Ice</string>
+    <string name="skin_holographic">Holographic</string>
+    <string name="skin_lava">Lava</string>
+    <string name="skin_arctic">Arctic</string>
+    <string name="skin_sakura">Sakura</string>
+    <string name="skin_midnight">Midnight</string>
+    <string name="skin_tropical">Tropical</string>
+    <string name="skin_ember">Ember</string>
+    <string name="skin_prismatic">Prismatic</string>
+    <string name="skin_void">Void</string>
+
+    <!-- Texts that change with the number -->
+    <plurals name="coins">
+        <item quantity="one">%1$d coin</item>
+        <item quantity="other">%1$d coins</item>
+    </plurals>
+    <plurals name="mission_blasts">
+        <item quantity="one">Trigger %1$d blast</item>
+        <item quantity="other">Trigger %1$d blasts</item>
+    </plurals>
+    <plurals name="mission_pieces">
+        <item quantity="one">Place %1$d piece</item>
+        <item quantity="other">Place %1$d pieces</item>
+    </plurals>
+    <plurals name="mission_power_ups">
+        <item quantity="one">Use a power-up</item>
+        <item quantity="other">Use %1$d power-ups</item>
+    </plurals>
+    <plurals name="mission_coral">
+        <item quantity="one">Blast %1$d coral group</item>
+        <item quantity="other">Blast %1$d coral groups</item>
+    </plurals>
+    <plurals name="mission_blue">
+        <item quantity="one">Blast %1$d blue group</item>
+        <item quantity="other">Blast %1$d blue groups</item>
+    </plurals>
+    <plurals name="mission_purple">
+        <item quantity="one">Blast %1$d purple group</item>
+        <item quantity="other">Blast %1$d purple groups</item>
+    </plurals>
+    <plurals name="mission_green">
+        <item quantity="one">Blast %1$d green group</item>
+        <item quantity="other">Blast %1$d green groups</item>
+    </plurals>
+    <plurals name="mission_yellow">
+        <item quantity="one">Blast %1$d yellow group</item>
+        <item quantity="other">Blast %1$d yellow groups</item>
+    </plurals>
+    <plurals name="mission_pink">
+        <item quantity="one">Blast %1$d pink group</item>
+        <item quantity="other">Blast %1$d pink groups</item>
+    </plurals>
+</resources>
