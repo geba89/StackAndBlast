@@ -40,6 +40,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -108,9 +109,12 @@ class ScreensTest {
         File(folder, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** What a screen reader says about the board, after its size. Chinese and Japanese begin with the size. */
+    private val boardWords get() = app.getString(R.string.board_spoken).substringAfter("%2\$d")
+
     private val board get() = compose.onNode(
         SemanticsMatcher("game board") { node ->
-            node.config.getOrElse(SemanticsProperties.ContentDescription) { emptyList() }.any { it.contains("Game board") || it.contains("Plansza") }
+            node.config.getOrElse(SemanticsProperties.ContentDescription) { emptyList() }.any { it.endsWith(boardWords) }
         }
     )
 
@@ -455,4 +459,46 @@ class ScreensTest {
         playMoves(4)
         picture("81-tablet-game")
     }
+
+    // ---- Google Play pictures: see tools/store/frame_screenshots.py. Skipped in a normal test run ----
+
+    private fun storePictures(language: String) {
+        assumeTrue(System.getProperty("screenshots") != null)
+        fun press(text: Int) = tap(app.getString(text))
+        launchAsRegularPlayer()
+        container.wallet.earn(800, "test")
+        pass()
+        picture("android-$language-menu")
+        press(R.string.missions_title)
+        picture("android-$language-missions")
+        compose.onNodeWithContentDescription(app.getString(R.string.back)).performClick()
+        pass()
+        press(R.string.how_to_play)
+        picture("android-$language-tutorial")
+        // A new start leaves the lesson; the saved coins and settings stay
+        scenario.close()
+        launch()
+        press(R.string.play)
+        playMoves(8)
+        // A fuller board shows the game better. The limit is there because blasts empty it again.
+        repeat(20) { if (game.engine.grid.sumOf { row -> row.count { it != null } } < 32) playMoves(1) }
+        // The mission banner would cover the score
+        pass(9_000)
+        picture("android-$language-board")
+        while (game.engine.state == GameState.PLAYING) playMoves(1)
+        // The achievement banner would cover the title
+        pass(6_000)
+        picture("android-$language-gameover")
+    }
+
+    @Test @Config(qualifiers = "w411dp-h891dp-420dpi") fun storePicturesEn() = storePictures("en")
+    @Test @Config(qualifiers = "pl-w411dp-h891dp-420dpi") fun storePicturesPl() = storePictures("pl")
+    @Test @Config(qualifiers = "de-w411dp-h891dp-420dpi") fun storePicturesDe() = storePictures("de")
+    @Test @Config(qualifiers = "es-w411dp-h891dp-420dpi") fun storePicturesEs() = storePictures("es")
+    @Test @Config(qualifiers = "fr-w411dp-h891dp-420dpi") fun storePicturesFr() = storePictures("fr")
+    @Test @Config(qualifiers = "it-w411dp-h891dp-420dpi") fun storePicturesIt() = storePictures("it")
+    @Test @Config(qualifiers = "ja-w411dp-h891dp-420dpi") fun storePicturesJa() = storePictures("ja")
+    @Test @Config(qualifiers = "ko-w411dp-h891dp-420dpi") fun storePicturesKo() = storePictures("ko")
+    @Test @Config(qualifiers = "pt-rBR-w411dp-h891dp-420dpi") fun storePicturesPtbr() = storePictures("pt-BR")
+    @Test @Config(qualifiers = "b+zh+Hans-w411dp-h891dp-420dpi") fun storePicturesZhhans() = storePictures("zh-Hans")
 }
