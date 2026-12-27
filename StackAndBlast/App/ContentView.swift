@@ -125,7 +125,10 @@ struct ContentView: View {
         // player sees the game before any system dialog — and then only one at a time
         .task(id: hasSeenOnboarding) {
             guard hasSeenOnboarding, !isScreenshotRun else { return }
-            try? await Task.sleep(for: .seconds(1))
+            // The daily reward opens half a second after the menu: let the player claim it first
+            try? await Task.sleep(for: .seconds(1.5))
+            while showDailyReward && !Task.isCancelled { try? await Task.sleep(for: .seconds(0.5)) }
+            guard !Task.isCancelled else { return }
             ads.start()
             LeaderboardManager.shared.configure()
         }

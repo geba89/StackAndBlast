@@ -294,6 +294,8 @@ final class GameViewModel {
     /// Write the running game to disk, so nothing is lost if iOS closes the app.
     private func saveGame() {
         guard gameMode != .tutorial, let state = engine.savedState else { return }
+        // Nothing to continue before the first move. (The Daily is different: it's the day's only try.)
+        guard engine.piecesPlaced > 0 || gameMode == .dailyChallenge else { return }
         SavedGameStore.shared.save(SavedGame(
             mode: gameMode, engine: state, timeRemaining: timeRemaining, dayKey: dailyChallengeDayKey,
             bestScoreBeforeGame: bestScoreBeforeGame, blastColors: blastColorsThisGame, ledger: ledger))

@@ -73,7 +73,7 @@ final class FlowTests: XCTestCase {
         snap("settings-bottom")
         app.buttons["Done"].tap()
 
-        button("PLAY").tap()
+        button("Classic · endless").tap()
         XCTAssertTrue(button("Shuffle").waitForExistence(timeout: 5))
         sleep(1)
         // Drop the first piece on the board: from the tray's left slot to the middle
@@ -120,7 +120,8 @@ final class FlowTests: XCTestCase {
     func testAdBetweenGames() {
         launch()
         settle()
-        button("PLAY").tap()
+        // A new game, or the one another test left behind
+        (button("Classic · endless").exists ? button("Classic · endless") : button("CONTINUE")).tap()
         XCTAssertTrue(button("Pause").waitForExistence(timeout: 5))
         sleep(UInt32(185)) // AdPacing.longestGap since app start
         button("Pause").tap()

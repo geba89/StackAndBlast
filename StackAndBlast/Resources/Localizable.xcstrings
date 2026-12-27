@@ -2245,7 +2245,7 @@
         }
       }
     },
-    "Watch an ad, clear a 6×6 area, play on" : {
+    "Watch an ad, clear a 6×6 area" : {
       "localizations" : {
         "pl" : {
           "stringUnit" : {
@@ -2275,7 +2275,7 @@
         }
       }
     },
-    "Your game · %@ points" : {
+    "Your game · score %@" : {
       "localizations" : {
         "pl" : {
           "stringUnit" : {

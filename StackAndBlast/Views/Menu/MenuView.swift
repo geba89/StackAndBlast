@@ -130,7 +130,7 @@ struct MenuView: View {
                         } label: {
                             if let score = savedScores[.classic] {
                                 CandyMenuLabel(icon: "play.fill", title: String(localized: "CONTINUE"),
-                                               subtitle: String(localized: "Your game · \(score.grouped) points"), big: true)
+                                               subtitle: String(localized: "Your game · score \(score.grouped)"), big: true)
                             } else {
                                 CandyMenuLabel(icon: "play.fill", title: String(localized: "PLAY"),
                                                subtitle: isNewPlayer ? String(localized: "Quick lesson first")

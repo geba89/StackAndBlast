@@ -95,7 +95,7 @@ struct GameOverView: View {
                 if viewModel.gameMode == .classic && !engine.hasContinued {
                     Button(action: viewModel.watchAdToContinue) {
                         AdOfferLabel(icon: "flame.fill", title: "CONTINUE",
-                                     subtitle: "Watch an ad, clear a 6×6 area, play on")
+                                     subtitle: "Watch an ad, clear a 6×6 area")
                     }
                     .buttonStyle(ChunkyButtonStyle(colors: .orange, cornerRadius: 18, depth: 5))
                 }

@@ -86,7 +86,7 @@
     <string name="best_combo">NAJLEPSZE COMBO</string>
     <string name="pieces">ELEMENTY</string>
     <string name="continue_title">GRAJ DALEJ</string>
-    <string name="continue_text">Obejrzyj reklamę, wyczyść 6×6 i graj</string>
+    <string name="continue_text">Obejrzyj reklamę i wyczyść 6×6</string>
     <string name="double_coins">PODWÓJ MONETY</string>
     <string name="double_coins_text">Obejrzyj reklamę, monety: +%1$d</string>
     <string name="undo_last_move">COFNIJ OSTATNI RUCH</string>

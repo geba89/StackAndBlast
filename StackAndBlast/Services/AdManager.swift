@@ -94,6 +94,8 @@ final class AdManager: NSObject {
     /// How long a player waits for an ad they asked for.
     private static let offerTimeout: TimeInterval = 6
 
+    /// Whether the app is ready for the privacy questions (onboarding and daily reward are done).
+    @ObservationIgnored private var mayAsk = false
     @ObservationIgnored private var isGatheringConsent = false
     @ObservationIgnored private var isStarted = false
     @ObservationIgnored private var pacing = AdPacing()
@@ -115,6 +117,7 @@ final class AdManager: NSObject {
     /// Ask for privacy consent where the law requires it, then for tracking permission, then
     /// start loading ads. Safe to call again, e.g. when the connection comes back.
     func start() {
+        mayAsk = true
         guard !isStarted, !isGatheringConsent else { return }
         isGatheringConsent = true
         ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters()) { [weak self] error in
@@ -180,7 +183,11 @@ final class AdManager: NSObject {
 
     /// Back in the foreground or online: replace ads that expired or failed meanwhile.
     func refresh() {
-        guard isStarted else { return start() }
+        guard isStarted else {
+            // Coming to the foreground must not bring up the questions before their time
+            if mayAsk { start() }
+            return
+        }
         rewarded.load()
         if !PurchaseHistory.shared.hasRemovedAds { interstitial.load() }
     }
@@ -195,6 +202,7 @@ final class AdManager: NSObject {
         if rewarded.freshAd != nil { return presentRewarded() }
 
         isLoadingOffer = true
+        mayAsk = true // the player asked for an ad
         refresh()
         let timer = DispatchWorkItem { [weak self] in self?.offerFailed() }
         offerTimer = timer

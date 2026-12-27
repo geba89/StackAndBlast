@@ -77,6 +77,8 @@ struct RewardToast: View {
         .padding(16)
         .frame(maxWidth: 400)
         .candyCard(cornerRadius: 16)
+        // Solid: it slides over other text
+        .background(Color.candyBottom, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .shadow(color: .black.opacity(0.4), radius: 10)
         .padding(.horizontal, 20)
         .accessibilityElement(children: .combine)

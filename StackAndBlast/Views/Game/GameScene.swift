@@ -1822,6 +1822,7 @@ final class GameScene: SKScene {
             let arrow = SKSpriteNode(texture: CandyTextures.arrow, size: CGSize(width: cellSize * 0.5, height: cellSize * 0.5))
             arrow.color = push.to == nil ? UIColor(hex: 0xFF4D6D) : .white
             arrow.colorBlendFactor = 1
+            arrow.alpha = push.to == nil ? 1 : 0.75 // on a full board, losses should stand out
             arrow.zRotation = atan2(to.y - from.y, to.x - from.x) // the texture points right
             arrow.position = CGPoint(x: from.x + (to.x - from.x) * 0.25, y: from.y + (to.y - from.y) * 0.25)
             arrow.zPosition = 3

@@ -242,6 +242,8 @@ class GameViewModel(private val app: AppContainer) : ViewModel(), BoardInput, Bl
     private fun save() {
         if (mode == GameMode.TUTORIAL) return
         val state = engine.savedState ?: return
+        // Nothing to continue before the first move. (The Daily is different: it's the day's only try.)
+        if (engine.piecesPlaced == 0 && mode != GameMode.DAILY_CHALLENGE) return
         app.savedGames.save(SavedGame(mode, state, timeRemaining, dayKey, bestBefore, blastColors.toList(), ledger))
     }
 
