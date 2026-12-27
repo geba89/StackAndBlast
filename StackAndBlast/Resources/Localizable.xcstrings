@@ -12780,19 +12780,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Werbung ansehen, 6×6-Bereich freiräumen"
+            "value" : "Werbung ansehen, 6×6 freiräumen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regarde une pub, dégage une zone de 6×6"
+            "value" : "Regarde une pub, dégage 6×6"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guarda una pubblicità e libera un’area 6×6"
+            "value" : "Guarda una pubblicità, libera 6×6"
           }
         },
         "ja" : {

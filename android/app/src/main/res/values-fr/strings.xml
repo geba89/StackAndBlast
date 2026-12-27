@@ -76,7 +76,7 @@
     <string name="best_combo">COMBO MAX</string>
     <string name="pieces">PIÈCES</string>
     <string name="continue_title">CONTINUER</string>
-    <string name="continue_text">Regarde une pub, dégage une zone de 6×6</string>
+    <string name="continue_text">Regarde une pub, dégage 6×6</string>
     <string name="double_coins">JETONS ×2</string>
     <string name="double_coins_text">Regarde une pub : +%1$d jetons</string>
     <string name="undo_last_move">ANNULER LE COUP</string>

@@ -86,7 +86,8 @@ struct DailyMissionsView: View {
         let calendar = Calendar.current
         let tomorrow = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now) ?? now)
         let minutes = max(0, Int(tomorrow.timeIntervalSince(now) / 60))
-        return "\(minutes / 60)h \(minutes % 60)m"
+        // The system knows how each language shortens hours and minutes
+        return Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .narrow))
     }
 }
 

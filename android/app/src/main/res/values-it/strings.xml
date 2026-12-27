@@ -76,7 +76,7 @@
     <string name="best_combo">COMBO MAX</string>
     <string name="pieces">PEZZI</string>
     <string name="continue_title">CONTINUA</string>
-    <string name="continue_text">Guarda una pubblicità e libera un’area 6×6</string>
+    <string name="continue_text">Guarda una pubblicità, libera 6×6</string>
     <string name="double_coins">MONETE DOPPIE</string>
     <string name="double_coins_text">Guarda una pubblicità: +%1$d monete</string>
     <string name="undo_last_move">ANNULLA MOSSA</string>

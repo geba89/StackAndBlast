@@ -76,7 +76,7 @@
     <string name="best_combo">TOP-COMBO</string>
     <string name="pieces">TEILE</string>
     <string name="continue_title">WEITER</string>
-    <string name="continue_text">Werbung ansehen, 6×6-Bereich freiräumen</string>
+    <string name="continue_text">Werbung ansehen, 6×6 freiräumen</string>
     <string name="double_coins">MÜNZEN ×2</string>
     <string name="double_coins_text">Werbung ansehen: +%1$d Münzen</string>
     <string name="undo_last_move">ZUG ZURÜCKNEHMEN</string>
