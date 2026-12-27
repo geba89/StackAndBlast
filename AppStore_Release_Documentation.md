@@ -372,13 +372,19 @@ Firebase 11.15 and the app itself. Check them again after updating one of these 
 
 | Data type | Purposes | Linked to the user | Tracking |
 |-----------|----------|--------------------|----------|
-| Location: Coarse Location | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | Yes | No |
+| Location: Coarse Location | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | Yes | Yes |
 | Identifiers: Device ID | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | Yes | **Yes** |
-| Usage Data: Product Interaction | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | Yes | No |
-| Usage Data: Advertising Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | Yes | No |
-| Diagnostics: Crash Data | Analytics | No | No |
-| Diagnostics: Performance Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | No | No |
-| Diagnostics: Other Diagnostic Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | No | No |
+| Usage Data: Product Interaction | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | Yes | Yes |
+| Usage Data: Advertising Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | Yes | Yes |
+| Diagnostics: Crash Data | Analytics | No | Yes |
+| Diagnostics: Performance Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | No | Yes |
+| Diagnostics: Other Diagnostic Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | No | Yes |
+
+Published like this on 2026-12-27, plus "Other Usage Data" (Third-Party Advertising, not linked, tracking) from 1.1.
+Google's manifest marks only the Device ID as tracking. We answer Yes for all types, as 1.1 did, because Apple's
+definition covers ad libraries that combine data across apps.
+
+AdMob: the consent message "Stack & Blast - Europe" is published for the iOS app. The Android app needs its own.
 
 ### Privacy Policy Text (for hosting on website)
 
@@ -482,8 +488,8 @@ No login or account creation is required.
 
 **Before submitting 1.2**, in App Store Connect: check the App Privacy answers above and add the new
 leaderboards (`classic_highscore_8`, `_10`, `_12`) to the submission. Remove the in-app purchases from sale
-only once 1.2 is live, because 1.1 still has its shop. In AdMob: publish a privacy message (Privacy & messaging) for the EEA and UK.
-Also update the hosted privacy policy and FAQ, which players open from Settings.
+only once 1.2 is live, because 1.1 still has its shop.
+The website, the App Privacy answers and the AdMob message for Europe are done.
 
 ### Demo Account
 Not applicable — no login system.
