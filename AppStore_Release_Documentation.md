@@ -366,43 +366,19 @@ Same captions, adapted to landscape or larger portrait format. Emphasize the lar
 
 ### App Privacy Details (App Store Connect)
 
-#### Data Not Collected
-Stack & Blast does not collect any personally identifiable user data. All gameplay data (scores, stats, settings) is stored locally on the device using UserDefaults.
+We run no servers, but Google's libraries in the app collect data, and Apple counts that as ours.
+The answers follow the privacy manifests inside GoogleMobileAds 13.13, UserMessagingPlatform 3.1,
+Firebase 11.15 and the app itself. Check them again after updating one of these libraries.
 
-#### Third-Party Data Collection
-
-| Data Type | Collected By | Purpose | Linked to Identity |
-|-----------|-------------|---------|-------------------|
-| Device ID (IDFA) | Google AdMob | Third-Party Advertising | No |
-| Coarse Location | Google AdMob | Third-Party Advertising | No |
-| Usage Data | Google AdMob | Third-Party Advertising | No |
-| Diagnostics | Google AdMob | Analytics | No |
-| Usage Data (game events) | Google Analytics for Firebase | Analytics | No |
-
-#### Data Use Declarations for App Store Connect
-
-**Data Types to declare:**
-
-1. **Identifiers — Device ID**
-   - Collected: Yes (by Google AdMob SDK)
-   - Purpose: Third-Party Advertising
-   - Linked to User: No
-   - Used for Tracking: Yes (if ATT consent granted)
-
-2. **Location — Coarse Location**
-   - Collected: Yes (by Google AdMob SDK)
-   - Purpose: Third-Party Advertising
-   - Linked to User: No
-
-3. **Usage Data — Product Interaction**
-   - Collected: Yes (by Google AdMob SDK)
-   - Purpose: Third-Party Advertising, Analytics
-   - Linked to User: No
-
-4. **Diagnostics — Crash Data**
-   - Collected: Yes (by Google AdMob SDK)
-   - Purpose: App Functionality
-   - Linked to User: No
+| Data type | Purposes | Linked to the user | Tracking |
+|-----------|----------|--------------------|----------|
+| Location: Coarse Location | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | Yes | No |
+| Identifiers: Device ID | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | Yes | **Yes** |
+| Usage Data: Product Interaction | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | Yes | No |
+| Usage Data: Advertising Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | Yes | No |
+| Diagnostics: Crash Data | Analytics | No | No |
+| Diagnostics: Performance Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics, App Functionality | No | No |
+| Diagnostics: Other Diagnostic Data | Third-Party Advertising, Developer's Advertising or Marketing, Analytics | No | No |
 
 ### Privacy Policy Text (for hosting on website)
 
@@ -504,9 +480,9 @@ The app uses Apple's standard rating prompt (requestReview) once, after
 No login or account creation is required.
 ```
 
-**Before submitting 1.2**, in App Store Connect: remove the in-app purchases from sale, create the
-leaderboards `classic_highscore_8`, `classic_highscore_10` and `classic_highscore_12`, and check the
-App Privacy answers above. In AdMob: publish a privacy message (Privacy & messaging) for the EEA and UK.
+**Before submitting 1.2**, in App Store Connect: check the App Privacy answers above and add the new
+leaderboards (`classic_highscore_8`, `_10`, `_12`) to the submission. Remove the in-app purchases from sale
+only once 1.2 is live, because 1.1 still has its shop. In AdMob: publish a privacy message (Privacy & messaging) for the EEA and UK.
 Also update the hosted privacy policy and FAQ, which players open from Settings.
 
 ### Demo Account
