@@ -12,59 +12,48 @@ final class BlastResolver {
         (row: 0, col: 1)   // right
     ]
 
-    /// Scan the grid for connected color groups >= minGroupSize.
-    /// Clears qualifying groups, chain-pushes adjacent blocks outward.
-    /// Mutates the grid in place. Returns empty array if no groups qualify.
-    func resolve(grid: inout [[Block?]], cascadeLevel: Int, minGroupSize: Int) -> [BlastEvent] {
+    /// Scan the grid for connected color groups >= minGroupSize, clear them, and
+    /// chain-push the blocks around them outward.
+    ///
+    /// All groups are found and cleared before anything is pushed. (Pushing while still
+    /// scanning let one blast tear apart another group that had already qualified.)
+    ///
+    /// - Parameter touching: if given, only groups containing one of these blocks count.
+    ///   Chain reactions pass the blocks that were just pushed, so a group never
+    ///   explodes without the player seeing what set it off.
+    /// - Returns: the blasts, or an empty array if no group qualifies.
+    func resolve(grid: inout [[Block?]], cascadeLevel: Int, minGroupSize: Int,
+                 touching: Set<UUID>? = nil) -> [BlastEvent] {
         var visited = Set<GridPosition>()
-        var events: [BlastEvent] = []
+        var groups: [(cells: [GridPosition], blocks: [Block])] = []
 
-        for row in 0..<GameConstants.gridSize {
-            for col in 0..<GameConstants.gridSize {
+        for row in grid.indices {
+            for col in grid[row].indices {
                 let pos = GridPosition(row: row, col: col)
-                guard !visited.contains(pos),
-                      let block = grid[row][col] else { continue }
-
-                let group = floodFill(from: pos, color: block.color, grid: grid, visited: &visited)
-
-                if group.count >= minGroupSize {
-                    let blockIDs = group.compactMap { grid[$0.row][$0.col]?.id }
-                    let clearedSet = Set(group)
-
-                    // Collect power-ups from blocks about to be cleared
-                    var triggered: [TriggeredPowerUp] = []
-                    for p in group {
-                        if let b = grid[p.row][p.col], let pu = b.powerUp {
-                            triggered.append(TriggeredPowerUp(type: pu, position: p, color: b.color))
-                        }
-                    }
-
-                    // Clear the cells
-                    for p in group {
-                        grid[p.row][p.col] = nil
-                    }
-
-                    // Chain-push ALL adjacent blocks outward
-                    let pushedBlocks = pushAdjacentBlocks(
-                        clearedGroup: clearedSet,
-                        grid: &grid
-                    )
-
-                    events.append(BlastEvent(
-                        clearedPositions: group,
-                        clearedBlockIDs: blockIDs,
-                        groupColor: block.color,
-                        cascadeLevel: cascadeLevel,
-                        pushedBlocks: pushedBlocks,
-                        triggeredPowerUps: triggered,
-                        powerUpSource: nil,
-                        powerUpOrigin: nil
-                    ))
-                }
+                guard !visited.contains(pos), let block = grid[row][col] else { continue }
+                let cells = floodFill(from: pos, color: block.color, grid: grid, visited: &visited)
+                guard cells.count >= minGroupSize else { continue }
+                let blocks = cells.compactMap { grid[$0.row][$0.col] }
+                if let touching, !blocks.contains(where: { touching.contains($0.id) }) { continue }
+                groups.append((cells, blocks))
             }
         }
 
-        return events
+        for cell in groups.flatMap(\.cells) {
+            grid[cell.row][cell.col] = nil
+        }
+
+        return groups.map { group in
+            BlastEvent(
+                clearedPositions: group.cells,
+                clearedBlockIDs: group.blocks.map(\.id),
+                groupColor: group.blocks[0].color,
+                cascadeLevel: cascadeLevel,
+                pushedBlocks: pushAdjacentBlocks(clearedGroup: Set(group.cells), grid: &grid),
+                powerUpSource: nil,
+                powerUpOrigin: nil
+            )
+        }
     }
 
     // MARK: - Flood Fill
@@ -113,9 +102,11 @@ final class BlastResolver {
         let centerCol = Double(clearedGroup.map(\.col).reduce(0, +)) / Double(clearedGroup.count)
 
         // Find ALL occupied cells adjacent to the cleared area
+        // (`clearedGroup` is a Set: walk it in a fixed order, or two phones could resolve
+        // the same Daily Challenge move differently)
         var adjacentPositions: [GridPosition] = []
         var seen = Set<GridPosition>()
-        for pos in clearedGroup {
+        for pos in clearedGroup.sorted(by: { ($0.row, $0.col) < ($1.row, $1.col) }) {
             for dir in Self.directions {
                 let neighbor = GridPosition(row: pos.row + dir.row, col: pos.col + dir.col)
                 if neighbor.isValid,
@@ -133,14 +124,17 @@ final class BlastResolver {
         adjacentPositions.sort { a, b in
             let distA = abs(Double(a.row) - centerRow) + abs(Double(a.col) - centerCol)
             let distB = abs(Double(b.row) - centerRow) + abs(Double(b.col) - centerCol)
-            return distA > distB
+            // Equal distance: reading order, so the result never depends on chance
+            return distA != distB ? distA > distB : (a.row, a.col) < (b.row, b.col)
         }
 
         var allPushed: [PushedBlock] = []
+        var movedIDs = Set<UUID>()
 
         for pos in adjacentPositions {
-            // Skip if this block was already moved by a previous chain push
-            guard grid[pos.row][pos.col] != nil else { continue }
+            // Each block moves at most one cell per blast: skip it if an earlier chain push
+            // already moved it away — or moved another block into this cell
+            guard let block = grid[pos.row][pos.col], !movedIDs.contains(block.id) else { continue }
 
             // Calculate push direction: away from blast center
             let dRow = Double(pos.row) - centerRow
@@ -161,6 +155,7 @@ final class BlastResolver {
                 grid: &grid
             )
             allPushed.append(contentsOf: chainResult)
+            movedIDs.formUnion(chainResult.map(\.blockID))
         }
 
         return allPushed

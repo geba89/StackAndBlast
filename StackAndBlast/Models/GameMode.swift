@@ -1,7 +1,7 @@
 import Foundation
 
 /// The available game modes.
-enum GameMode {
+enum GameMode: String, Codable {
     case classic
     case dailyChallenge
     case blastRush

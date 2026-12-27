@@ -2,7 +2,7 @@ import Foundation
 
 /// SplitMix64 deterministic RNG — produces the same sequence for a given seed
 /// across all devices and process launches. Used for Daily Challenge mode.
-struct SeededRandomNumberGenerator: RandomNumberGenerator {
+struct SeededRandomNumberGenerator: RandomNumberGenerator, Codable {
     private var state: UInt64
 
     init(seed: UInt64) {
@@ -21,8 +21,8 @@ struct SeededRandomNumberGenerator: RandomNumberGenerator {
 /// Generates piece trays using a weighted random bag system (GDD section 3.2).
 ///
 /// Each tray of 3 pieces is drawn from a bag that guarantees at least one piece
-/// of 3+ cells to keep the game playable. Difficulty scales by shifting weights
-/// toward larger pieces as score increases.
+/// of 3+ cells to keep the game playable. (Difficulty comes from the rising blast goal,
+/// not from the pieces.)
 ///
 /// Supports deterministic output via `setSeed()` for Daily Challenge mode.
 final class PieceGenerator {
@@ -58,7 +58,40 @@ final class PieceGenerator {
         fnv1aHash(dayKey)
     }
 
+    // MARK: - Save & Resume
+
+    /// Everything needed to continue dealing exactly where a saved game stopped.
+    struct State: Codable {
+        fileprivate let seededRNG: SeededRandomNumberGenerator?
+        fileprivate let trayCount: Int
+    }
+
+    var state: State {
+        get { State(seededRNG: seededRNG, trayCount: trayCount) }
+        set {
+            seededRNG = newValue.seededRNG
+            trayCount = newValue.trayCount
+        }
+    }
+
     // MARK: - Tray Generation
+
+    /// Generate a tray in which at least one piece fits the board, so a fresh tray can never
+    /// end the game by bad luck. Only a completely full board has no fitting piece.
+    ///
+    /// Not for the Daily Challenge: there everyone must get the same pieces, whatever
+    /// their board looks like.
+    func generateTray(where fits: (Piece) -> Bool) -> [Piece] {
+        var tray = generateTray()
+        guard !tray.contains(where: fits) else { return tray }
+
+        // Swap one piece for a random shape that does fit, keeping its color
+        let color = tray[0].color
+        let fitting = PieceDefinitions.all.filter { fits(Piece(cells: $0.cells, color: color)) }
+        guard !fitting.isEmpty else { return tray }
+        tray[0] = Piece(cells: weightedRandom(from: fitting).cells, color: color)
+        return tray
+    }
 
     /// Generate a tray of 3 random pieces. Every few trays, one piece is replaced with a power-up.
     func generateTray() -> [Piece] {

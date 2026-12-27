@@ -11,6 +11,8 @@ struct PlacementResult {
     let preBlastGrid: [[Block?]]?
     /// Whether the game ended after this placement.
     let gameOver: Bool
+    /// Boosters this move earned (the charge meter filled up).
+    var earnedBoosters: [BoosterType] = []
 
     /// Convenience for failed placements.
     static let failed = PlacementResult(success: false, blastEvents: [], preBlastGrid: nil, gameOver: false)
@@ -59,9 +61,15 @@ final class GameEngine {
     /// Whether the bomb continue has been used this game (max 1 per game).
     private(set) var hasContinued: Bool = false
 
+    /// The player's free boosters (bomb, shuffle, undo) and the meter that earns more.
+    private(set) var inventory = PowerUpInventory.disabled
+
     /// Whether this is a hand-made scenario (tutorial lesson): when the tray is used
     /// up it is not refilled — the engine waits for the next scenario instead.
     private(set) var isScenario: Bool = false
+
+    /// Whether this is the Daily Challenge (fixed pieces, no boosters).
+    private var isDaily = false
 
     /// Fixed blast goal for scenarios (`nil` = normal score-based goal).
     private var minGroupSizeOverride: Int?
@@ -74,10 +82,11 @@ final class GameEngine {
         let maxCombo: Int
         let totalBlasts: Int
         let piecesPlaced: Int
+        let inventory: PowerUpInventory
     }
 
     /// The state before the last piece was placed. Anything else that changes the
-    /// board or score (bombs, shuffle, double score, the clock running out) clears it.
+    /// board or score (bombs, shuffle, the clock running out) clears it.
     private var undoSnapshot: Snapshot?
 
     // MARK: - Dependencies
@@ -93,17 +102,20 @@ final class GameEngine {
         GameConstants.useGridSize(SettingsManager.shared.gridSize)
         pieceGenerator.clearSeed()
         resetBoard()
-        tray = pieceGenerator.generateTray()
+        inventory = .standard
+        dealTray()
         state = .playing
     }
 
     /// Start a Daily Challenge game with deterministic pieces based on today's date.
-    func startDailyChallenge() {
+    /// - Parameter dayKey: the day to play ("yyyy-MM-dd"), normally today.
+    func startDailyChallenge(dayKey: String = DailyChallengeDate.key()) {
         // Everyone plays the daily on the same board size, whatever their setting
         GameConstants.useGridSize(GameConstants.dailyChallengeGridSize)
-        pieceGenerator.setSeed(PieceGenerator.seedForDate())
+        pieceGenerator.setSeed(PieceGenerator.seedForKey(dayKey))
         resetBoard()
-        tray = pieceGenerator.generateTray()
+        isDaily = true
+        dealTray()
         state = .playing
     }
 
@@ -116,7 +128,8 @@ final class GameEngine {
     ///     NOT refilled and the game doesn't end — the caller decides what's next.
     ///   - minGroupSize: fixed blast goal, or `nil` for the normal score-based goal.
     ///   - score: starting score (lets tests check score-dependent rules).
-    func startScenario(grid scenarioGrid: [[Block?]], tray scenarioTray: [Piece], minGroupSize: Int?, score startingScore: Int = 0) {
+    func startScenario(grid scenarioGrid: [[Block?]], tray scenarioTray: [Piece], minGroupSize: Int?, score startingScore: Int = 0,
+                       inventory startingInventory: PowerUpInventory = .disabled) {
         precondition(scenarioGrid.allSatisfy { $0.count == scenarioGrid.count }, "Scenario grid must be square")
         GameConstants.useGridSize(scenarioGrid.count)
         pieceGenerator.clearSeed()
@@ -125,6 +138,7 @@ final class GameEngine {
         tray = scenarioTray
         score = startingScore
         isScenario = true
+        inventory = startingInventory
         minGroupSizeOverride = minGroupSize
         state = .playing
     }
@@ -176,13 +190,15 @@ final class GameEngine {
             maxCombo = max(maxCombo, blastEvents.count)
         }
 
+        let earned = inventory.addCharge(Self.charge(for: blastEvents))
         let isGameOver = finishTurn()
 
         return PlacementResult(
             success: true,
             blastEvents: blastEvents,
             preBlastGrid: blastEvents.isEmpty ? nil : preBlastGrid,
-            gameOver: isGameOver
+            gameOver: isGameOver,
+            earnedBoosters: earned
         )
     }
 
@@ -204,16 +220,64 @@ final class GameEngine {
         undoSnapshot = nil // time's up — no taking moves back
     }
 
-    /// Add bonus points to the current score (e.g. from double-score ad reward).
-    func addBonusScore(_ points: Int) {
-        score += points
-        undoSnapshot = nil // a doubled score is final
+    /// Use a shuffle: swap the tray for new pieces. Returns false if there is none left.
+    ///
+    /// The new tray always has a piece that fits (see `dealTray`); on a completely full
+    /// board nothing can, and then the game ends instead of leaving the player stuck.
+    @discardableResult
+    func shuffleTray() -> Bool {
+        guard state == .playing, inventory.use(.shuffle) else { return false }
+        dealTray()
+        undoSnapshot = nil
+        if !canPlaceAnyPiece() { state = .gameOver }
+        return true
     }
 
-    /// Regenerate the tray with new random pieces. Used by the coin-purchased Shuffle power-up.
-    func shuffleTray() {
-        tray = pieceGenerator.generateTray()
-        undoSnapshot = nil
+    // MARK: - Save & Resume
+
+    /// A game in progress, ready to be written to disk.
+    struct SavedState: Codable {
+        fileprivate let grid: [[Block?]]
+        fileprivate let tray: [Piece]
+        let score: Int
+        fileprivate let maxCombo: Int
+        fileprivate let totalBlasts: Int
+        fileprivate let piecesPlaced: Int
+        fileprivate let hasContinued: Bool
+        fileprivate let isDaily: Bool
+        fileprivate let inventory: PowerUpInventory
+        fileprivate let generator: PieceGenerator.State
+        var gridSize: Int { grid.count }
+    }
+
+    /// The running game, or `nil` if there is nothing to continue.
+    var savedState: SavedState? {
+        guard state == .playing || state == .paused, !isScenario else { return nil }
+        return SavedState(grid: grid, tray: tray, score: score, maxCombo: maxCombo, totalBlasts: totalBlasts,
+                          piecesPlaced: piecesPlaced, hasContinued: hasContinued, isDaily: isDaily,
+                          inventory: inventory, generator: pieceGenerator.state)
+    }
+
+    /// Continue a saved game. Returns false (and changes nothing) if the save is unusable,
+    /// e.g. a damaged file.
+    @discardableResult
+    func restore(_ saved: SavedState) -> Bool {
+        guard [8, 9, 10, 12].contains(saved.gridSize), !saved.tray.isEmpty,
+              saved.grid.allSatisfy({ $0.count == saved.gridSize }) else { return false }
+        GameConstants.useGridSize(saved.gridSize)
+        resetBoard()
+        grid = saved.grid
+        tray = saved.tray
+        score = saved.score
+        maxCombo = saved.maxCombo
+        totalBlasts = saved.totalBlasts
+        piecesPlaced = saved.piecesPlaced
+        hasContinued = saved.hasContinued
+        isDaily = saved.isDaily
+        inventory = saved.inventory
+        pieceGenerator.state = saved.generator
+        state = .playing
+        return true
     }
 
     // MARK: - Undo
@@ -221,7 +285,8 @@ final class GameEngine {
     /// Whether the last move can be taken back — during play, or right after that
     /// move ended the game.
     var canUndo: Bool {
-        undoSnapshot != nil && (state == .playing || state == .gameOver)
+        undoSnapshot != nil && inventory.count(of: .undo) > 0
+            && (state == .playing || state == .gameOver)
     }
 
     /// Take back the last placed piece: board, tray, score and counters return to how
@@ -229,6 +294,10 @@ final class GameEngine {
     @discardableResult
     func undoLastMove() -> Bool {
         guard canUndo, let snapshot = undoSnapshot else { return false }
+        // Charge earned by the undone move goes too (or blasting and undoing over and over
+        // would farm boosters), and the undo itself is used up
+        inventory = snapshot.inventory
+        _ = inventory.use(.undo)
         grid = snapshot.grid
         tray = snapshot.tray
         score = snapshot.score
@@ -242,17 +311,22 @@ final class GameEngine {
 
     private func saveUndoSnapshot() {
         undoSnapshot = Snapshot(grid: grid, tray: tray, score: score, maxCombo: maxCombo,
-                                totalBlasts: totalBlasts, piecesPlaced: piecesPlaced)
+                                totalBlasts: totalBlasts, piecesPlaced: piecesPlaced,
+                                inventory: inventory)
     }
 
-    /// Use a coin-purchased bomb to clear a 6×6 area during active gameplay.
-    /// Unlike `useBomb(at:)`, this works during `.playing` state and does not affect `hasContinued`.
-    func useCoinBomb(at center: GridPosition) -> BombResult {
-        guard state == .playing else {
+    /// Use an earned bomb to clear a 6×6 area during play. A bomb on an empty area does
+    /// nothing and isn't used up.
+    func useEarnedBomb(at center: GridPosition) -> BombResult {
+        guard state == .playing, inventory.count(of: .bomb) > 0 else {
             return BombResult(success: false, clearedPositions: [], clearedBlockIDs: [], gameResumed: true)
         }
 
         let cleared = clearBombArea(around: center)
+        guard !cleared.positions.isEmpty else {
+            return BombResult(success: false, clearedPositions: [], clearedBlockIDs: [], gameResumed: true)
+        }
+        _ = inventory.use(.bomb)
         undoSnapshot = nil
 
         return BombResult(
@@ -276,10 +350,12 @@ final class GameEngine {
 
         // Refill tray if empty
         if tray.isEmpty && !isScenario {
-            tray = pieceGenerator.generateTray()
+            dealTray()
         }
 
-        // Check if game can resume
+        // The player watched an ad for this, so it must always save the game: if the
+        // remaining pieces still don't fit anywhere, deal new ones
+        if !canPlaceAnyPiece() && !isScenario { dealTray() }
         let canResume = canPlaceAnyPiece()
         if canResume {
             state = .playing
@@ -376,6 +452,8 @@ final class GameEngine {
         piecesPlaced = 0
         hasContinued = false
         isScenario = false
+        isDaily = false
+        inventory = .disabled
         minGroupSizeOverride = nil
         undoSnapshot = nil
     }
@@ -386,7 +464,7 @@ final class GameEngine {
         if tray.isEmpty {
             // A scenario waits for its owner to hand out the next pieces
             if isScenario { return false }
-            tray = pieceGenerator.generateTray()
+            dealTray()
         }
 
         if !canPlaceAnyPiece() {
@@ -419,28 +497,66 @@ final class GameEngine {
         return (clearedPositions, clearedBlockIDs)
     }
 
-    /// Resolve all blast chains until no more color groups qualify.
+    /// Resolve all blast chains until no more color groups qualify, and score them.
     /// Returns all blast events in cascade order for animation.
     private func resolveBlasts(minGroupSize: Int) -> [BlastEvent] {
+        let events = simulateBlasts(on: &grid, minGroupSize: minGroupSize)
+        score += events.reduce(0) { $0 + $1.points }
+        totalBlasts += events.count
+        return events
+    }
+
+    /// The blasts a board would produce, without touching the game's score — shared by real
+    /// moves and the drop preview, so the preview can never promise something else.
+    private func simulateBlasts(on board: inout [[Block?]], minGroupSize: Int) -> [BlastEvent] {
         var allEvents: [BlastEvent] = []
-        var cascadeLevel = 0
+        // Level 0 considers every group; chains only those a pushed block belongs to
+        var pushedIDs: Set<UUID>?
 
-        while cascadeLevel < GameConstants.maxCascadeDepth {
-            var events = blastResolver.resolve(grid: &grid, cascadeLevel: cascadeLevel, minGroupSize: minGroupSize)
+        for level in 0..<GameConstants.maxCascadeDepth {
+            let goal = level == 0 ? minGroupSize : min(minGroupSize, GameConstants.chainMinGroupSize)
+            var events = blastResolver.resolve(grid: &board, cascadeLevel: level,
+                                               minGroupSize: goal, touching: pushedIDs)
             if events.isEmpty { break }
-
             for index in events.indices {
-                let blastScore = calculateBlastScore(event: events[index], cascadeLevel: cascadeLevel)
-                events[index].points = blastScore // shown as a floating "+points" popup
-                score += blastScore
-                totalBlasts += 1
+                events[index].points = calculateBlastScore(event: events[index], cascadeLevel: level)
             }
-
+            pushedIDs = Set(events.flatMap(\.pushedBlocks).filter { $0.to != nil }.map(\.blockID))
             allEvents.append(contentsOf: events)
-            cascadeLevel += 1
         }
-
         return allEvents
+    }
+
+    /// What dropping a piece would set off, chains included. Empty if it can't go there,
+    /// wouldn't blast, or is a power-up. Used to preview pushes and chains while dragging.
+    func previewBlasts(for piece: Piece, at origin: GridPosition) -> [BlastEvent] {
+        guard !piece.isPowerUp, canPlace(piece, at: origin) else { return [] }
+        var board = grid
+        for pos in piece.absolutePositions(at: origin) {
+            board[pos.row][pos.col] = Block(color: piece.color, position: pos)
+        }
+        return simulateBlasts(on: &board, minGroupSize: currentMinGroupSize)
+    }
+
+    /// Booster charge a move earns: 1 per blast, 2 per chain-reaction blast.
+    private static func charge(for events: [BlastEvent]) -> Int {
+        events.filter { $0.powerUpSource == nil }.reduce(0) { $0 + ($1.cascadeLevel > 0 ? 2 : 1) }
+    }
+
+    /// Fill the tray. Outside the Daily Challenge at least one piece always fits.
+    private func dealTray() {
+        tray = isDaily
+            ? pieceGenerator.generateTray()
+            : pieceGenerator.generateTray(where: { piece in self.fitsSomewhere(piece) })
+    }
+
+    private func fitsSomewhere(_ piece: Piece) -> Bool {
+        for row in 0..<GameConstants.gridSize {
+            for col in 0..<GameConstants.gridSize where canPlace(piece, at: GridPosition(row: row, col: col)) {
+                return true
+            }
+        }
+        return false
     }
 
     /// Calculate score for a blast event: per-cell base + size bonus, scaled by cascade level.
@@ -454,16 +570,7 @@ final class GameEngine {
 
     /// Check if any piece in the tray can be placed somewhere on the grid.
     private func canPlaceAnyPiece() -> Bool {
-        for piece in tray {
-            for row in 0..<GameConstants.gridSize {
-                for col in 0..<GameConstants.gridSize {
-                    if canPlace(piece, at: GridPosition(row: row, col: col)) {
-                        return true
-                    }
-                }
-            }
-        }
-        return false
+        tray.contains(where: fitsSomewhere)
     }
 
     // MARK: - Power-Ups
@@ -503,10 +610,14 @@ final class GameEngine {
                     }
                 }
             }
-            guard let targetColor = colorCounts.max(by: { $0.value < $1.value })?.key else {
+            // A tie goes to the first color in the list. (Taking whichever the dictionary
+            // returned first was random, so the same Daily Challenge move could clear
+            // different colors on different phones.)
+            let highestCount = colorCounts.values.max() ?? 0
+            guard highestCount > 0,
+                  let targetColor = BlockColor.allCases.first(where: { colorCounts[$0] == highestCount }) else {
                 // No blocks on the grid — still consume the piece
-                if tray.isEmpty && !isScenario { tray = pieceGenerator.generateTray() }
-                return PlacementResult(success: true, blastEvents: [], preBlastGrid: nil, gameOver: false)
+                return PlacementResult(success: true, blastEvents: [], preBlastGrid: nil, gameOver: finishTurn())
             }
             effectColor = targetColor
             for row in 0..<GameConstants.gridSize {
@@ -552,7 +663,6 @@ final class GameEngine {
                 groupColor: effectColor,
                 cascadeLevel: 0,
                 pushedBlocks: [],
-                triggeredPowerUps: [],
                 powerUpSource: type,
                 powerUpOrigin: origin,
                 points: clearScore
@@ -566,13 +676,15 @@ final class GameEngine {
         }
         allEvents.append(contentsOf: cascadeEvents)
 
+        let earned = inventory.addCharge(Self.charge(for: cascadeEvents))
         let isGameOver = finishTurn()
 
         return PlacementResult(
             success: true,
             blastEvents: allEvents,
             preBlastGrid: allEvents.isEmpty ? nil : preBlastGrid,
-            gameOver: isGameOver
+            gameOver: isGameOver,
+            earnedBoosters: earned
         )
     }
 }

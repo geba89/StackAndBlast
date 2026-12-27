@@ -2,7 +2,7 @@ import Foundation
 
 /// A polyomino piece that the player drags onto the grid.
 /// `cells` are relative offsets from the piece's origin (0,0).
-struct Piece: Identifiable {
+struct Piece: Identifiable, Codable {
     let id: UUID
     let cells: [GridPosition]
     let color: BlockColor

@@ -6,7 +6,8 @@ final class UndoTests: XCTestCase {
     private let engine = GameEngine()
 
     private func load(_ rows: [String], tray: [Piece], goal: Int? = 5, score: Int = 0) {
-        engine.startScenario(grid: BoardSketch.grid(rows), tray: tray, minGroupSize: goal, score: score)
+        engine.startScenario(grid: BoardSketch.grid(rows), tray: tray, minGroupSize: goal, score: score,
+                             inventory: .standard)
     }
 
     private func piece(_ template: PieceDefinitions.Template, _ color: BlockColor) -> Piece {
@@ -54,11 +55,9 @@ final class UndoTests: XCTestCase {
         XCTAssertEqual(engine.tray.count, 2)
     }
 
-    func testBombsShuffleDoubleScoreAndTimeUpClearTheUndo() {
+    func testShuffleAndTimeUpClearTheUndo() {
         let actions: [(String, (GameEngine) -> Void)] = [
-            ("coin bomb", { _ = $0.useCoinBomb(at: GridPosition(row: 0, col: 0)) }),
             ("shuffle", { $0.shuffleTray() }),
-            ("double score", { $0.addBonusScore(10) }),
             ("time up", { $0.endGame() }),
         ]
         for (name, action) in actions {

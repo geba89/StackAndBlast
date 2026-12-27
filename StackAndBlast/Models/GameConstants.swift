@@ -54,6 +54,13 @@ enum GameConstants {
     /// Score interval at which the minimum group size increases by 1.
     static let groupSizeIncreaseInterval = 500
 
+    // MARK: - Chain Reactions
+
+    /// Group size that keeps a chain going. After the first blast, a group explodes when a
+    /// PUSHED block is part of it and it has at least this many blocks. (With the full goal
+    /// of 10–14, simulated games had no chains at all in 732 blasts.)
+    static let chainMinGroupSize = 6
+
     // MARK: - Scoring
 
     /// Points awarded per cell when placing a piece.
@@ -93,20 +100,13 @@ enum GameConstants {
     /// warning appears before 83% of game overs, about twice per game.
     static let dangerPlacementThreshold = 6
 
-    // MARK: - Coin Power-Ups
+    // MARK: - Earned Power-Ups
 
-    /// Cost in coins to use a bomb during gameplay.
-    static let coinBombPrice = 100
-    /// Cost in coins to shuffle the tray.
-    static let coinShufflePrice = 50
-    /// Maximum coin-purchased bombs per game.
-    static let maxCoinBombsPerGame = 1
-    /// Maximum shuffles per game.
-    static let maxShufflesPerGame = 3
-    /// Cost in coins to undo the last move.
-    static let coinUndoPrice = 75
-    /// Maximum undos per game.
-    static let maxUndosPerGame = 3
+    /// Charge needed for the next free power-up. Every blast adds 1, and every
+    /// chain-reaction blast 2 — so good play, not coins, pays for help.
+    static let chargePerPowerUp = 4
+    /// The most of one kind a player can hold.
+    static let maxHeldPowerUps = 3
 
     // MARK: - Animation durations (seconds)
 

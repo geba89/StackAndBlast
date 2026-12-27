@@ -11,17 +11,14 @@ enum BlockColor: Int, CaseIterable, Codable {
 }
 
 /// A single block occupying one cell on the grid.
-struct Block: Identifiable, Hashable {
+struct Block: Identifiable, Hashable, Codable {
     let id: UUID
     let color: BlockColor
     var position: GridPosition
-    /// Optional power-up attached to this block (triggers on blast).
-    var powerUp: PowerUpType?
 
-    init(color: BlockColor, position: GridPosition, id: UUID = UUID(), powerUp: PowerUpType? = nil) {
+    init(color: BlockColor, position: GridPosition, id: UUID = UUID()) {
         self.id = id
         self.color = color
         self.position = position
-        self.powerUp = powerUp
     }
 }
