@@ -189,7 +189,12 @@ struct ContentView: View {
     }
 
     /// The game is only playable online. (Onboarding isn't blocked: it needs nothing.)
-    private var isOffline: Bool { network.isOffline && hasSeenOnboarding && !isScreenshotRun }
+    private var isOffline: Bool {
+        #if DEBUG
+        if ScreenshotScenario.current == "offline" { return true }
+        #endif
+        return network.isOffline && hasSeenOnboarding && !isScreenshotRun
+    }
 
     /// Between games: count the finished one, show an ad if it's time, then go on.
     private func leaveFinishedGame(then next: @escaping () -> Void) {

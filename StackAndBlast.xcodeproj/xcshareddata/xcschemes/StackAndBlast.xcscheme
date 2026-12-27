@@ -21,6 +21,20 @@
                ReferencedContainer = "container:StackAndBlast.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "C8D2294955D4B2776E6DD4FF"
+               BuildableName = "StackAndBlastUITests.xctest"
+               BlueprintName = "StackAndBlastUITests"
+               ReferencedContainer = "container:StackAndBlast.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -39,7 +53,20 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "C8D2294955D4B2776E6DD4FF"
+               BuildableName = "StackAndBlastUITests.xctest"
+               BlueprintName = "StackAndBlastUITests"
+               ReferencedContainer = "container:StackAndBlast.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"

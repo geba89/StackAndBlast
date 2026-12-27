@@ -8,9 +8,10 @@ name: UI Screenshots
 
 on:
   push:
-    branches: ["claude/**"]
+    branches: ["claude/**", "feat/**"]
     paths:
       - "StackAndBlast/**"
+      - "UITests/**"
       - ".github/ci/**"
       - ".github/workflows/ui-screenshots.yml"
   workflow_dispatch:
@@ -25,7 +26,7 @@ permissions:
 jobs:
   screenshots:
     name: Simulator screenshots
-    runs-on: macos-15
+    runs-on: macos-26 # the ad SDK needs Xcode 26.2 or later
     timeout-minutes: 45
 
     steps:
@@ -37,7 +38,7 @@ jobs:
 
       - name: Build app (Debug, iOS Simulator)
         run: |
-          xcodebuild build \
+          xcodebuild build-for-testing \
             -project StackAndBlast.xcodeproj \
             -scheme StackAndBlast \
             -configuration Debug \
@@ -60,6 +61,25 @@ jobs:
           echo "App: $APP"
           .github/ci/screenshots.sh "$APP" .venv/bin/python "$RUNNER_TEMP/screenshots"
 
+      # Real taps with Google's test ads. Kept going on failure: the screenshots show why
+      - name: Tap through the app (UI tests)
+        id: flows
+        continue-on-error: true
+        run: |
+          UDID() { xcrun simctl list devices available | grep -m1 "$1" | grep -oE '[0-9A-F-]{36}'; }
+          run() {
+            xcodebuild test-without-building -project StackAndBlast.xcodeproj -scheme StackAndBlast \
+              -derivedDataPath build -destination "id=$1" -resultBundlePath "$RUNNER_TEMP/$2.xcresult" "${@:3}" \
+              2>&1 | grep -E "Test Case|error:|Executed|\[AdManager\]" || STATUS=1
+            mkdir -p "$RUNNER_TEMP/screenshots/$2"
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$2.xcresult" --output-path "$RUNNER_TEMP/screenshots/$2"
+          }
+          set -o pipefail
+          STATUS=0
+          run "$(UDID 'iPhone 17 Pro (')" flows-iphone
+          run "$(UDID 'iPad Pro 13-inch')" flows-ipad -only-testing:StackAndBlastUITests/FlowTests/testLandscape
+          exit $STATUS
+
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
         with:
@@ -67,6 +87,7 @@ jobs:
           path: |
             ${{ runner.temp }}/screenshots/*.png
             ${{ runner.temp }}/screenshots/*.txt
+            ${{ runner.temp }}/screenshots/flows-*/**
 
       - name: Commit screenshots to the branch
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]')
@@ -90,3 +111,9 @@ jobs:
             git pull --rebase --quiet origin "$BRANCH" || break
           done
           echo "::warning::Could not push the screenshots to $BRANCH"
+
+      - name: Report failed UI tests
+        if: steps.flows.outcome == 'failure'
+        run: |
+          echo "::error::A UI test failed, see the step 'Tap through the app'"
+          exit 1

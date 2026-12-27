@@ -30,6 +30,13 @@ print(match["udid"] if match else "")
 ' "$1"
 }
 
+# Create a simulator the runner image doesn't ship (e.g. the small iPhone SE), if it knows the model
+create_device() {
+    local TYPE
+    TYPE="$(xcrun simctl list devicetypes | grep -F "$1" | tail -1 | grep -oE 'com\.apple[^)]*')" || return 0
+    xcrun simctl create "$1" "$TYPE" 2>/dev/null || true
+}
+
 # "Device name prefix:text columns" — iPad gets more columns (it's much wider)
 for ENTRY in "iPhone SE:48" "iPhone 16 Pro:48" "iPad Pro 13-inch:64"; do
     NAME="${ENTRY%%:*}"
@@ -37,6 +44,7 @@ for ENTRY in "iPhone SE:48" "iPhone 16 Pro:48" "iPad Pro 13-inch:64"; do
     # File name prefix: "iPad Pro 13-inch" → "ipad-pro-13-inch"
     SLUG="$(echo "$NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')"
     UDID="$(udid_for "$NAME")"
+    [ -n "$UDID" ] || UDID="$(create_device "$NAME")"
     if [ -z "$UDID" ]; then
         echo "::warning::No simulator matching '$NAME' — skipped"
         continue

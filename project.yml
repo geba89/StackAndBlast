@@ -146,11 +146,27 @@ targets:
       - package: firebase-ios-sdk
         product: FirebaseAnalytics
 
+  StackAndBlastUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [UITests]
+    dependencies:
+      - target: StackAndBlast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.piotrgebski.StackAndBlast.UITests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_TARGET_NAME: StackAndBlast
+
 schemes:
   StackAndBlast:
     build:
       targets:
         StackAndBlast: all
+        StackAndBlastUITests: [test]
+    test:
+      targets: [StackAndBlastUITests]
     run:
       config: Debug
       storeKitConfiguration: Configuration.storekit

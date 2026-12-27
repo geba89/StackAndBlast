@@ -8,7 +8,7 @@ name: iOS CI
 
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: [main, "claude/**", "feat/**"]
   pull_request:
   workflow_dispatch:
 
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build-and-test:
     name: Engine tests + app build
-    runs-on: macos-15
+    runs-on: macos-26 # the ad SDK needs Xcode 26.2 or later
     timeout-minutes: 45
 
     steps:
