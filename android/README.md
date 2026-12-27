@@ -49,8 +49,11 @@ Texts are in `res/values` and `res/values-pl`; the Polish wording follows the iO
    `storePassword`, `keyAlias` and `keyPassword`. Without it the release build is unsigned.
 4. **Build:** `./gradlew bundleRelease`, then upload `app/build/outputs/bundle/release/app-release.aab`. Raise
    `versionCode` in `app/build.gradle.kts` for every upload.
-5. **Play Console:** Data safety, content rating, "contains ads", target audience, privacy policy, store texts.
-6. **Optional:** Firebase and Play Games are not connected. Implement `Analytics` and `Leaderboards`
+5. **Store page:** `tools/play_release.py` fills in texts and pictures and uploads the bundle as a draft on the internal
+   test track (see its first lines). Pictures: `ScreensTest` with `-Pscreenshots=DIR`, then
+   `tools/store/frame_screenshots.py` and `tools/store/feature_graphic.py`.
+6. **Play Console:** Data safety, content rating, "contains ads", target audience, privacy policy, store texts.
+7. **Optional:** Firebase and Play Games are not connected. Implement `Analytics` and `Leaderboards`
    (`services/Analytics.kt`) and set them in `AppContainer`; the leaderboard button then appears by itself.
 
 `admob.properties`, `keystore.properties` and key files are ignored by git. Keep them that way.

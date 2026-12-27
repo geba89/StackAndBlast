@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Turn raw simulator captures into App Store screenshots with a caption.
+"""Turn raw captures into App Store and Google Play screenshots with a caption.
 
 Usage: frame_screenshots.py RAW_DIR OUT_DIR
-Reads  RAW_DIR/<iphone|ipad>-<lang>-<scene>.png  (scenes: see ScreenshotScenario in the app)
+Reads  RAW_DIR/<iphone|ipad|android>-<lang>-<scene>.png  (scenes: ScreenshotScenario in the iOS app,
+       storePictures in Android's ScreensTest)
 Writes OUT_DIR/<device>-<lang>/<n>-<scene>.png in the size of the capture, which is what Apple expects.
+Android pictures become 1080 x 1920, because Google Play refuses anything taller than 2:1.
 Needs Pillow.
 """
 import json
@@ -42,9 +44,11 @@ def font(size: int, lang: str) -> ImageFont.FreeTypeFont:
     return f
 
 
-def frame(raw: Path, lines: tuple[str, str], lang: str, is_pad: bool) -> Image.Image:
+def frame(raw: Path, lines: tuple[str, str], lang: str, is_pad: bool, canvas_size: tuple[int, int] | None = None) -> Image.Image:
     shot = Image.open(raw).convert("RGB")
-    w, h = shot.size
+    if canvas_size is None:
+        canvas_size = shot.size
+    w, h = canvas_size
     canvas = Image.linear_gradient("L").resize((w, h))
     canvas = Image.composite(Image.new("RGB", (w, h), BOTTOM), Image.new("RGB", (w, h), TOP), canvas)
     draw = ImageDraw.Draw(canvas)
@@ -61,8 +65,8 @@ def frame(raw: Path, lines: tuple[str, str], lang: str, is_pad: bool) -> Image.I
 
     # The whole screen stays visible: nothing the app shows is cut off
     top = y + int(h * 0.025)
-    scale = min((h - top - h * 0.03) / h, 0.9)
-    sw, sh = int(w * scale), int(h * scale)
+    scale = min((h - top - h * 0.03) / shot.height, 0.9 * w / shot.width)
+    sw, sh = int(shot.width * scale), int(shot.height * scale)
     x, radius, border = (w - sw) // 2, int(w * (0.03 if is_pad else 0.1)), int(w * 0.009)
     shadow = Image.new("L", (w, h), 0)
     ImageDraw.Draw(shadow).rounded_rectangle((x, top + 20, x + sw, top + sh + 20), radius, fill=150)
@@ -77,7 +81,9 @@ def frame(raw: Path, lines: tuple[str, str], lang: str, is_pad: bool) -> Image.I
 
 def main() -> None:
     raw_dir, out_dir = map(Path, sys.argv[1:3])
-    for device in ("iphone", "ipad"):
+    for device in ("iphone", "ipad", "android"):
+        if not any(raw_dir.glob(f"{device}-*.png")):
+            continue
         for lang in CAPTIONS["board"]:
             for n, (scene, texts) in enumerate(CAPTIONS.items(), 1):
                 raw = raw_dir / f"{device}-{lang}-{scene}.png"
@@ -86,7 +92,7 @@ def main() -> None:
                     continue
                 out = out_dir / f"{device}-{lang}" / f"{n}-{scene}.png"
                 out.parent.mkdir(parents=True, exist_ok=True)
-                frame(raw, texts[lang], lang, device == "ipad").save(out)
+                frame(raw, texts[lang], lang, device == "ipad", (1080, 1920) if device == "android" else None).save(out)
 
 
 if __name__ == "__main__":

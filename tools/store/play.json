@@ -1,0 +1,42 @@
+{
+  "en-US": {
+    "shortDescription": "Blast color groups, push the blocks around them and set off chain reactions!",
+    "dailyChallenge": "60 seconds. Same puzzle for every player, worldwide. The pieces are identical for everyone each day, so only skill counts. Come back tomorrow for a fresh challenge."
+  },
+  "pl": {
+    "shortDescription": "Wysadzaj grupy kolorów, odpychaj klocki i wywołuj reakcje łańcuchowe!",
+    "dailyChallenge": "60 sekund. Każdy gracz na świecie dostaje te same elementy, więc liczą się tylko umiejętności. Jutro czeka nowa plansza."
+  },
+  "es": {
+    "shortDescription": "¡Explota grupos de color, empuja los bloques y crea reacciones en cadena!",
+    "dailyChallenge": "60 segundos. El mismo puzle para todos los jugadores del mundo. Cada día las piezas son idénticas para todos, así que solo cuenta la habilidad. Vuelve mañana y tendrás un nuevo desafío."
+  },
+  "pt-BR": {
+    "shortDescription": "Exploda grupos de cores, empurre os blocos e crie reações em cadeia!",
+    "dailyChallenge": "60 segundos. O mesmo quebra-cabeça para todos os jogadores do mundo. A cada dia, as peças são idênticas para todos, então só conta a habilidade. Volte amanhã para um novo desafio."
+  },
+  "de": {
+    "shortDescription": "Spreng Farbgruppen, schieb Blöcke weg und löse Kettenreaktionen aus!",
+    "dailyChallenge": "60 Sekunden. Dasselbe Puzzle für alle, weltweit. Jeden Tag bekommen alle genau die gleichen Teile, es zählt also nur das Können. Morgen wartet eine neue Challenge."
+  },
+  "fr": {
+    "shortDescription": "Fais exploser les couleurs, pousse les blocs et crée des réactions en chaîne !",
+    "dailyChallenge": "60 secondes. Le même puzzle pour tout le monde, partout sur la planète. Chaque jour, les pièces sont identiques pour tous : seul le talent compte. Reviens demain pour un nouveau défi."
+  },
+  "it": {
+    "shortDescription": "Fai esplodere i colori, spingi i blocchi e scatena reazioni a catena!",
+    "dailyChallenge": "60 secondi. Lo stesso puzzle per tutti, in tutto il mondo. Ogni giorno i pezzi sono identici per ogni giocatore, quindi conta solo la bravura. Torna domani per una nuova sfida."
+  },
+  "ja": {
+    "shortDescription": "同じ色をそろえて爆発！まわりのブロックを押し出して連鎖をつなげよう",
+    "dailyChallenge": "制限時間は60秒。世界中のプレイヤーが同じパズルに挑みます。その日のピースは全員同じなので、純粋な実力勝負。明日になれば、また新しいチャレンジが待っています。"
+  },
+  "ko": {
+    "shortDescription": "같은 색을 모아 터뜨리고, 블록을 밀어내 연쇄 반응을 일으키세요!",
+    "dailyChallenge": "제한 시간 60초. 전 세계 모든 플레이어가 같은 퍼즐을 풀어요. 매일 모두에게 똑같은 조각이 나오니 오직 실력으로 승부해요. 내일 또 새로운 챌린지로 만나요."
+  },
+  "zh-Hans": {
+    "shortDescription": "同色成组即可引爆，推开周围方块，触发精彩连锁反应！",
+    "dailyChallenge": "60秒，全球玩家面对同一道谜题。每天所有人拿到的拼块完全相同，只看实力。明天再来，又是全新挑战。"
+  }
+}
