@@ -34,7 +34,7 @@ struct GameOverView: View {
 
     private var card: some View {
         VStack(spacing: 16) {
-            OutlinedTitle(text: "GAME OVER", size: 38,
+            OutlinedTitle(text: String(localized: "GAME OVER"), size: 38,
                           fill: [.white, Color(hex: 0xE4DEFF)],
                           outline: Color(hex: 0x2A1B7A), drop: Color(hex: 0x1A1060))
 
@@ -77,7 +77,7 @@ struct GameOverView: View {
                         .font(.system(size: 15, weight: .black, design: .rounded))
                         .foregroundStyle(Color(hex: 0xFF9A3C))
                         .candyChip()
-                        .accessibilityLabel("\(DailyChallengeRewardManager.shared.currentStreak)-day streak")
+                        .accessibilityLabel("Daily streak: \(DailyChallengeRewardManager.shared.currentStreak)")
                 }
             }
 

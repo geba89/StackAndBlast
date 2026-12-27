@@ -9,9 +9,9 @@ enum DailyChallengeTier: String, CaseIterable {
 
     var label: String {
         switch self {
-        case .bronze: return "Bronze"
-        case .silver: return "Silver"
-        case .gold:   return "Gold"
+        case .bronze: return String(localized: "Bronze")
+        case .silver: return String(localized: "Silver")
+        case .gold:   return String(localized: "Gold")
         }
     }
 
@@ -145,7 +145,7 @@ final class DailyChallengeRewardManager {
         lastRewardedDay = day
 
         CoinManager.shared.earn(coins, source: "daily_challenge_\(tier.rawValue)")
-        AnalyticsManager.shared.logDailyChallengeCompleted(score: score, tier: tier.label)
+        AnalyticsManager.shared.logDailyChallengeCompleted(score: score, tier: tier.rawValue.capitalized)
 
         return (tier, coins)
     }

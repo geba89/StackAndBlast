@@ -134,7 +134,7 @@ struct CandyIconButton: View {
     let systemName: String
     var size: CGFloat = 40
     /// What VoiceOver reads for this icon-only button ("Pause", "Settings"...).
-    var label: String = ""
+    var label: LocalizedStringKey = ""
     let action: () -> Void
 
     var body: some View {

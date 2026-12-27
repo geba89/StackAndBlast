@@ -4,12 +4,12 @@
 //
 // The iOS app is still built from StackAndBlast.xcodeproj (generated from project.yml).
 // This package only exists so the rules of the game can be tested quickly from the
-// command line — on a Mac or on Linux CI — without a simulator:
+// command line on a Mac, without a simulator:
 //
 //     swift test
 //
 // Only files that depend on Foundation/Observation may be listed in `sources`
-// (no UIKit, SwiftUI, SpriteKit, or Firebase), otherwise Linux builds break.
+// (no UIKit, SwiftUI, SpriteKit, or Firebase).
 import PackageDescription
 
 let package = Package(

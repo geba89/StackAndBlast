@@ -59,9 +59,9 @@ struct ScoreCardView: View {
 
     private var gameModeLabel: String {
         switch gameMode {
-        case .classic: return "Classic Mode"
-        case .dailyChallenge: return "Daily Challenge"
-        case .blastRush: return "Blast Rush"
+        case .classic: return String(localized: "Classic Mode")
+        case .dailyChallenge: return String(localized: "Daily Challenge")
+        case .blastRush: return String(localized: "Blast Rush")
         case .tutorial: return "Tutorial"
         }
     }
@@ -70,7 +70,7 @@ struct ScoreCardView: View {
 // MARK: - Mini Stat
 
 private struct MiniStat: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String
 
     var body: some View {
@@ -118,7 +118,7 @@ enum ShareHelper {
         let link = AppStoreLinks.appPage.map { "\n\($0.absoluteString)" } ?? ""
         // Daily Challenge: the Wordle-style emoji summary (everyone had the same pieces)
         let text = dailySummary.map { "\($0)\(link)" }
-            ?? "I scored \(score.grouped) in Stack & Blast! Can you beat me?\(link)"
+            ?? String(localized: "I scored \(score.grouped) in Stack & Blast! Can you beat me?") + link
 
         let activityVC = UIActivityViewController(
             activityItems: [image, text],

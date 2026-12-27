@@ -95,8 +95,8 @@ struct OnboardingView: View {
 
 /// Single onboarding page with title, subtitle, and animated demo.
 struct OnboardingPage<Content: View>: View {
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
     @ViewBuilder let animation: () -> Content
 
     var body: some View {

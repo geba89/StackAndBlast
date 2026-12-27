@@ -45,32 +45,32 @@ final class AchievementManager {
         achievements = [
             Achievement(
                 id: "first_blast",
-                name: "First Blast",
-                description: "Trigger your first blast",
+                name: String(localized: "First Blast"),
+                description: String(localized: "Trigger your first blast"),
                 icon: "flame",
                 coinReward: 50,
                 condition: { stats.totalBlasts >= 1 }
             ),
             Achievement(
                 id: "chain_master",
-                name: "Chain Master",
-                description: "Get a 3x combo in a single move",
+                name: String(localized: "Chain Master"),
+                description: String(localized: "Get a 3x combo in a single move"),
                 icon: "link",
                 coinReward: 100,
                 condition: { stats.highestCombo >= 3 }
             ),
             Achievement(
                 id: "centurion",
-                name: "Centurion",
-                description: "Score 100+ in a single game",
+                name: String(localized: "Centurion"),
+                description: String(localized: "Score 100+ in a single game"),
                 icon: "shield.fill",
                 coinReward: 100,
                 condition: { stats.highestSingleGameScore >= 100 }
             ),
             Achievement(
                 id: "speed_demon",
-                name: "Speed Demon",
-                description: "Place 50 pieces in a single game",
+                name: String(localized: "Speed Demon"),
+                description: String(localized: "Place 50 pieces in a single game"),
                 icon: "bolt.fill",
                 coinReward: 150,
                 condition: {
@@ -81,48 +81,48 @@ final class AchievementManager {
             ),
             Achievement(
                 id: "marathoner",
-                name: "Marathoner",
-                description: "Play 25 games",
+                name: String(localized: "Marathoner"),
+                description: String(localized: "Play 25 games"),
                 icon: "figure.run",
                 coinReward: 200,
                 condition: { stats.totalGamesPlayed >= 25 }
             ),
             Achievement(
                 id: "high_roller",
-                name: "High Roller",
-                description: "Score 500+ in a single game",
+                name: String(localized: "High Roller"),
+                description: String(localized: "Score 500+ in a single game"),
                 icon: "star.fill",
                 coinReward: 150,
                 condition: { stats.highestSingleGameScore >= 500 }
             ),
             Achievement(
                 id: "blast_legend",
-                name: "Blast Legend",
-                description: "Trigger 500 total blasts",
+                name: String(localized: "Blast Legend"),
+                description: String(localized: "Trigger 500 total blasts"),
                 icon: "flame.fill",
                 coinReward: 300,
                 condition: { stats.totalBlasts >= 500 }
             ),
             Achievement(
                 id: "piece_master",
-                name: "Piece Master",
-                description: "Place 1,000 pieces total",
+                name: String(localized: "Piece Master"),
+                description: String(localized: "Place 1,000 pieces total"),
                 icon: "square.grid.3x3.fill",
                 coinReward: 200,
                 condition: { stats.totalPiecesPlaced >= 1000 }
             ),
             Achievement(
                 id: "cascade_king",
-                name: "Cascade King",
-                description: "Get a 5x combo in a single move",
+                name: String(localized: "Cascade King"),
+                description: String(localized: "Get a 5x combo in a single move"),
                 icon: "crown.fill",
                 coinReward: 500,
                 condition: { stats.highestCombo >= 5 }
             ),
             Achievement(
                 id: "five_thousand",
-                name: "Five Thousand",
-                description: "Score 5,000+ in a single game",
+                name: String(localized: "Five Thousand"),
+                description: String(localized: "Score 5,000+ in a single game"),
                 icon: "trophy.fill",
                 coinReward: 500,
                 condition: { stats.highestSingleGameScore >= 5000 }

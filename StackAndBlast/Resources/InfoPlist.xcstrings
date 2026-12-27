@@ -1,0 +1,22 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSUserTrackingUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This allows us to show you relevant ads and support free gameplay."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzięki temu pokażemy Ci trafniejsze reklamy, a gra pozostanie darmowa."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

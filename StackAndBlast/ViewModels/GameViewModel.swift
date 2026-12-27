@@ -93,7 +93,7 @@ final class GameViewModel {
                 step: "\(tutorialLessonIndex + 1)/\(tutorialLessons.count)",
                 title: lesson.title,
                 message: tutorialMoveDone ? lesson.result : lesson.instruction,
-                buttonTitle: tutorialMoveDone ? "NEXT" : nil,
+                buttonTitle: tutorialMoveDone ? String(localized: "NEXT") : nil,
                 canSkip: true
             )
         }
@@ -102,10 +102,9 @@ final class GameViewModel {
         let goal = GameConstants.initialMinGroupSize(forGridSize: SettingsManager.shared.gridSize)
         return TutorialCard(
             step: "🎉",
-            title: "YOU'RE READY!",
-            message: "In real games the GOAL at the top shows how many connected blocks a blast needs: "
-                + "\(goal) to start, rising as you score. The game ends when no piece fits. Good luck!",
-            buttonTitle: "LET'S PLAY!",
+            title: String(localized: "YOU'RE READY!"),
+            message: String(localized: "The GOAL at the top shows how many connected blocks a blast needs: \(goal) to start, rising as you score. Every blast charges a free booster. The game ends when no piece fits. Good luck!"),
+            buttonTitle: String(localized: "LET'S PLAY!"),
             canSkip: false
         )
     }

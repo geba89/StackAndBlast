@@ -107,7 +107,7 @@ final class SkinManager {
             // Default — always unlocked
             SkinDefinition(
                 id: "default",
-                name: "Default",
+                name: String(localized: "Default"),
                 colors: [
                     .coral:  UIColor(red: 1.0, green: 0.416, blue: 0.302, alpha: 1),
                     .blue:   UIColor(red: 0.184, green: 0.608, blue: 1.0, alpha: 1),
@@ -124,14 +124,14 @@ final class SkinManager {
                     .yellow: UIColor(red: 1.0, green: 0.773, blue: 0.239, alpha: 0.7),
                     .pink:   UIColor(red: 1.0, green: 0.373, blue: 0.659, alpha: 0.7)
                 ],
-                unlockCondition: "Always unlocked",
+                unlockCondition: String(localized: "Always unlocked"),
                 isUnlocked: { true }
             ),
 
             // Neon — 10 games played
             SkinDefinition(
                 id: "neon",
-                name: "Neon",
+                name: String(localized: "Neon"),
                 colors: [
                     .coral:  UIColor(red: 1.0, green: 0.2, blue: 0.4, alpha: 1),
                     .blue:   UIColor(red: 0.0, green: 0.8, blue: 1.0, alpha: 1),
@@ -148,14 +148,14 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.8, green: 0.8, blue: 0.1, alpha: 1),
                     .pink:   UIColor(red: 0.8, green: 0.1, blue: 0.6, alpha: 1)
                 ],
-                unlockCondition: "Play 10 games",
+                unlockCondition: String(localized: "Play 10 games"),
                 isUnlocked: { stats.totalGamesPlayed >= 10 }
             ),
 
             // Pastel — 1K high score
             SkinDefinition(
                 id: "pastel",
-                name: "Pastel",
+                name: String(localized: "Pastel"),
                 colors: [
                     .coral:  UIColor(red: 1.0, green: 0.71, blue: 0.71, alpha: 1),
                     .blue:   UIColor(red: 0.71, green: 0.83, blue: 1.0, alpha: 1),
@@ -172,14 +172,14 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.85, green: 0.80, blue: 0.55, alpha: 1),
                     .pink:   UIColor(red: 0.85, green: 0.55, blue: 0.73, alpha: 1)
                 ],
-                unlockCondition: "Score 1,000+ in one game",
+                unlockCondition: String(localized: "Score 1,000+ in one game"),
                 isUnlocked: { stats.highestSingleGameScore >= 1000 }
             ),
 
             // Retro — 100 total blasts
             SkinDefinition(
                 id: "retro",
-                name: "Retro",
+                name: String(localized: "Retro"),
                 colors: [
                     .coral:  UIColor(red: 0.8, green: 0.267, blue: 0.0, alpha: 1),
                     .blue:   UIColor(red: 0.0, green: 0.267, blue: 0.8, alpha: 1),
@@ -196,14 +196,14 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.6, green: 0.4, blue: 0.0, alpha: 1),
                     .pink:   UIColor(red: 0.4, green: 0.0, blue: 0.25, alpha: 1)
                 ],
-                unlockCondition: "Trigger 100 blasts",
+                unlockCondition: String(localized: "Trigger 100 blasts"),
                 isUnlocked: { stats.totalBlasts >= 100 }
             ),
 
             // Monochrome — 50 games played
             SkinDefinition(
                 id: "monochrome",
-                name: "Monochrome",
+                name: String(localized: "Monochrome"),
                 colors: [
                     .coral:  UIColor(white: 0.88, alpha: 1),
                     .blue:   UIColor(white: 0.69, alpha: 1),
@@ -220,14 +220,14 @@ final class SkinManager {
                     .yellow: UIColor(white: 0.65, alpha: 1),
                     .pink:   UIColor(white: 0.40, alpha: 1)
                 ],
-                unlockCondition: "Play 50 games",
+                unlockCondition: String(localized: "Play 50 games"),
                 isUnlocked: { stats.totalGamesPlayed >= 50 }
             ),
 
             // Galaxy — 5K score + 500 blasts
             SkinDefinition(
                 id: "galaxy",
-                name: "Galaxy",
+                name: String(localized: "Galaxy"),
                 colors: [
                     .coral:  UIColor(red: 1.0, green: 0.42, blue: 0.62, alpha: 1),
                     .blue:   UIColor(red: 0.27, green: 0.72, blue: 0.82, alpha: 1),
@@ -244,7 +244,7 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.75, green: 0.65, blue: 0.30, alpha: 1),
                     .pink:   UIColor(red: 0.8, green: 0.3, blue: 0.55, alpha: 1)
                 ],
-                unlockCondition: "Score 5,000+ and trigger 500 blasts",
+                unlockCondition: String(localized: "Score 5,000+ and trigger 500 blasts"),
                 isUnlocked: { stats.highestSingleGameScore >= 5000 && stats.totalBlasts >= 500 }
             ),
 
@@ -253,7 +253,7 @@ final class SkinManager {
             // Ocean — calming blues and teals
             SkinDefinition(
                 id: "ocean",
-                name: "Ocean",
+                name: String(localized: "Ocean"),
                 colors: [
                     .coral:  UIColor(red: 0.10, green: 0.70, blue: 0.80, alpha: 1),
                     .blue:   UIColor(red: 0.00, green: 0.50, blue: 0.85, alpha: 1),
@@ -278,7 +278,7 @@ final class SkinManager {
             // Sunset — warm oranges, reds, pinks
             SkinDefinition(
                 id: "sunset",
-                name: "Sunset",
+                name: String(localized: "Sunset"),
                 colors: [
                     .coral:  UIColor(red: 0.95, green: 0.35, blue: 0.20, alpha: 1),
                     .blue:   UIColor(red: 0.80, green: 0.25, blue: 0.40, alpha: 1),
@@ -303,7 +303,7 @@ final class SkinManager {
             // Forest — greens and earth tones
             SkinDefinition(
                 id: "forest",
-                name: "Forest",
+                name: String(localized: "Forest"),
                 colors: [
                     .coral:  UIColor(red: 0.55, green: 0.35, blue: 0.17, alpha: 1),
                     .blue:   UIColor(red: 0.20, green: 0.55, blue: 0.35, alpha: 1),
@@ -328,7 +328,7 @@ final class SkinManager {
             // Candy — bright pinks, magentas, sugary colors
             SkinDefinition(
                 id: "candy",
-                name: "Candy",
+                name: String(localized: "Candy"),
                 colors: [
                     .coral:  UIColor(red: 1.00, green: 0.30, blue: 0.50, alpha: 1),
                     .blue:   UIColor(red: 0.50, green: 0.75, blue: 1.00, alpha: 1),
@@ -353,7 +353,7 @@ final class SkinManager {
             // Ice — cool whites, light blues, silver (animated: shimmer)
             SkinDefinition(
                 id: "ice",
-                name: "Ice",
+                name: String(localized: "Ice"),
                 colors: [
                     .coral:  UIColor(red: 0.85, green: 0.92, blue: 0.98, alpha: 1),
                     .blue:   UIColor(red: 0.60, green: 0.80, blue: 0.95, alpha: 1),
@@ -379,7 +379,7 @@ final class SkinManager {
             // Holographic — rainbow iridescent (animated: color shift)
             SkinDefinition(
                 id: "holographic",
-                name: "Holographic",
+                name: String(localized: "Holographic"),
                 colors: [
                     .coral:  UIColor(red: 1.0, green: 0.4, blue: 0.5, alpha: 1),
                     .blue:   UIColor(red: 0.3, green: 0.6, blue: 1.0, alpha: 1),
@@ -407,7 +407,7 @@ final class SkinManager {
             // Lava — hot reds, oranges, deep ember tones
             SkinDefinition(
                 id: "lava",
-                name: "Lava",
+                name: String(localized: "Lava"),
                 colors: [
                     .coral:  UIColor(red: 0.95, green: 0.20, blue: 0.10, alpha: 1),
                     .blue:   UIColor(red: 0.85, green: 0.35, blue: 0.05, alpha: 1),
@@ -435,7 +435,7 @@ final class SkinManager {
             // Arctic — icy blues, frost whites, silver
             SkinDefinition(
                 id: "arctic",
-                name: "Arctic",
+                name: String(localized: "Arctic"),
                 colors: [
                     .coral:  UIColor(red: 0.70, green: 0.88, blue: 0.95, alpha: 1),
                     .blue:   UIColor(red: 0.45, green: 0.72, blue: 0.92, alpha: 1),
@@ -462,7 +462,7 @@ final class SkinManager {
             // Sakura — cherry blossom pinks and soft whites
             SkinDefinition(
                 id: "sakura",
-                name: "Sakura",
+                name: String(localized: "Sakura"),
                 colors: [
                     .coral:  UIColor(red: 1.00, green: 0.72, blue: 0.77, alpha: 1),
                     .blue:   UIColor(red: 0.82, green: 0.70, blue: 0.88, alpha: 1),
@@ -489,7 +489,7 @@ final class SkinManager {
             // Midnight — deep navy, dark purples, starlight accents
             SkinDefinition(
                 id: "midnight",
-                name: "Midnight",
+                name: String(localized: "Midnight"),
                 colors: [
                     .coral:  UIColor(red: 0.55, green: 0.35, blue: 0.75, alpha: 1),
                     .blue:   UIColor(red: 0.20, green: 0.30, blue: 0.70, alpha: 1),
@@ -506,7 +506,7 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.56, green: 0.54, blue: 0.38, alpha: 1),
                     .pink:   UIColor(red: 0.42, green: 0.20, blue: 0.40, alpha: 1)
                 ],
-                unlockCondition: "Trigger 200 blasts",
+                unlockCondition: String(localized: "Trigger 200 blasts"),
                 isUnlocked: { stats.totalBlasts >= 200 },
                 gridLightColor: UIColor(red: 0.10, green: 0.10, blue: 0.18, alpha: 1),
                 gridDarkColor: UIColor(red: 0.07, green: 0.07, blue: 0.14, alpha: 1)
@@ -515,7 +515,7 @@ final class SkinManager {
             // Tropical — bright greens, teals, warm coral
             SkinDefinition(
                 id: "tropical",
-                name: "Tropical",
+                name: String(localized: "Tropical"),
                 colors: [
                     .coral:  UIColor(red: 1.00, green: 0.50, blue: 0.35, alpha: 1),
                     .blue:   UIColor(red: 0.00, green: 0.75, blue: 0.80, alpha: 1),
@@ -540,7 +540,7 @@ final class SkinManager {
             // Ember — warm amber, charcoal, glowing orange (animated: shimmer)
             SkinDefinition(
                 id: "ember",
-                name: "Ember",
+                name: String(localized: "Ember"),
                 colors: [
                     .coral:  UIColor(red: 0.90, green: 0.45, blue: 0.15, alpha: 1),
                     .blue:   UIColor(red: 0.75, green: 0.55, blue: 0.25, alpha: 1),
@@ -568,7 +568,7 @@ final class SkinManager {
             // Prismatic — full rainbow spectrum (animated: color shift)
             SkinDefinition(
                 id: "prismatic",
-                name: "Prismatic",
+                name: String(localized: "Prismatic"),
                 colors: [
                     .coral:  UIColor(red: 1.00, green: 0.30, blue: 0.30, alpha: 1),
                     .blue:   UIColor(red: 0.20, green: 0.50, blue: 1.00, alpha: 1),
@@ -594,7 +594,7 @@ final class SkinManager {
             // Void — ultra dark with neon electric accents (animated: shimmer)
             SkinDefinition(
                 id: "void",
-                name: "Void",
+                name: String(localized: "Void"),
                 colors: [
                     .coral:  UIColor(red: 0.90, green: 0.10, blue: 0.30, alpha: 1),
                     .blue:   UIColor(red: 0.10, green: 0.40, blue: 0.90, alpha: 1),

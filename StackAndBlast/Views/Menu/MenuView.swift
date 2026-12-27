@@ -111,7 +111,7 @@ struct MenuView: View {
                         if dailyStreak > 0 {
                             HStack(spacing: 6) {
                                 Image(systemName: "flame.fill")
-                                Text("\(dailyStreak)-day streak")
+                                Text("Daily streak: \(dailyStreak)")
                             }
                             .font(.system(size: 14, weight: .heavy, design: .rounded))
                             .foregroundStyle(Color(hex: 0xFF9A3C))

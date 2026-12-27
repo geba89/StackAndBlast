@@ -18,18 +18,18 @@ enum PowerUpType: Int, CaseIterable, Codable {
     /// Short name for display.
     var name: String {
         switch self {
-        case .colorBomb:   return "Color Bomb"
-        case .rowBlast:    return "Row Blast"
-        case .columnBlast: return "Column Blast"
+        case .colorBomb:   return String(localized: "Color Bomb")
+        case .rowBlast:    return String(localized: "Row Blast")
+        case .columnBlast: return String(localized: "Column Blast")
         }
     }
 
     /// Player-facing description of what the power-up does.
     var description: String {
         switch self {
-        case .colorBomb:   return "Clears ALL blocks of the most common color on the grid"
-        case .rowBlast:    return "Clears the entire row where placed"
-        case .columnBlast: return "Clears the entire column where placed"
+        case .colorBomb:   return String(localized: "Clears ALL blocks of the most common color on the grid")
+        case .rowBlast:    return String(localized: "Clears the entire row where placed")
+        case .columnBlast: return String(localized: "Clears the entire column where placed")
         }
     }
 }

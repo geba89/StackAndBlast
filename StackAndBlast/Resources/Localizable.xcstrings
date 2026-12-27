@@ -1,0 +1,2370 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ · +%lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · +%lld"
+          }
+        }
+      }
+    },
+    "%@, %lld left" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, pozostało: %lld"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld coins" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monety: %lld"
+          }
+        }
+      }
+    },
+    "%lld day streak!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seria dni: %lld!"
+          }
+        }
+      }
+    },
+    "%lld seconds · +%llds per blast" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sekund · +%lld s za wybuch"
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld/%lld done" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gotowe: %lld/%lld"
+          }
+        }
+      }
+    },
+    "%lldx%lld" : {
+      "shouldTranslate" : false
+    },
+    "&" : {
+      "shouldTranslate" : false
+    },
+    "+%lld" : {
+      "shouldTranslate" : false
+    },
+    "+%lld coins" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monety: +%lld"
+          }
+        }
+      }
+    },
+    "+%lld more blasts" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "i jeszcze wybuchów: %lld"
+          }
+        }
+      }
+    },
+    "60 seconds, one try. Keep your streak going!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "60 sekund, jedna próba. Nie przerywaj serii!"
+          }
+        }
+      }
+    },
+    "A new board tomorrow" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jutro nowa plansza"
+          }
+        }
+      }
+    },
+    "ACHIEVEMENTS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OSIĄGNIĘCIA"
+          }
+        }
+      }
+    },
+    "ANIMATED" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ANIMOWANA"
+          }
+        }
+      }
+    },
+    "Achievement unlocked!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osiągnięcie odblokowane!"
+          }
+        }
+      }
+    },
+    "Achievements" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osiągnięcia"
+          }
+        }
+      }
+    },
+    "Active" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybrana"
+          }
+        }
+      }
+    },
+    "Allow notifications for Stack & Blast in the Settings app to get a reminder." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby dostawać przypomnienia, zezwól na powiadomienia Stack & Blast w Ustawieniach."
+          }
+        }
+      }
+    },
+    "Always unlocked" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zawsze dostępna"
+          }
+        }
+      }
+    },
+    "Arctic" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arktyka"
+          }
+        }
+      }
+    },
+    "BEST" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REKORD"
+          }
+        }
+      }
+    },
+    "BEST %@" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REKORD %@"
+          }
+        }
+      }
+    },
+    "BEST COMBO" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TOP COMBO"
+          }
+        }
+      }
+    },
+    "BLAST RUSH" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BLAST RUSH"
+          }
+        }
+      }
+    },
+    "BLAST! %lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WYBUCH! %lld"
+          }
+        }
+      }
+    },
+    "BLASTS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WYBUCHY"
+          }
+        }
+      }
+    },
+    "BLOCK SKINS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SKÓRKI KLOCKÓW"
+          }
+        }
+      }
+    },
+    "BOMB EARNED!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZDOBYTA BOMBA!"
+          }
+        }
+      }
+    },
+    "BOOSTERS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DOPALACZE"
+          }
+        }
+      }
+    },
+    "Best Combo" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najlepsze combo"
+          }
+        }
+      }
+    },
+    "Best Score" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najlepszy wynik"
+          }
+        }
+      }
+    },
+    "Blast %lld %@ groups" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozbij %lld %@ grupy"
+          }
+        }
+      }
+    },
+    "Blast Legend" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legenda wybuchów"
+          }
+        }
+      }
+    },
+    "Blast Rush" : {
+      "shouldTranslate" : false
+    },
+    "Blast a group of %lld+ blocks" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozbij grupę %lld+ klocków"
+          }
+        }
+      }
+    },
+    "Blast the coral blocks. The push will slide the lone green block up into the gap…" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozbij koralowe klocki. Podmuch przesunie samotny zielony klocek w górę, prosto w lukę…"
+          }
+        }
+      }
+    },
+    "Blasts now need %lld connected blocks" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybuch wymaga teraz tylu połączonych klocków: %lld"
+          }
+        }
+      }
+    },
+    "Blasts push nearby blocks outward" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybuchy odpychają sąsiednie klocki"
+          }
+        }
+      }
+    },
+    "Blasts shove the blocks around them outward. Drop the purple piece and watch the neighbors fly!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybuch odpycha klocki dookoła. Upuść fioletowy element i patrz, jak sąsiedzi odlatują!"
+          }
+        }
+      }
+    },
+    "Block Skins" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skórki klocków"
+          }
+        }
+      }
+    },
+    "Block skins" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skórki klocków"
+          }
+        }
+      }
+    },
+    "Blocks next to a blast get pushed one step away — and a block pushed off the edge is destroyed!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klocki obok wybuchu przesuwają się o jedno pole, a te wypchnięte za krawędź znikają!"
+          }
+        }
+      }
+    },
+    "Bomb" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bomba"
+          }
+        }
+      }
+    },
+    "Boom! 💥 Touching blocks of the same color form a group. Reach the goal and the group explodes for points." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bum! 💥 Stykające się klocki jednego koloru tworzą grupę. Gdy osiągnie cel, wybucha i daje punkty."
+          }
+        }
+      }
+    },
+    "Bronze" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brąz"
+          }
+        }
+      }
+    },
+    "CHAIN PUSH" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PODMUCH"
+          }
+        }
+      }
+    },
+    "CHAIN REACTION" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REAKCJA ŁAŃCUCHOWA"
+          }
+        }
+      }
+    },
+    "CHAIN ×%lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ŁAŃCUCH ×%lld"
+          }
+        }
+      }
+    },
+    "CHAIN ×%lld!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ŁAŃCUCH ×%lld!"
+          }
+        }
+      }
+    },
+    "CHAIN! The pushed block completed the green row. Each link in a chain doubles its points: ×2, ×4, ×8…" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ŁAŃCUCH! Przesunięty klocek domknął zielony rząd. Każde ogniwo łańcucha podwaja punkty: ×2, ×4, ×8…"
+          }
+        }
+      }
+    },
+    "CLAIM %lld COINS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ODBIERZ MONETY: %lld"
+          }
+        }
+      }
+    },
+    "COMBO" : {
+      "shouldTranslate" : false
+    },
+    "COMBO ×%lld" : {
+      "shouldTranslate" : false
+    },
+    "COMBO ×%lld!" : {
+      "shouldTranslate" : false
+    },
+    "CONTINUE" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GRAJ DALEJ"
+          }
+        }
+      }
+    },
+    "Can you beat me?" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobijesz mój wynik?"
+          }
+        }
+      }
+    },
+    "Candy" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cukierki"
+          }
+        }
+      }
+    },
+    "Cascade King" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Król kaskad"
+          }
+        }
+      }
+    },
+    "Centurion" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centurion"
+          }
+        }
+      }
+    },
+    "Chain Master" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mistrz łańcuchów"
+          }
+        }
+      }
+    },
+    "Classic %lld×%lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasyczny %lld×%lld"
+          }
+        }
+      }
+    },
+    "Classic Mode" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryb klasyczny"
+          }
+        }
+      }
+    },
+    "Classic · endless" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasyczny · bez końca"
+          }
+        }
+      }
+    },
+    "Clears ALL blocks of the most common color on the grid" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuwa WSZYSTKIE klocki najczęstszego koloru na planszy"
+          }
+        }
+      }
+    },
+    "Clears a 6×6 area" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czyści obszar 6×6"
+          }
+        }
+      }
+    },
+    "Clears the entire column where placed" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuwa całą kolumnę, w której go położysz"
+          }
+        }
+      }
+    },
+    "Clears the entire row where placed" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuwa cały rząd, w którym go położysz"
+          }
+        }
+      }
+    },
+    "Coins Earned" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdobyte monety"
+          }
+        }
+      }
+    },
+    "Coins Spent" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wydane monety"
+          }
+        }
+      }
+    },
+    "Color Bomb" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bomba koloru"
+          }
+        }
+      }
+    },
+    "Colorblind Mode" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tryb dla daltonistów"
+          }
+        }
+      }
+    },
+    "Column Blast" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybuch kolumny"
+          }
+        }
+      }
+    },
+    "Complete all 3 missions" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukończ wszystkie 3 misje"
+          }
+        }
+      }
+    },
+    "Connect %lld+ same-color blocks to blast them — watch the GOAL number" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz co najmniej tyle klocków jednego koloru: %lld. Aktualną liczbę pokazuje CEL"
+          }
+        }
+      }
+    },
+    "Contact Us" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakt"
+          }
+        }
+      }
+    },
+    "Continue your run" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokończ grę"
+          }
+        }
+      }
+    },
+    "D%lld" : {
+      "shouldTranslate" : false
+    },
+    "DAILY CHALLENGE" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WYZWANIE DNIA"
+          }
+        }
+      }
+    },
+    "DAILY DONE" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WYZWANIE ZALICZONE"
+          }
+        }
+      }
+    },
+    "DAILY REWARD" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NAGRODA DNIA"
+          }
+        }
+      }
+    },
+    "DOUBLE COINS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PODWÓJ MONETY"
+          }
+        }
+      }
+    },
+    "Daily Challenge" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyzwanie dnia"
+          }
+        }
+      }
+    },
+    "Daily Challenge reminder" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przypomnienie o wyzwaniu dnia"
+          }
+        }
+      }
+    },
+    "Daily Challenges" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyzwania dnia"
+          }
+        }
+      }
+    },
+    "Daily Missions" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Misje dnia"
+          }
+        }
+      }
+    },
+    "Daily streak: %lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seria wyzwań: %lld"
+          }
+        }
+      }
+    },
+    "Day %lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzień %lld"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domyślna"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gotowe"
+          }
+        }
+      }
+    },
+    "Drag pieces from the tray onto the grid" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przeciągaj elementy z dołu na planszę"
+          }
+        }
+      }
+    },
+    "Drag the blue piece onto the glowing cells. When %lld blocks of one color touch, they BLAST!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przeciągnij niebieski element na świecące pola. Gdy połączy się tyle klocków jednego koloru: %lld, wybuchną!"
+          }
+        }
+      }
+    },
+    "Earned" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdobyte"
+          }
+        }
+      }
+    },
+    "Ember" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Żar"
+          }
+        }
+      }
+    },
+    "Every blast charges your next free booster. Chain reactions charge twice as fast!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Każdy wybuch ładuje kolejny darmowy dopalacz. Reakcje łańcuchowe ładują dwa razy szybciej!"
+          }
+        }
+      }
+    },
+    "FAQ & Support" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FAQ i pomoc"
+          }
+        }
+      }
+    },
+    "Finish today's Daily Challenge" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukończ dzisiejsze wyzwanie dnia"
+          }
+        }
+      }
+    },
+    "First Blast" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pierwszy wybuch"
+          }
+        }
+      }
+    },
+    "Five Thousand" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pięć tysięcy"
+          }
+        }
+      }
+    },
+    "For Classic, from your next game on. Blast Rush and the Daily Challenge are always 9×9." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dla trybu klasycznego, od następnej gry. Blast Rush i wyzwanie dnia mają zawsze planszę 9×9."
+          }
+        }
+      }
+    },
+    "Forest" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las"
+          }
+        }
+      }
+    },
+    "GAME OVER" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KONIEC GRY"
+          }
+        }
+      }
+    },
+    "GOAL" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CEL"
+          }
+        }
+      }
+    },
+    "GOAL %lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CEL %lld"
+          }
+        }
+      }
+    },
+    "Galaxy" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Galaktyka"
+          }
+        }
+      }
+    },
+    "Game over in Classic? Watch an ad to clear a 6×6 area and keep playing" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koniec gry w trybie klasycznym? Obejrzyj reklamę, wyczyść obszar 6×6 i graj dalej"
+          }
+        }
+      }
+    },
+    "Games Played" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozegrane gry"
+          }
+        }
+      }
+    },
+    "Get a 3x combo in a single move" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrób combo ×3 w jednym ruchu"
+          }
+        }
+      }
+    },
+    "Get a 5x combo in a single move" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrób combo ×5 w jednym ruchu"
+          }
+        }
+      }
+    },
+    "Get a ×%lld combo in one move" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrób combo ×%lld w jednym ruchu"
+          }
+        }
+      }
+    },
+    "Goal: %lld connected blocks" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cel, połączone klocki: %lld"
+          }
+        }
+      }
+    },
+    "Gold" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Złoto"
+          }
+        }
+      }
+    },
+    "Golden pieces in your tray are power-ups. Drop the ★ Color Bomb on the glowing cell." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Złote elementy to moce specjalne. Upuść ★ bombę koloru na świecące pole."
+          }
+        }
+      }
+    },
+    "Grid Size" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozmiar planszy"
+          }
+        }
+      }
+    },
+    "HIGH SCORES" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REKORDY"
+          }
+        }
+      }
+    },
+    "HOW TO PLAY" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JAK GRAĆ"
+          }
+        }
+      }
+    },
+    "Haptics" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wibracje"
+          }
+        }
+      }
+    },
+    "High Roller" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gracz o wysokie stawki"
+          }
+        }
+      }
+    },
+    "Holographic" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hologram"
+          }
+        }
+      }
+    },
+    "I scored %@ in Stack & Blast! Can you beat me?" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mój wynik w Stack & Blast: %@! Pobijesz go?"
+          }
+        }
+      }
+    },
+    "Ice" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lód"
+          }
+        }
+      }
+    },
+    "LET'S PLAY" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GRAMY"
+          }
+        }
+      }
+    },
+    "LET'S PLAY!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GRAMY!"
+          }
+        }
+      }
+    },
+    "Lava" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lawa"
+          }
+        }
+      }
+    },
+    "Leaderboards" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rankingi"
+          }
+        }
+      }
+    },
+    "Lifetime Stats" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statystyki"
+          }
+        }
+      }
+    },
+    "Loading ad…" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wczytywanie reklamy…"
+          }
+        }
+      }
+    },
+    "MAKE A BLAST" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZRÓB WYBUCH"
+          }
+        }
+      }
+    },
+    "MATCH COLORS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ŁĄCZ KOLORY"
+          }
+        }
+      }
+    },
+    "MENU" : {
+      "shouldTranslate" : false
+    },
+    "MISSIONS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MISJE"
+          }
+        }
+      }
+    },
+    "Marathoner" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maratończyk"
+          }
+        }
+      }
+    },
+    "Midnight" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Północ"
+          }
+        }
+      }
+    },
+    "Mission complete!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Misja ukończona!"
+          }
+        }
+      }
+    },
+    "Missions count in Classic, Blast Rush and the Daily Challenge. Coins are added as soon as a mission is done." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Misje liczą się w trybie klasycznym, Blast Rush i wyzwaniu dnia. Monety dostajesz od razu po ukończeniu misji."
+          }
+        }
+      }
+    },
+    "Monochrome" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czerń i biel"
+          }
+        }
+      }
+    },
+    "Music" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muzyka"
+          }
+        }
+      }
+    },
+    "NEW" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOWE"
+          }
+        }
+      }
+    },
+    "NEW BEST!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOWY REKORD!"
+          }
+        }
+      }
+    },
+    "NEXT" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DALEJ"
+          }
+        }
+      }
+    },
+    "Neon" : {
+      "shouldTranslate" : false
+    },
+    "New missions in %@" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe misje za %@"
+          }
+        }
+      }
+    },
+    "No ad available right now. Please try again in a moment." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teraz nie ma dostępnej reklamy. Spróbuj ponownie za chwilę."
+          }
+        }
+      }
+    },
+    "No ad right now" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak reklamy"
+          }
+        }
+      }
+    },
+    "Notifications are off" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powiadomienia są wyłączone"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Ocean" : {
+      "shouldTranslate" : false
+    },
+    "PAUSED" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAUZA"
+          }
+        }
+      }
+    },
+    "PIECES" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ELEMENTY"
+          }
+        }
+      }
+    },
+    "PLACE PIECES" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UKŁADAJ ELEMENTY"
+          }
+        }
+      }
+    },
+    "PLAY" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GRAJ"
+          }
+        }
+      }
+    },
+    "PLAY AGAIN" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZAGRAJ PONOWNIE"
+          }
+        }
+      }
+    },
+    "PLAY CLASSIC" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GRAJ W KLASYCZNY"
+          }
+        }
+      }
+    },
+    "POWER-UPS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOCE SPECJALNE"
+          }
+        }
+      }
+    },
+    "PUSH" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PODMUCH"
+          }
+        }
+      }
+    },
+    "Pastel" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pastele"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pauza"
+          }
+        }
+      }
+    },
+    "Piece Master" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mistrz układania"
+          }
+        }
+      }
+    },
+    "Pieces Placed" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ułożone elementy"
+          }
+        }
+      }
+    },
+    "Place %lld pieces" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ułóż %lld elementów"
+          }
+        }
+      }
+    },
+    "Place 1,000 pieces total" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ułóż łącznie 1000 elementów"
+          }
+        }
+      }
+    },
+    "Place 50 pieces in a single game" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ułóż 50 elementów w jednej grze"
+          }
+        }
+      }
+    },
+    "Play 10 games" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zagraj 10 gier"
+          }
+        }
+      }
+    },
+    "Play 25 games" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zagraj 25 gier"
+          }
+        }
+      }
+    },
+    "Play 50 games" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zagraj 50 gier"
+          }
+        }
+      }
+    },
+    "Play a game of Blast Rush" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zagraj w Blast Rush"
+          }
+        }
+      }
+    },
+    "Power-ups appear in your piece tray every few rounds. Place them on the grid to trigger their effect!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moce specjalne pojawiają się co kilka rund wśród elementów. Połóż je na planszy, aby zadziałały!"
+          }
+        }
+      }
+    },
+    "Previous best: %lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poprzedni rekord: %lld"
+          }
+        }
+      }
+    },
+    "Prismatic" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pryzmat"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polityka prywatności"
+          }
+        }
+      }
+    },
+    "Privacy choices" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienia prywatności"
+          }
+        }
+      }
+    },
+    "Privacy choices couldn't be opened. Please try again." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się otworzyć ustawień prywatności. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "QUIT" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WYJDŹ"
+          }
+        }
+      }
+    },
+    "Quick lesson first" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najpierw krótka lekcja"
+          }
+        }
+      }
+    },
+    "REMIND ME TOMORROW" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRZYPOMNIJ JUTRO"
+          }
+        }
+      }
+    },
+    "RESTART" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OD NOWA"
+          }
+        }
+      }
+    },
+    "RESUME" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WZNÓW"
+          }
+        }
+      }
+    },
+    "Rate Stack & Blast" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oceń Stack & Blast"
+          }
+        }
+      }
+    },
+    "Restore Purchases" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przywróć zakupy"
+          }
+        }
+      }
+    },
+    "Retro" : {
+      "shouldTranslate" : false
+    },
+    "Row Blast" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybuch rzędu"
+          }
+        }
+      }
+    },
+    "SCORE" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WYNIK"
+          }
+        }
+      }
+    },
+    "SETTINGS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USTAWIENIA"
+          }
+        }
+      }
+    },
+    "SHARE" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UDOSTĘPNIJ"
+          }
+        }
+      }
+    },
+    "SHUFFLE EARNED!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZDOBYTE TASOWANIE!"
+          }
+        }
+      }
+    },
+    "STACK " : {
+      "shouldTranslate" : false
+    },
+    "STACK & BLAST" : {
+      "shouldTranslate" : false
+    },
+    "Sakura" : {
+      "shouldTranslate" : false
+    },
+    "Score %@ in one game" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdobądź %@ pkt w jednej grze"
+          }
+        }
+      }
+    },
+    "Score 1,000+ in one game" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdobądź 1000+ pkt w jednej grze"
+          }
+        }
+      }
+    },
+    "Score 100+ in a single game" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdobądź 100+ pkt w jednej grze"
+          }
+        }
+      }
+    },
+    "Score 5,000+ and trigger 500 blasts" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdobądź 5000+ pkt i wywołaj 500 wybuchów"
+          }
+        }
+      }
+    },
+    "Score 5,000+ in a single game" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdobądź 5000+ pkt w jednej grze"
+          }
+        }
+      }
+    },
+    "Score 500+ in a single game" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdobądź 500+ pkt w jednej grze"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ustawienia"
+          }
+        }
+      }
+    },
+    "Shuffle" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasowanie"
+          }
+        }
+      }
+    },
+    "Silver" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Srebro"
+          }
+        }
+      }
+    },
+    "Skip" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomiń"
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dźwięk"
+          }
+        }
+      }
+    },
+    "Speed Demon" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demon prędkości"
+          }
+        }
+      }
+    },
+    "Stack & Blast Daily %@" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stack & Blast, wyzwanie dnia %@"
+          }
+        }
+      }
+    },
+    "Stack & Blast is free thanks to ads, so it needs an internet connection. Your game is saved." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stack & Blast jest za darmo dzięki reklamom, dlatego wymaga połączenia z internetem. Twoja gra jest zapisana."
+          }
+        }
+      }
+    },
+    "Stack and Blast" : {
+      "shouldTranslate" : false
+    },
+    "Stats" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statystyki"
+          }
+        }
+      }
+    },
+    "Sunset" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zachód słońca"
+          }
+        }
+      }
+    },
+    "Swaps your pieces for new ones" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymienia elementy na nowe"
+          }
+        }
+      }
+    },
+    "Takes back your last move" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofa ostatni ruch"
+          }
+        }
+      }
+    },
+    "Tap the grid to drop your bomb" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij planszy, aby zrzucić bombę"
+          }
+        }
+      }
+    },
+    "Tap the grid to drop your bomb · tap 🔥 again to cancel" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij planszy, aby zrzucić bombę · dotknij 🔥, aby anulować"
+          }
+        }
+      }
+    },
+    "Tap to select" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dotknij, aby wybrać"
+          }
+        }
+      }
+    },
+    "Terms of Use" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regulamin"
+          }
+        }
+      }
+    },
+    "The App Store couldn't be reached. Please try again." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak połączenia z App Store. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "The GOAL at the top shows how many connected blocks a blast needs: %lld to start, rising as you score. Every blast charges a free booster. The game ends when no piece fits. Good luck!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CEL na górze pokazuje, ile połączonych klocków potrzeba do wybuchu: na start %lld, potem coraz więcej. Każdy wybuch ładuje darmowy dopalacz. Gra kończy się, gdy żaden element się nie mieści. Powodzenia!"
+          }
+        }
+      }
+    },
+    "The ★ cleared every pink block — the most common color! Also watch for → Row Blast and ↓ Column Blast." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "★ usunęła wszystkie różowe klocki, czyli najczęstszy kolor! Wypatruj też → wybuchu rzędu i ↓ wybuchu kolumny."
+          }
+        }
+      }
+    },
+    "There are no purchases to restore." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie ma zakupów do przywrócenia."
+          }
+        }
+      }
+    },
+    "Today's Daily Challenge is waiting 💥" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzisiejsze wyzwanie dnia czeka 💥"
+          }
+        }
+      }
+    },
+    "Today's board · %lld seconds" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzisiejsza plansza · %lld sekund"
+          }
+        }
+      }
+    },
+    "Total Blasts" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystkie wybuchy"
+          }
+        }
+      }
+    },
+    "Total Score" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suma punktów"
+          }
+        }
+      }
+    },
+    "Trigger %lld blasts" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wywołaj %lld wybuchów"
+          }
+        }
+      }
+    },
+    "Trigger 100 blasts" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wywołaj 100 wybuchów"
+          }
+        }
+      }
+    },
+    "Trigger 200 blasts" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wywołaj 200 wybuchów"
+          }
+        }
+      }
+    },
+    "Trigger 500 total blasts" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wywołaj łącznie 500 wybuchów"
+          }
+        }
+      }
+    },
+    "Trigger your first blast" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wywołaj pierwszy wybuch"
+          }
+        }
+      }
+    },
+    "Tropical" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tropiki"
+          }
+        }
+      }
+    },
+    "UNDO EARNED!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZDOBYTE COFNIĘCIE!"
+          }
+        }
+      }
+    },
+    "UNDO LAST MOVE" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COFNIJ OSTATNI RUCH"
+          }
+        }
+      }
+    },
+    "USE THE BOMB" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UŻYJ BOMBY"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cofnij"
+          }
+        }
+      }
+    },
+    "Use %lld power-ups" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj mocy specjalnych: %lld"
+          }
+        }
+      }
+    },
+    "Use a power-up" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj mocy specjalnej"
+          }
+        }
+      }
+    },
+    "Void" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pustka"
+          }
+        }
+      }
+    },
+    "WATCH AD FOR 50 COINS" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OBEJRZYJ REKLAMĘ: +50 MONET"
+          }
+        }
+      }
+    },
+    "Waiting for a connection…" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czekam na połączenie…"
+          }
+        }
+      }
+    },
+    "Watch an ad for +%lld coins" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obejrzyj reklamę, monety: +%lld"
+          }
+        }
+      }
+    },
+    "Watch an ad, clear a 6×6 area, play on" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obejrzyj reklamę i wyczyść 6×6"
+          }
+        }
+      }
+    },
+    "YOU'RE READY!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WSZYSTKO JASNE!"
+          }
+        }
+      }
+    },
+    "You're offline" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak internetu"
+          }
+        }
+      }
+    },
+    "Your game · %@ points" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoja gra · %@ pkt"
+          }
+        }
+      }
+    },
+    "Your purchases are restored." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakupy przywrócone."
+          }
+        }
+      }
+    },
+    "best combo ×%lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "najlepsze combo ×%lld"
+          }
+        }
+      }
+    },
+    "blue" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "niebieskie"
+          }
+        }
+      }
+    },
+    "coral" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "koralowe"
+          }
+        }
+      }
+    },
+    "green" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zielone"
+          }
+        }
+      }
+    },
+    "pink" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "różowe"
+          }
+        }
+      }
+    },
+    "purple" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fioletowe"
+          }
+        }
+      }
+    },
+    "yellow" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "żółte"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

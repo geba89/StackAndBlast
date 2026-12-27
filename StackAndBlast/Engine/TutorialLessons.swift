@@ -27,9 +27,9 @@ struct TutorialLesson {
     static var all: [TutorialLesson] {
         [
             TutorialLesson(
-                title: "MAKE A BLAST",
-                instruction: "Drag the blue piece onto the glowing cells. When \(goal) blocks of one color touch, they BLAST!",
-                result: "Boom! 💥 Touching blocks of the same color form a group. Reach the goal and the group explodes for points.",
+                title: String(localized: "MAKE A BLAST"),
+                instruction: String(localized: "Drag the blue piece onto the glowing cells. When \(goal) blocks of one color touch, they BLAST!"),
+                result: String(localized: "Boom! 💥 Touching blocks of the same color form a group. Reach the goal and the group explodes for points."),
                 board: [". . . . . . G",
                         ". . . . . . .",
                         ". . . . . . .",
@@ -41,9 +41,9 @@ struct TutorialLesson {
                 target: GridPosition(row: 3, col: 4)
             ),
             TutorialLesson(
-                title: "PUSH",
-                instruction: "Blasts shove the blocks around them outward. Drop the purple piece and watch the neighbors fly!",
-                result: "Blocks next to a blast get pushed one step away — and a block pushed off the edge is destroyed!",
+                title: String(localized: "PUSH"),
+                instruction: String(localized: "Blasts shove the blocks around them outward. Drop the purple piece and watch the neighbors fly!"),
+                result: String(localized: "Blocks next to a blast get pushed one step away — and a block pushed off the edge is destroyed!"),
                 board: [". . . . . . .",
                         ". . . Y . . .",
                         ". . . Y . . .",
@@ -55,9 +55,9 @@ struct TutorialLesson {
                 target: GridPosition(row: 4, col: 2)
             ),
             TutorialLesson(
-                title: "CHAIN REACTION",
-                instruction: "Blast the coral blocks. The push will slide the lone green block up into the gap…",
-                result: "CHAIN! The pushed block completed the green row. Each link in a chain doubles its points: ×2, ×4, ×8…",
+                title: String(localized: "CHAIN REACTION"),
+                instruction: String(localized: "Blast the coral blocks. The push will slide the lone green block up into the gap…"),
+                result: String(localized: "CHAIN! The pushed block completed the green row. Each link in a chain doubles its points: ×2, ×4, ×8…"),
                 board: [". G G . G G .",
                         ". . . G . . .",
                         ". C C C . . .",
@@ -69,9 +69,9 @@ struct TutorialLesson {
                 target: GridPosition(row: 3, col: 2)
             ),
             TutorialLesson(
-                title: "POWER-UPS",
-                instruction: "Golden pieces in your tray are power-ups. Drop the ★ Color Bomb on the glowing cell.",
-                result: "The ★ cleared every pink block — the most common color! Also watch for → Row Blast and ↓ Column Blast.",
+                title: String(localized: "POWER-UPS"),
+                instruction: String(localized: "Golden pieces in your tray are power-ups. Drop the ★ Color Bomb on the glowing cell."),
+                result: String(localized: "The ★ cleared every pink block — the most common color! Also watch for → Row Blast and ↓ Column Blast."),
                 board: [". . . . . . .",
                         ". K . Y . K .",
                         ". B . K . G .",

@@ -40,15 +40,15 @@ struct DailyMission: Equatable {
     /// Player-facing description.
     var title: String {
         switch kind {
-        case .blastColor(let color): return "Blast \(target) \(color.missionName) groups"
-        case .blasts:                return "Trigger \(target) blasts"
-        case .bigBlast:              return "Blast a group of \(target)+ blocks"
-        case .combo:                 return "Get a ×\(target) combo in one move"
-        case .score:                 return "Score \(target.grouped) in one game"
-        case .pieces:                return "Place \(target) pieces"
-        case .powerUps:              return target == 1 ? "Use a power-up" : "Use \(target) power-ups"
-        case .playBlastRush:         return "Play a game of Blast Rush"
-        case .finishDaily:           return "Finish today's Daily Challenge"
+        case .blastColor(let color): return String(localized: "Blast \(target) \(color.missionName) groups")
+        case .blasts:                return String(localized: "Trigger \(target) blasts")
+        case .bigBlast:              return String(localized: "Blast a group of \(target)+ blocks")
+        case .combo:                 return String(localized: "Get a ×\(target) combo in one move")
+        case .score:                 return String(localized: "Score \(target.grouped) in one game")
+        case .pieces:                return String(localized: "Place \(target) pieces")
+        case .powerUps:              return target == 1 ? String(localized: "Use a power-up") : String(localized: "Use \(target) power-ups")
+        case .playBlastRush:         return String(localized: "Play a game of Blast Rush")
+        case .finishDaily:           return String(localized: "Finish today's Daily Challenge")
         }
     }
 
@@ -161,12 +161,12 @@ extension BlockColor {
     /// Color name for mission texts ("Blast 3 blue groups").
     var missionName: String {
         switch self {
-        case .coral:  return "coral"
-        case .blue:   return "blue"
-        case .purple: return "purple"
-        case .green:  return "green"
-        case .yellow: return "yellow"
-        case .pink:   return "pink"
+        case .coral:  return String(localized: "coral")
+        case .blue:   return String(localized: "blue")
+        case .purple: return String(localized: "purple")
+        case .green:  return String(localized: "green")
+        case .yellow: return String(localized: "yellow")
+        case .pink:   return String(localized: "pink")
         }
     }
 }

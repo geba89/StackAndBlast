@@ -17,11 +17,11 @@ enum DailyChallengeShare {
     ///   - medal: tier emoji (🥉🥈🥇), if the run earned one.
     ///   - blastColors: the color of every regular blast, in the order they happened.
     static func text(dayKey: String, score: Int, bestCombo: Int, medal: String?, blastColors: [BlockColor]) -> String {
-        var lines = ["Stack & Blast Daily \(dayKey)" + (medal.map { " " + $0 } ?? "")]
+        var lines = [String(localized: "Stack & Blast Daily \(dayKey)") + (medal.map { " " + $0 } ?? "")]
 
         var stats = "💥 \(score.grouped)"
         if bestCombo >= 2 {
-            stats += " · best combo ×\(bestCombo)"
+            stats += " · " + String(localized: "best combo ×\(bestCombo)")
         }
         lines.append(stats)
 
@@ -30,7 +30,7 @@ enum DailyChallengeShare {
             lines.append(squares[start..<min(start + squaresPerLine, squares.count)].joined())
         }
         if blastColors.count > maxSquares {
-            lines.append("+\(blastColors.count - maxSquares) more blasts")
+            lines.append(String(localized: "+\(blastColors.count - maxSquares) more blasts"))
         }
         return lines.joined(separator: "\n")
     }
