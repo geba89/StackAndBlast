@@ -14,6 +14,7 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.rewarded.RewardedAd
@@ -166,6 +167,13 @@ class Ads(
         isStarted = true
         // Google recommends a background thread; it reads files
         scope.launch(Dispatchers.IO) {
+            // The game is rated for everyone and Google Play wants the ads to fit that rating.
+            // Set before the start, so that even the first ad request carries the limit.
+            MobileAds.setRequestConfiguration(
+                MobileAds.getRequestConfiguration().toBuilder()
+                    .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+                    .build()
+            )
             MobileAds.initialize(context) { handler.post(::refresh) }
         }
     }
