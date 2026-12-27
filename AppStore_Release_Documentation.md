@@ -163,7 +163,7 @@ The fairest Stack & Blast yet!
 - Sharper blocks, new explosions and background music
 - A best score for each board size
 - Daily streaks and an optional reminder
-- Now also in Polish
+- Now in 10 languages
 - Earlier purchases stay yours (Settings > Restore Purchases)
 
 Stack & Blast is now supported by ads only and needs an internet connection.
@@ -181,7 +181,7 @@ Najbardziej uczciwy Stack & Blast do tej pory!
 - Ładniejsze klocki, nowe wybuchy i muzyka w tle
 - Osobny rekord dla każdego rozmiaru planszy
 - Serie wyzwań dnia i opcjonalne przypomnienie
-- Gra jest teraz także po polsku
+- Gra jest teraz po polsku i w 9 innych językach
 - Wcześniejsze zakupy pozostają Twoje (Ustawienia > Przywróć zakupy)
 
 Stack & Blast utrzymuje się teraz tylko z reklam i wymaga połączenia z internetem.
@@ -520,7 +520,8 @@ None required.
 ## 12. Localization Notes
 
 ### Current Language Support
-- **English only** (all UI strings, onboarding, menus)
+- English, Polish, Spanish, Brazilian Portuguese, German, French, Italian, Japanese, Korean and Simplified Chinese
+- Texts: `tools/translations` (apply with `apply.py`) and `tools/store/texts.json`
 
 ### Recommended Priority Localizations (for future updates)
 

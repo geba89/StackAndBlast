@@ -14,6 +14,54 @@
             "state" : "translated",
             "value" : "Dzięki temu pokażemy Ci trafniejsze reklamy, a gra pozostanie darmowa."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto nos permite mostrarte anuncios relevantes y mantener el juego gratis."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso nos permite mostrar anúncios relevantes para você e manter o jogo grátis."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So können wir dir relevante Werbung zeigen und das kostenlose Spiel finanzieren."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela nous permet de te montrer des publicités pertinentes et de financer le jeu gratuit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ci permette di mostrarti pubblicità pertinenti e di sostenere il gioco gratuito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "関連性の高い広告を表示し、ゲームの無料提供を支えるために使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관련성 높은 광고를 표시하고 게임을 무료로 제공하는 데 사용됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这将用于向你展示更相关的广告，并支持游戏免费提供。"
+          }
         }
       }
     }
