@@ -2,13 +2,14 @@
 """Show the app's state in App Store Connect. Read-only: this script only sends GET requests.
 
 Setup (both stay outside the public repository):
-  ~/.appstoreconnect/private_keys/AuthKey_<KEY ID>.p8   the key, where Apple's own tools look for it too
-  ~/.appstoreconnect/issuer_id                          one line: the Issuer ID shown above the keys
+  ASC_KEY_FILE                   environment variable: path of the AuthKey_<KEY ID>.p8 file
+  ~/.appstoreconnect/issuer_id   one line: the Issuer ID shown above the keys
 
-Needs the `cryptography` package. Run: python3 tools/asc_status.py
+Needs the `cryptography` package. Run: ASC_KEY_FILE=... python3 tools/asc_status.py
 """
 import base64
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -22,7 +23,7 @@ from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 
 API = "https://api.appstoreconnect.apple.com"
 APP_ID = "6759009763"
-CONFIG = Path.home() / ".appstoreconnect"
+ISSUER_FILE = Path.home() / ".appstoreconnect" / "issuer_id"
 
 
 def _b64(data: bytes) -> str:
@@ -31,16 +32,15 @@ def _b64(data: bytes) -> str:
 
 def make_token() -> str:
     """Sign a short-lived ES256 token with the API key."""
-    keys = sorted((CONFIG / "private_keys").glob("AuthKey_*.p8"))
-    issuer_file = CONFIG / "issuer_id"
-    if len(keys) != 1 or not issuer_file.exists():
-        sys.exit(f"Need exactly one AuthKey_*.p8 (found {len(keys)}) and {issuer_file}. See the top of this file.")
+    key_file = Path(os.environ.get("ASC_KEY_FILE", "")).expanduser()
+    if not key_file.is_file() or not ISSUER_FILE.exists():
+        sys.exit(f"Set ASC_KEY_FILE to the .p8 file and put the Issuer ID in {ISSUER_FILE}. See the top of this file.")
     now = int(time.time())
-    header = {"alg": "ES256", "kid": keys[0].stem.removeprefix("AuthKey_"), "typ": "JWT"}
+    header = {"alg": "ES256", "kid": key_file.stem.removeprefix("AuthKey_"), "typ": "JWT"}
     # Apple refuses tokens valid for more than 20 minutes
-    claims = {"iss": issuer_file.read_text().strip(), "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"}
+    claims = {"iss": ISSUER_FILE.read_text().strip(), "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"}
     unsigned = f"{_b64(json.dumps(header).encode())}.{_b64(json.dumps(claims).encode())}"
-    key = serialization.load_pem_private_key(keys[0].read_bytes(), password=None)
+    key = serialization.load_pem_private_key(key_file.read_bytes(), password=None)
     # JWT wants the two raw 32-byte numbers, not the DER structure OpenSSL produces
     r, s = decode_dss_signature(key.sign(unsigned.encode(), ec.ECDSA(hashes.SHA256())))
     return f"{unsigned}.{_b64(r.to_bytes(32, 'big') + s.to_bytes(32, 'big'))}"
