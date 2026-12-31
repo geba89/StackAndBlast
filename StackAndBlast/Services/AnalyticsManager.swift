@@ -31,8 +31,8 @@ final class AnalyticsManager {
         Analytics.logEvent("bomb_ad_watched", parameters: ["score_at_watch": score])
     }
 
-    func logDoubleCoinsAdWatched(coins: Int) {
-        Analytics.logEvent("double_coins_ad_watched", parameters: ["coins": coins])
+    func logDoubleXPAdWatched(xp: Int) {
+        Analytics.logEvent("double_xp_ad_watched", parameters: ["xp": xp])
     }
 
     func logInterstitialShown() {
@@ -48,24 +48,24 @@ final class AnalyticsManager {
         ])
     }
 
-    func logAchievementUnlocked(id: String, coinReward: Int) {
+    func logAchievementUnlocked(id: String, xpReward: Int) {
         Analytics.logEvent("achievement_unlocked", parameters: [
             "achievement_id": id,
-            "coin_reward": coinReward
+            "xp_reward": xpReward
         ])
     }
 
-    func logCoinsEarned(amount: Int, source: String) {
-        Analytics.logEvent("coins_earned", parameters: [
+    func logXPEarned(amount: Int, source: String) {
+        Analytics.logEvent("xp_earned", parameters: [
             "amount": amount,
             "source": source
         ])
     }
 
-    func logDailyLoginStreak(day: Int, coinsAwarded: Int) {
+    func logDailyLoginStreak(day: Int, xpAwarded: Int) {
         Analytics.logEvent("daily_login_streak", parameters: [
             "streak_day": day,
-            "coins_awarded": coinsAwarded
+            "xp_awarded": xpAwarded
         ])
     }
 
@@ -106,7 +106,7 @@ final class AnalyticsManager {
         Analytics.logEvent("skin_selected", parameters: ["skin_id": skinID])
     }
 
-    func logSkinUnlocked(skinID: String) {
-        Analytics.logEvent("skin_unlocked", parameters: ["skin_id": skinID])
+    func logLevelUp(level: Int) {
+        Analytics.logEvent(AnalyticsEventLevelUp, parameters: [AnalyticsParameterLevel: level])
     }
 }

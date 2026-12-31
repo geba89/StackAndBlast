@@ -50,12 +50,13 @@ struct LoadingAdView: View {
     }
 }
 
-/// A banner that slides in from the top: unlocked achievements and completed missions.
+/// A banner that slides in from the top: new levels, unlocked achievements and completed missions.
 struct RewardToast: View {
     let icon: String
     let caption: LocalizedStringKey
     let title: String
-    let coins: Int
+    /// `nil` when there's nothing to add (a new level).
+    var xp: Int?
 
     var body: some View {
         HStack(spacing: 12) {
@@ -72,7 +73,7 @@ struct RewardToast: View {
                     .lineLimit(2)
             }
             Spacer()
-            CoinAmount(amount: coins, size: 17)
+            if let xp { XPAmount(amount: xp, size: 17) }
         }
         .padding(16)
         .frame(maxWidth: 400)

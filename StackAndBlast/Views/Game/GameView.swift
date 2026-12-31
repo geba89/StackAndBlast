@@ -42,23 +42,14 @@ struct GameView: View {
             } else {
                 // HUD overlay
                 VStack(spacing: 8) {
-                    // Top row: pause · score (best score or combo above it) · coins
+                    // Top row: pause · score (best score or combo above it) · level
                     ZStack {
                         HStack {
                             CandyIconButton(systemName: "pause.fill", size: 44, label: "Pause") {
                                 viewModel.togglePause()
                             }
                             Spacer()
-                            HStack(spacing: 6) {
-                                CoinIcon(size: 20)
-                                Text("\(CoinManager.shared.balance)")
-                                    .font(.system(size: 17, weight: .black, design: .rounded))
-                                    .foregroundStyle(Color.candyGold)
-                                    .contentTransition(.numericText())
-                            }
-                            .candyChip()
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel("\(CoinManager.shared.balance) coins")
+                            LevelChip()
                         }
                         ScoreDisplay(score: viewModel.engine.score,
                                      best: viewModel.bestScoreBeforeGame,

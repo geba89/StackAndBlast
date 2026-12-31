@@ -31,7 +31,7 @@
     <string name="blast_rush_text">%1$d segundos · +%2$d s por explosión</string>
     <string name="missions_title">MISIONES</string>
     <string name="how_to_play">CÓMO JUGAR</string>
-    <string name="bonus_ad">VER ANUNCIO: +%1$d MONEDAS</string>
+    <string name="bonus_ad">VER ANUNCIO: +%1$d XP</string>
     <string name="pause">Pausa</string>
     <string name="paused">EN PAUSA</string>
     <string name="resume">REANUDAR</string>
@@ -73,8 +73,8 @@
     <string name="pieces">PIEZAS</string>
     <string name="continue_title">CONTINUAR</string>
     <string name="continue_text">Mira un anuncio y despeja 6×6</string>
-    <string name="double_coins">DOBLAR MONEDAS</string>
-    <string name="double_coins_text">Mira un anuncio · Monedas: +%1$d</string>
+    <string name="double_xp">DUPLICA LOS XP</string>
+    <string name="double_xp_text">Mira un anuncio: +%1$d XP</string>
     <string name="undo_last_move">DESHACER JUGADA</string>
     <string name="remind_me">RECUÉRDAME MAÑANA</string>
     <string name="play_again">OTRA PARTIDA</string>
@@ -140,16 +140,17 @@
     <string name="offline_text">Stack &amp; Blast es gratis gracias a los anuncios, por eso necesita conexión a internet. Tu partida está guardada.</string>
     <string name="offline_waiting">Esperando conexión…</string>
     <string name="leaderboards">Clasificaciones</string>
+    <string name="leaderboards_failed">Las clasificaciones necesitan Google Play Juegos. Inicia sesión allí y vuelve a intentarlo. Hasta entonces guardamos tus récords.</string>
     <string name="daily_reward">PREMIO DIARIO</string>
     <string name="day_number">Día %1$d</string>
     <string name="day_short">D%1$d</string>
-    <string name="day_spoken">Día %1$d: %2$d monedas</string>
-    <string name="claim_coins">RECOGER %1$d MONEDAS</string>
+    <string name="day_spoken">Día %1$d: %2$d XP</string>
+    <string name="claim_xp">RECOGE %1$d XP</string>
     <string name="continue_button">CONTINUAR</string>
     <string name="missions">Misiones diarias</string>
     <string name="missions_left">Nuevas misiones en %1$d h %2$d min</string>
     <string name="missions_all">Completa las 3 misiones</string>
-    <string name="missions_note">Las misiones cuentan en Clásico, Blast Rush y el Desafío diario. Recibes las monedas en cuanto completas una misión.</string>
+    <string name="missions_note">Las misiones cuentan en Clásico, Blast Rush y el Desafío diario. Recibes los XP en cuanto completas una misión.</string>
     <string name="mission_complete">¡Misión completada!</string>
     <string name="mission_big_blast">Haz explotar un grupo de %1$d bloques o más</string>
     <string name="mission_combo">Haz un combo ×%1$d en una jugada</string>
@@ -163,8 +164,8 @@
     <string name="stat_pieces">Piezas colocadas</string>
     <string name="stat_combo">Mejor combo</string>
     <string name="stat_best">Récord de puntos</string>
-    <string name="stat_earned">Monedas ganadas</string>
-    <string name="stat_spent">Monedas gastadas</string>
+    <string name="stat_level">Nivel</string>
+    <string name="stat_xp">XP total</string>
     <string name="stat_dailies">Desafíos diarios</string>
     <string name="high_scores">RÉCORDS</string>
     <string name="classic_size">Clásico %1$d×%2$d</string>
@@ -197,7 +198,11 @@
     <string name="animated">Animado</string>
     <string name="skin_active">En uso</string>
     <string name="skin_select">Toca para elegir</string>
-    <string name="skin_buy">Comprar %1$s por %2$d monedas</string>
+    <string name="unlock_level">Llega al nivel %1$d</string>
+    <string name="level">Nivel %1$d</string>
+    <string name="level_skin">Nivel %1$d · nuevo aspecto: %2$s</string>
+    <string name="level_next">%1$d XP para el nivel %2$d</string>
+    <string name="level_up">¡Subes de nivel!</string>
     <string name="unlock_games">Juega %1$d partidas</string>
     <string name="unlock_score">Consigue %1$s puntos o más en una partida</string>
     <string name="unlock_blasts">Provoca %1$d explosiones</string>
@@ -222,11 +227,6 @@
     <string name="skin_ember">Brasa</string>
     <string name="skin_prismatic">Prisma</string>
     <string name="skin_void">Vacío</string>
-    <plurals name="coins">
-        <item quantity="one">%1$d moneda</item>
-        <item quantity="many">%1$d monedas</item>
-        <item quantity="other">%1$d monedas</item>
-    </plurals>
     <plurals name="mission_blasts">
         <item quantity="one">Provoca %1$d explosión</item>
         <item quantity="many">Provoca %1$d explosiones</item>

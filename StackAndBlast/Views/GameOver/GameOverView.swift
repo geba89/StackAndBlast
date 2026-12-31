@@ -62,10 +62,10 @@ struct GameOverView: View {
                 }
             }
 
-            // Coin earnings, daily challenge medal and streak
+            // XP, daily challenge medal and streak
             HStack(spacing: 8) {
-                if viewModel.coinsEarnedThisGame > 0 {
-                    CoinAmount(amount: viewModel.coinsEarnedThisGame, size: 17)
+                if viewModel.xpEarnedThisGame > 0 {
+                    XPAmount(amount: viewModel.xpEarnedThisGame, size: 17)
                         .contentTransition(.numericText())
                         .candyChip()
                 }
@@ -80,6 +80,8 @@ struct GameOverView: View {
                         .accessibilityLabel("Daily streak: \(DailyChallengeRewardManager.shared.currentStreak)")
                 }
             }
+
+            LevelProgress()
 
             // Stats
             HStack(spacing: 10) {
@@ -100,10 +102,10 @@ struct GameOverView: View {
                     .buttonStyle(ChunkyButtonStyle(colors: .orange, cornerRadius: 18, depth: 5))
                 }
 
-                if viewModel.coinsEarnedThisGame > 0 && !viewModel.hasDoubledCoins {
-                    Button(action: viewModel.watchAdForDoubleCoins) {
-                        AdOfferLabel(icon: "star.circle.fill", title: "DOUBLE COINS",
-                                     subtitle: "Watch an ad for +\(viewModel.coinsEarnedThisGame) coins")
+                if viewModel.xpEarnedThisGame > 0 && !viewModel.hasDoubledXP {
+                    Button(action: viewModel.watchAdForDoubleXP) {
+                        AdOfferLabel(icon: "star.circle.fill", title: "DOUBLE XP",
+                                     subtitle: "Watch an ad for +\(viewModel.xpEarnedThisGame) XP")
                     }
                     .buttonStyle(ChunkyButtonStyle(colors: .blue, cornerRadius: 18, depth: 5))
                 }
@@ -151,6 +153,14 @@ struct GameOverView: View {
                             .frame(height: 46)
                     }
                     .buttonStyle(ChunkyButtonStyle(colors: .glass, cornerRadius: 16, depth: 4))
+
+                    Button(action: LeaderboardManager.shared.showLeaderboard) {
+                        Image(systemName: "list.number")
+                            .font(.system(size: 18, weight: .black))
+                            .frame(width: 52, height: 46)
+                    }
+                    .buttonStyle(ChunkyButtonStyle(colors: .glass, cornerRadius: 16, depth: 4))
+                    .accessibilityLabel("Leaderboards")
 
                     Button(action: onMainMenu) {
                         Label("MENU", systemImage: "house.fill")
@@ -258,7 +268,7 @@ private struct DailyChallengeTierBadge: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "medal.fill")
-            Text("\(tier.label) · +\(tier.coinReward)")
+            Text("\(tier.label) · +\(tier.xpReward) XP")
         }
         .font(.system(size: 15, weight: .black, design: .rounded))
         .foregroundStyle(tierColor)

@@ -8,9 +8,15 @@ struct GameLedger: Codable, Equatable {
     var score = 0
     var blasts = 0
     var pieces = 0
-    var coinsForScore = 0
-    var coinsEarned = 0
-    var hasDoubledCoins = false
+    var xpForScore = 0
+    var xpEarned = 0
+    var hasDoubledXP = false
+
+    /// Games saved by version 1.2 used the names on the right.
+    private enum CodingKeys: String, CodingKey {
+        case isCounted, score, blasts, pieces
+        case xpForScore = "coinsForScore", xpEarned = "coinsEarned", hasDoubledXP = "hasDoubledCoins"
+    }
 }
 
 /// Everything needed to continue a game after the app was closed.

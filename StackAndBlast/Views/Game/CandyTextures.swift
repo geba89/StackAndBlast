@@ -13,7 +13,7 @@ enum CandyPalette {
     /// Deep "ink" navy. Used translucent for panels: the board, the tray, chips.
     static let ink = UIColor(hex: 0x0E0C3A)
 
-    /// Gold for coins, highlights and score popups, and the dark amber under it.
+    /// Gold for highlights and score popups, and the dark amber under it.
     static let gold = UIColor(hex: 0xFFE27A)
     static let amber = UIColor(hex: 0xC25A00)
 

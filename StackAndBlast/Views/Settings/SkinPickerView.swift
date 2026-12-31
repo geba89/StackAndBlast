@@ -1,11 +1,9 @@
 import SwiftUI
 
-/// Grid of skin cards showing all available themes with lock/unlock/buy status.
+/// Grid of skin cards showing all available themes with lock status.
 struct SkinPickerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var activeSkinID = SettingsManager.shared.activeSkinID
-    /// Toggled after coin purchases to force re-evaluation of unlock state.
-    @State private var purchaseTrigger = false
 
     private let columns = [
         GridItem(.flexible(), spacing: 12),
@@ -18,29 +16,20 @@ struct SkinPickerView: View {
                 CandyBackground()
 
                 ScrollView {
-                    // Coin balance header
-                    HStack(spacing: 4) {
-                        CoinIcon(size: 20)
-                        Text("\(CoinManager.shared.balance) coins")
-                            .font(.system(.headline, design: .rounded))
-                            .fontWeight(.bold)
-                            .foregroundStyle(.yellow)
-                    }
-                    .padding(.top, 8)
+                    LevelProgress()
+                        .padding(14)
+                        .candyCard()
+                        .padding([.horizontal, .top])
 
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(SkinManager.shared.skins, id: \.id) { skin in
                             SkinCard(
                                 skin: skin,
                                 isActive: activeSkinID == skin.id,
-                                purchaseTrigger: purchaseTrigger,
                                 onSelect: {
                                     activeSkinID = skin.id
                                     SettingsManager.shared.activeSkinID = skin.id
                                     AnalyticsManager.shared.logSkinSelected(skinID: skin.id)
-                                },
-                                onCoinPurchase: {
-                                    purchaseTrigger.toggle()
                                 }
                             )
                         }
@@ -66,15 +55,11 @@ struct SkinPickerView: View {
 private struct SkinCard: View {
     let skin: SkinDefinition
     let isActive: Bool
-    /// Forces re-evaluation of unlock state after coin purchase.
-    let purchaseTrigger: Bool
     let onSelect: () -> Void
-    let onCoinPurchase: () -> Void
 
-    /// Unlocked by playing, bought with coins, or bought in an earlier version.
+    /// Unlocked by playing, or bought in an earlier version.
     private var isUnlocked: Bool {
-        _ = purchaseTrigger // makes SwiftUI check again after a coin purchase
-        return skin.isUnlocked() || PurchaseHistory.shared.ownsSkin(skin.id)
+        skin.isUnlocked() || PurchaseHistory.shared.ownsSkin(skin.id)
     }
 
     var body: some View {
@@ -112,46 +97,15 @@ private struct SkinCard: View {
                 }
             }
 
-            // Lock/unlock/buy status
+            // Lock status
             if !isUnlocked {
-                if let price = skin.coinPrice {
-                    // Can buy with coins
-                    Button {
-                        if SkinManager.shared.purchaseSkin(skin.id) {
-                            onCoinPurchase()
-                        }
-                    } label: {
-                        HStack(spacing: 4) {
-                            CoinIcon(size: 13)
-                            Text("\(price)")
-                                .font(.system(.caption, design: .rounded))
-                                .fontWeight(.bold)
-                        }
-                        .foregroundStyle(.yellow)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(
-                            Color.yellow.opacity(
-                                CoinManager.shared.canAfford(price) ? 0.15 : 0.05
-                            ),
-                            in: Capsule()
-                        )
-                        .overlay(
-                            Capsule()
-                                .strokeBorder(Color.yellow.opacity(0.3), lineWidth: 1)
-                        )
-                    }
-                    .disabled(!CoinManager.shared.canAfford(price))
-                    .opacity(CoinManager.shared.canAfford(price) ? 1.0 : 0.5)
-                } else {
-                    HStack(spacing: 4) {
-                        Image(systemName: "lock.fill")
-                            .font(.caption2)
-                        Text(skin.unlockCondition)
-                            .font(.system(.caption2, design: .rounded))
-                    }
-                    .foregroundStyle(Color.candyMuted)
+                HStack(spacing: 4) {
+                    Image(systemName: "lock.fill")
+                        .font(.caption2)
+                    Text(skin.unlockCondition)
+                        .font(.system(.caption2, design: .rounded))
                 }
+                .foregroundStyle(Color.candyMuted)
             } else if isActive {
                 HStack(spacing: 4) {
                     Image(systemName: "checkmark.circle.fill")

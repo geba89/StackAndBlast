@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Tracks today's three daily missions: counts gameplay events, pays coins when a
+/// Tracks today's three daily missions: counts gameplay events, adds XP when a
 /// mission is completed, and a bonus for finishing all three. Missions and progress
 /// start over at local midnight.
 @Observable
@@ -9,7 +9,7 @@ final class MissionManager {
 
     static let shared = MissionManager()
 
-    /// Coins for completing all three of the day's missions.
+    /// XP for completing all three of the day's missions.
     static let allCompleteBonus = 70
 
     // MARK: - State
@@ -42,12 +42,12 @@ final class MissionManager {
     private let defaults: UserDefaults
     /// Today's day key (tests fake the date by passing their own).
     private let today: () -> String
-    /// Pays out coins: (amount, source).
+    /// Adds XP: (amount, source).
     private let award: (Int, String) -> Void
 
     init(defaults: UserDefaults = .standard,
          today: @escaping () -> String = { DailyChallengeDate.key() },
-         award: @escaping (Int, String) -> Void = { CoinManager.shared.earn($0, source: $1) }) {
+         award: @escaping (Int, String) -> Void = { LevelManager.shared.earn($0, source: $1) }) {
         self.defaults = defaults
         self.today = today
         self.award = award

@@ -126,6 +126,12 @@ fun AppRoot(app: AppContainer, game: GameViewModel) {
                     isClaiming = false
                 }
             }
+            if (app.leaderboards.hasFailed) {
+                MessageDialog(
+                    stringResource(R.string.leaderboards), stringResource(R.string.leaderboards_failed),
+                    onDismiss = { app.leaderboards.hasFailed = false },
+                )
+            }
             app.ads.notice?.let { notice ->
                 MessageDialog(
                     stringResource(if (notice == AdNotice.NO_AD) R.string.no_ad else R.string.privacy_choices),

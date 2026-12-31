@@ -5,7 +5,7 @@ import SwiftUI
 struct DailyRewardPopupView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var claimedAmount: Int?
-    @State private var showCoinAnimation = false
+    @State private var showXPAnimation = false
 
     private let streak = StreakManager.shared
 
@@ -39,7 +39,7 @@ struct DailyRewardPopupView: View {
                     ForEach(0..<7, id: \.self) { index in
                         DayRewardCell(
                             day: index + 1,
-                            coins: StreakManager.rewardSchedule[index],
+                            xp: StreakManager.rewardSchedule[index],
                             isCompleted: index < todayIndex,
                             isCurrent: index == todayIndex,
                             isClaimed: claimedAmount != nil && index == todayIndex
@@ -63,16 +63,10 @@ struct DailyRewardPopupView: View {
                 // Claim button or claimed state
                 if let amount = claimedAmount {
                     VStack(spacing: 8) {
-                        HStack(spacing: 6) {
-                            CoinIcon(size: 20)
-                            Text("+\(amount) coins")
-                                .font(.system(.title3, design: .rounded))
-                                .fontWeight(.bold)
-                                .foregroundStyle(.yellow)
-                        }
-                        .scaleEffect(showCoinAnimation ? 1.2 : 0.5)
-                        .opacity(showCoinAnimation ? 1.0 : 0.0)
-                        .animation(.spring(duration: 0.5, bounce: 0.4), value: showCoinAnimation)
+                        XPAmount(amount: amount, size: 20)
+                        .scaleEffect(showXPAnimation ? 1.2 : 0.5)
+                        .opacity(showXPAnimation ? 1.0 : 0.0)
+                        .animation(.spring(duration: 0.5, bounce: 0.4), value: showXPAnimation)
 
                         Button {
                             dismiss()
@@ -91,12 +85,12 @@ struct DailyRewardPopupView: View {
                         let reward = streak.claimDailyReward()
                         claimedAmount = reward
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                            showCoinAnimation = true
+                            showXPAnimation = true
                         }
                     } label: {
                         HStack(spacing: 8) {
                             Image(systemName: "gift.fill")
-                            Text("CLAIM \(streak.todayReward) COINS")
+                            Text("CLAIM \(streak.todayReward) XP")
                                 .fontWeight(.bold)
                         }
                         .font(.system(.headline, design: .rounded))
@@ -125,7 +119,7 @@ struct DailyRewardPopupView: View {
 
 private struct DayRewardCell: View {
     let day: Int
-    let coins: Int
+    let xp: Int
     let isCompleted: Bool
     let isCurrent: Bool
     let isClaimed: Bool
@@ -150,13 +144,13 @@ private struct DayRewardCell: View {
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(.white)
                 } else {
-                    CoinIcon(size: 18)
-                        .saturation(isCurrent ? 1 : 0) // today's reward in gold, the rest gray
+                    XPIcon(size: 18)
+                        .saturation(isCurrent ? 1 : 0) // today's reward in color, the rest gray
                         .opacity(isCurrent ? 1 : 0.6)
                 }
             }
 
-            Text("\(coins)")
+            Text(verbatim: "\(xp)")
                 .font(.system(size: 10, weight: .semibold, design: .rounded))
                 .foregroundStyle(isCurrent ? .yellow : Color.candyMuted)
         }

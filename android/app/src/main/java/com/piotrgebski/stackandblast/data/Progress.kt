@@ -11,31 +11,64 @@ import com.piotrgebski.stackandblast.model.GameMode
 import com.piotrgebski.stackandblast.model.MissionEvent
 import com.piotrgebski.stackandblast.services.Analytics
 
-/** The player's coins. They only buy block skins. */
-class Wallet(store: KeyValueStore, private val analytics: Analytics) {
-    var coins by store.int("coins")
+/** How XP turns into levels. The iOS app uses the same numbers (`LevelCurve`). */
+object Levels {
+    /**
+     * XP needed in total to reach [level]. Level 2 takes 100 XP; every further level takes 50 more
+     * than the one before, so the first ones come quickly and later ones stay worth something.
+     */
+    fun xpToReach(level: Int): Int {
+        val steps = maxOf(0, level - 1)
+        return 100 * steps + 25 * steps * (steps - 1)
+    }
+
+    /** The level a player with [xp] has. Everybody starts at level 1; there is no last level. */
+    fun levelFor(xp: Int): Int {
+        var level = 1
+        while (xp >= xpToReach(level + 1)) level += 1
+        return level
+    }
+}
+
+/**
+ * The player's XP and level. XP is earned by playing and never lost; levels unlock block skins.
+ * Neither affects a score, so the leaderboards only show skill.
+ */
+class PlayerLevel(store: KeyValueStore, private val analytics: Analytics) {
+    var xp by store.int("xp", default = xpFromCoins(store.getInt("coins") ?: 0, store.getInt("coins_earned") ?: 0))
         private set
-    var totalEarned by store.int("coins_earned")
-        private set
-    val totalSpent: Int get() = totalEarned - coins
+    val level: Int get() = Levels.levelFor(xp)
+
+    /** XP collected since the current level began. */
+    val done: Int get() = xp - Levels.xpToReach(level)
+
+    /** XP the whole current level takes. */
+    val needed: Int get() = Levels.xpToReach(level + 1) - Levels.xpToReach(level)
+
+    /** Levels reached but not yet celebrated with a toast, lowest first. */
+    val toasts = mutableStateListOf<Int>()
 
     fun earn(amount: Int, source: String) {
         if (amount <= 0) return
-        coins += amount
-        totalEarned += amount
-        analytics.log("coins_earned", "amount" to amount, "source" to source)
-    }
-
-    /** Pay [price]. Returns `false`, taking nothing, if there aren't enough coins. */
-    fun spend(price: Int): Boolean {
-        if (price > coins) return false
-        coins -= price
-        return true
+        val before = level
+        xp += amount
+        analytics.log("xp_earned", "amount" to amount, "source" to source)
+        // Several levels at once are one celebration, for the highest
+        if (level > before) {
+            toasts += level
+            analytics.log("level_up", "level" to level)
+        }
     }
 
     companion object {
-        /** Coins a finished game is worth. */
-        fun coinsForScore(score: Int): Int = when {
+        /**
+         * Up to version 1.2 there were coins, which bought skins. Every coin ever earned becomes one
+         * XP; unspent ones count twice, so nobody who was saving for a skin ends up worse off.
+         */
+        fun xpFromCoins(balance: Int, earned: Int): Int = maxOf(balance, earned) + balance
+
+        /** XP a finished game is worth. */
+        fun xpForScore(score: Int): Int = when {
             score < 100 -> 10
             score < 500 -> 20
             score < 1000 -> 30
@@ -44,8 +77,8 @@ class Wallet(store: KeyValueStore, private val analytics: Analytics) {
             else -> 100
         }
 
-        /** After a continue or undo a game ends again: only the difference is paid. */
-        fun coinsToAward(score: Int, alreadyAwarded: Int): Int = maxOf(0, coinsForScore(score) - alreadyAwarded)
+        /** After a continue or undo a game ends again: only the difference is added. */
+        fun xpToAward(score: Int, alreadyAwarded: Int): Int = maxOf(0, xpForScore(score) - alreadyAwarded)
     }
 }
 
@@ -105,7 +138,7 @@ class Scores(private val store: KeyValueStore) {
 
 /** Daily login reward: seven growing rewards, starting over when a day is missed. */
 class LoginStreak(
-    store: KeyValueStore, private val wallet: Wallet,
+    store: KeyValueStore, private val level: PlayerLevel,
     private val today: () -> String = { DailyChallengeDate.key() },
 ) {
     private var streak by store.int("login_streak")
@@ -121,13 +154,13 @@ class LoginStreak(
         }
     val todayReward: Int get() = SCHEDULE[current % SCHEDULE.size]
 
-    /** Collect today's coins. Returns 0 if that already happened. */
+    /** Collect today's XP. Returns 0 if that already happened. */
     fun claim(): Int {
         if (hasClaimedToday) return 0
         val reward = todayReward
         streak = current + 1
         lastClaim = today()
-        wallet.earn(reward, "daily_streak")
+        level.earn(reward, "daily_streak")
         return reward
     }
 
@@ -138,7 +171,7 @@ class LoginStreak(
 
 /** Daily Challenge attempts, medals and streak, and the once-a-day bonus ad. */
 class DailyProgress(
-    store: KeyValueStore, private val wallet: Wallet,
+    store: KeyValueStore, private val level: PlayerLevel,
     private val today: () -> String = { DailyChallengeDate.key() },
 ) {
     var totalCompleted by store.int("daily_completed")
@@ -164,13 +197,13 @@ class DailyProgress(
         lastPlayed = day
     }
 
-    /** Pay the medal for the challenge of [day] (not the day it was finished), once. */
+    /** Add the XP of the medal for the challenge of [day] (not the day it was finished), once. */
     fun claimReward(score: Int, day: String): DailyTier? {
         if (day == lastRewarded) return null
         val tier = DailyTier.forScore(score)
         totalCompleted += 1
         lastRewarded = day
-        wallet.earn(tier.coins, "daily_challenge_${tier.name.lowercase()}")
+        level.earn(tier.xp, "daily_challenge_${tier.name.lowercase()}")
         return tier
     }
 
@@ -180,15 +213,15 @@ class DailyProgress(
     fun claimBonus() {
         if (!isBonusAvailable) return
         lastBonus = today()
-        wallet.earn(BONUS_COINS, "daily_bonus_ad")
+        level.earn(BONUS_XP, "daily_bonus_ad")
     }
 
     companion object {
-        const val BONUS_COINS = 50
+        const val BONUS_XP = 50
     }
 }
 
-/** Counts events towards today's three missions and pays for the completed ones. */
+/** Counts events towards today's three missions and adds XP for the completed ones. */
 class Missions(
     private val store: KeyValueStore,
     private val today: () -> String = { DailyChallengeDate.key() },
@@ -275,9 +308,9 @@ enum class Achievement(val id: String, val reward: Int, val isReached: (Stats) -
     FIVE_THOUSAND("five_thousand", 500, { it.highestScore >= 5000 }),
 }
 
-/** Unlocks achievements and pays their coins. */
+/** Unlocks achievements and adds their XP. */
 class Achievements(
-    store: KeyValueStore, private val stats: Stats, private val wallet: Wallet, private val analytics: Analytics,
+    store: KeyValueStore, private val stats: Stats, private val level: PlayerLevel, private val analytics: Analytics,
 ) {
     private var unlockedIds by store.string("achievements")
 
@@ -293,7 +326,7 @@ class Achievements(
             if (isUnlocked(achievement) || !achievement.isReached(stats)) continue
             unlockedIds = (unlockedIds.split(",").filter(String::isNotEmpty) + achievement.id).joinToString(",")
             toasts += achievement
-            wallet.earn(achievement.reward, "achievement_${achievement.id}")
+            level.earn(achievement.reward, "achievement_${achievement.id}")
             analytics.log("achievement_unlocked", "id" to achievement.id)
         }
     }

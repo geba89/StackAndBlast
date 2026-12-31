@@ -92,7 +92,7 @@ android {
         // These report newer versions on the day they appear, which would break an unchanged build
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
         // Style only: short helpers don't need the KTX wrappers, and the texts are worded so that
-        // the numbers they really get (90 seconds, 50 coins, …) fit without plural forms
+        // the numbers they really get (90 seconds, 50 XP, …) fit without plural forms
         disable += setOf("UseKtx", "PluralsCandidate")
     }
 }
@@ -153,6 +153,7 @@ dependencies {
     implementation(libs.play.services.ads)
     implementation(libs.ump)
     implementation(libs.play.review)
+    implementation(libs.play.games)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(platform(libs.compose.bom))

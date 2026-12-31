@@ -7,7 +7,7 @@ struct StatsView: View {
 
     private let stats = StatsManager.shared
     private let scoreManager = ScoreManager.shared
-    private let coinManager = CoinManager.shared
+    private let levels = LevelManager.shared
     private let dcManager = DailyChallengeRewardManager.shared
 
     private let columns = [
@@ -29,8 +29,8 @@ struct StatsView: View {
                             StatCard(title: "Pieces Placed", value: formatNumber(stats.totalPiecesPlaced), icon: "square.grid.3x3.fill")
                             StatCard(title: "Best Combo", value: "\(stats.highestCombo)x", icon: "bolt.fill")
                             StatCard(title: "Best Score", value: formatNumber(stats.highestSingleGameScore), icon: "trophy.fill")
-                            StatCard(title: "Coins Earned", value: formatNumber(coinManager.totalEarned), icon: "star.circle.fill")
-                            StatCard(title: "Coins Spent", value: formatNumber(coinManager.totalSpent), icon: "paintpalette.fill")
+                            StatCard(title: "Level", value: "\(levels.level)", icon: "star.circle.fill")
+                            StatCard(title: "Total XP", value: formatNumber(levels.xp), icon: "sparkles")
                         }
 
                         // Daily challenges completed

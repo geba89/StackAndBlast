@@ -26,13 +26,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Leaderboard
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.MilitaryTech
-import androidx.compose.material.icons.rounded.MonetizationOn
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SmartDisplay
+import androidx.compose.material.icons.rounded.Stars
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -100,10 +101,11 @@ fun GameOverCard(app: AppContainer, game: GameViewModel, ui: GameUi, onMenu: () 
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (ui.coinsEarned > 0) Chip { Coins(ui.coinsEarned, prefix = "+") }
+                if (ui.xpEarned > 0) Chip { Xp(ui.xpEarned) }
                 ui.tier?.let { Medal(it) }
                 if (isDaily) Streak(app.daily.streak)
             }
+            LevelProgress(app.level)
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(8.dp)) {
                 Tile(stringResource(R.string.blasts), "${ui.blasts}", Modifier.weight(1f))
                 Tile(stringResource(R.string.best_combo), if (ui.maxCombo > 0) "×${ui.maxCombo}" else "–", Modifier.weight(1f))
@@ -113,10 +115,10 @@ fun GameOverCard(app: AppContainer, game: GameViewModel, ui: GameUi, onMenu: () 
             if (ui.mode == GameMode.CLASSIC && !ui.hasContinued) {
                 AdOffer(Icons.Rounded.LocalFireDepartment, stringResource(R.string.continue_title), stringResource(R.string.continue_text), ButtonColors.Orange, game::watchAdToContinue)
             }
-            if (ui.coinsEarned > 0 && !ui.hasDoubledCoins) {
+            if (ui.xpEarned > 0 && !ui.hasDoubledXp) {
                 AdOffer(
-                    Icons.Rounded.MonetizationOn, stringResource(R.string.double_coins),
-                    stringResource(R.string.double_coins_text, ui.coinsEarned), ButtonColors.Blue, game::watchAdForDoubleCoins,
+                    Icons.Rounded.Stars, stringResource(R.string.double_xp),
+                    stringResource(R.string.double_xp_text, ui.xpEarned), ButtonColors.Blue, game::watchAdForDoubleXp,
                 )
             }
             if (ui.canUse(BoosterType.UNDO)) {
@@ -136,6 +138,7 @@ fun GameOverCard(app: AppContainer, game: GameViewModel, ui: GameUi, onMenu: () 
                 WideButton(stringResource(R.string.share), Icons.Rounded.Share, ButtonColors.Glass, Modifier.weight(1f), 44.dp, 15.sp) {
                     share(context, shareText(context, ui, game.sharedColors))
                 }
+                IconButton(Icons.Rounded.Leaderboard, stringResource(R.string.leaderboards), onClick = app.leaderboards::show)
                 WideButton(stringResource(R.string.menu), Icons.Rounded.Home, ButtonColors.Glass, Modifier.weight(1f), 44.dp, 15.sp) {
                     game.leaveFinishedGame(onMenu)
                 }
@@ -184,7 +187,7 @@ private fun Medal(tier: DailyTier) {
     }
     Chip {
         Icon(Icons.Rounded.MilitaryTech, null, Modifier.size(19.dp), color)
-        GameText("${stringResource(name)} · +${tier.coins}", 15.sp, color = color)
+        GameText("${stringResource(name)} · +${tier.xp} XP", 15.sp, color = color)
     }
 }
 

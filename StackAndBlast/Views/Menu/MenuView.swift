@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Main menu screen with game mode selection, coin balance, and feature buttons.
+/// Main menu screen with game mode selection, the player's level, and feature buttons.
 struct MenuView: View {
     @Binding var selectedMode: GameMode?
 
@@ -47,25 +47,15 @@ struct MenuView: View {
             FloatingCandyBlocks()
 
             VStack(spacing: 0) {
-                // Top bar: coin balance + icon buttons
+                // Top bar: level (opens the skins it unlocks) + icon buttons
                 HStack(spacing: 10) {
-                    HStack(spacing: 6) {
-                        CoinIcon(size: 20)
-                        Text("\(CoinManager.shared.balance)")
-                            .font(.system(size: 17, weight: .black, design: .rounded))
-                            .foregroundStyle(Color.candyGold)
-                    }
-                    .candyChip()
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(CoinManager.shared.balance) coins")
+                    Button { showSkins = true } label: { LevelChip() }
+                        .buttonStyle(.plain)
 
                     Spacer()
 
-                    // Leaderboard (Game Center)
-                    if LeaderboardManager.shared.isAuthenticated {
-                        CandyIconButton(systemName: "list.number", size: 38, label: "Leaderboards") {
-                            LeaderboardManager.shared.showLeaderboard()
-                        }
+                    CandyIconButton(systemName: "list.number", size: 38, label: "Leaderboards") {
+                        LeaderboardManager.shared.showLeaderboard()
                     }
                     CandyIconButton(systemName: "trophy.fill", size: 38, label: "Achievements") {
                         showAchievements = true
@@ -181,19 +171,19 @@ struct MenuView: View {
                             }
                         }
 
-                        // Daily bonus: 50 coins for an ad, once a day
+                        // Daily bonus: 50 XP for an ad, once a day
                         if !hasDailyBonusToday {
                             Button {
                                 watchDailyBonusAd()
                             } label: {
                                 HStack(spacing: 8) {
                                     Image(systemName: "play.rectangle.fill")
-                                    Text("WATCH AD FOR 50 COINS")
+                                    Text("WATCH AD FOR 50 XP")
                                         .font(.system(size: 15, weight: .black, design: .rounded))
                                         .lineLimit(1)
                                         .minimumScaleFactor(0.8)
                                     Spacer(minLength: 4)
-                                    CoinAmount(amount: 50, size: 14)
+                                    XPIcon(size: 18)
                                 }
                                 .padding(.horizontal, 16)
                                 .frame(height: 46)
@@ -239,12 +229,12 @@ struct MenuView: View {
         return String(localized: "Today's board · \(Int(GameConstants.dailyChallengeDuration)) seconds")
     }
 
-    /// Watch a rewarded ad for 50 bonus coins (once per day).
+    /// Watch a rewarded ad for 50 bonus XP (once per day).
     private func watchDailyBonusAd() {
         AdManager.shared.showRewarded {
             guard !hasDailyBonusToday else { return }
-            CoinManager.shared.earn(50, source: "daily_bonus_ad")
-            AnalyticsManager.shared.logCoinsEarned(amount: 50, source: "daily_bonus_ad")
+            LevelManager.shared.earn(50, source: "daily_bonus_ad")
+            AnalyticsManager.shared.logXPEarned(amount: 50, source: "daily_bonus_ad")
             lastDailyBonusDate = DailyChallengeDate.key()
         }
     }

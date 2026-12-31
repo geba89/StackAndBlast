@@ -48,7 +48,7 @@ enum DailyChallengeTier: String, CaseIterable {
         }
     }
 
-    var coinReward: Int {
+    var xpReward: Int {
         switch self {
         case .bronze: return 50
         case .silver: return 100
@@ -133,20 +133,20 @@ final class DailyChallengeRewardManager {
     // MARK: - Claim
 
     /// Claim the reward for the challenge of `day`.
-    /// Returns the tier and coin reward, or nil if that day was already rewarded.
+    /// Returns the tier and XP reward, or nil if that day was already rewarded.
     @discardableResult
-    func claimReward(score: Int, day: String) -> (tier: DailyChallengeTier, coins: Int)? {
+    func claimReward(score: Int, day: String) -> (tier: DailyChallengeTier, xp: Int)? {
         guard day != lastRewardedDay else { return nil }
 
         let tier = DailyChallengeTier.tierForScore(score)
-        let coins = tier.coinReward
+        let xp = tier.xpReward
 
         totalCompleted += 1
         lastRewardedDay = day
 
-        CoinManager.shared.earn(coins, source: "daily_challenge_\(tier.rawValue)")
+        LevelManager.shared.earn(xp, source: "daily_challenge_\(tier.rawValue)")
         AnalyticsManager.shared.logDailyChallengeCompleted(score: score, tier: tier.rawValue.capitalized)
 
-        return (tier, coins)
+        return (tier, xp)
     }
 }

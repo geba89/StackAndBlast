@@ -7,6 +7,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -24,8 +25,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -66,7 +69,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -89,6 +91,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.piotrgebski.stackandblast.R
+import com.piotrgebski.stackandblast.data.PlayerLevel
 import com.piotrgebski.stackandblast.data.Skins
 import com.piotrgebski.stackandblast.game.drawBlock
 import com.piotrgebski.stackandblast.model.BlockColor
@@ -257,25 +260,56 @@ fun Chip(modifier: Modifier = Modifier, height: Dp = 34.dp, content: @Composable
 fun Modifier.candyCard(corner: Dp = 20.dp, border: Color = Color.White.copy(alpha = 0.10f), strength: Float = 0.5f): Modifier =
     background(Ink.copy(alpha = strength), RoundedCornerShape(corner)).border(1.5.dp, border, RoundedCornerShape(corner))
 
-/** The game's coin: a gold disc with a star. */
+/** The sign for XP: a violet disc with a gold star. */
 @Composable
-fun CoinIcon(size: Dp) {
+fun XpIcon(size: Dp) {
     Box(
-        Modifier.size(size).background(Brush.verticalGradient(listOf(Gold, Color(0xFFF5A300))), CircleShape)
-            .border((size * 0.07f), Color(0xFFC77A00), CircleShape),
+        Modifier.size(size).background(Brush.verticalGradient(listOf(Color(0xFFA78BFF), Color(0xFF5A3DE0))), CircleShape)
+            .border((size * 0.07f), Color(0xFFD6C9FF), CircleShape),
         Alignment.Center,
-    ) { Icon(Icons.Rounded.Star, null, Modifier.size(size * 0.62f), Color(0xFFFFF6D0)) }
+    ) { Icon(Icons.Rounded.Star, null, Modifier.size(size * 0.72f), Gold) }
 }
 
-/** An amount of coins. */
+/** A reward: "+50 XP". "XP" is the same in every language. */
 @Composable
-fun Coins(amount: Int, size: TextUnit = 17.sp, prefix: String = "", color: Color = Gold) {
-    val spoken = pluralStringResource(R.plurals.coins, amount, amount)
-    Row(
-        Modifier.clearAndSetSemantics { contentDescription = spoken }, Arrangement.spacedBy(5.dp), Alignment.CenterVertically,
-    ) {
-        CoinIcon((size.value * 1.15f).dp)
-        GameText("$prefix$amount", size, color = color, maxLines = 1)
+fun Xp(amount: Int, size: TextUnit = 17.sp, color: Color = Gold) {
+    Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+        XpIcon((size.value * 1.15f).dp)
+        GameText("+$amount XP", size, color = color, maxLines = 1)
+    }
+}
+
+/** The player's level with the way to the next one, for the menu and the game. */
+@Composable
+fun LevelChip(level: PlayerLevel, modifier: Modifier = Modifier) {
+    val spoken = stringResource(R.string.level, level.level)
+    Chip(modifier.clearAndSetSemantics { contentDescription = spoken }) {
+        XpIcon(20.dp)
+        Column(Modifier.width(30.dp), Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally) {
+            GameText("${level.level}", 15.sp, color = Gold, maxLines = 1)
+            LevelBar(level, 4.dp)
+        }
+    }
+}
+
+/** How far the player is through the current level. */
+@Composable
+fun LevelBar(level: PlayerLevel, height: Dp = 8.dp) {
+    val share by animateFloatAsState(level.done.toFloat() / level.needed, tween(800), label = "level")
+    Box(Modifier.fillMaxWidth().height(height).background(Color.White.copy(alpha = 0.18f), CircleShape)) {
+        Box(Modifier.fillMaxHeight().fillMaxWidth(share).background(Gold, CircleShape))
+    }
+}
+
+/** Level, bar and "120 XP to level 5", for the result of a game and the skins page. */
+@Composable
+fun LevelProgress(level: PlayerLevel, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth().semantics(mergeDescendants = true) { }, Arrangement.spacedBy(5.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            GameText(stringResource(R.string.level, level.level), 15.sp, Modifier.weight(1f), color = Gold, maxLines = 1, align = TextAlign.Start)
+            GameText(stringResource(R.string.level_next, level.needed - level.done, level.level + 1), 13.sp, color = Muted, weight = FontWeight.Bold, maxLines = 1)
+        }
+        LevelBar(level)
     }
 }
 

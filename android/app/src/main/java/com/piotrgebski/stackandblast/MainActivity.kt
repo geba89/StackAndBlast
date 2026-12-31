@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         volumeControlStream = AudioManager.STREAM_MUSIC
         container.ads.attach(this)
+        container.leaderboards.attach(this)
         container.reminders.reschedule()
         setContent { AppRoot(container, game) }
     }

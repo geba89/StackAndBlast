@@ -152,7 +152,7 @@ private fun Hud(app: AppContainer, game: GameViewModel, ui: GameUi, modifier: Mo
         Box(Modifier.fillMaxWidth()) {
             IconButton(Icons.Rounded.Pause, stringResource(R.string.pause), Modifier.align(Alignment.CenterStart), onClick = game::pause)
             Score(ui, Modifier.align(Alignment.Center))
-            Chip(Modifier.align(Alignment.CenterEnd)) { Coins(app.wallet.coins) }
+            LevelChip(app.level, Modifier.align(Alignment.CenterEnd))
         }
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
             Goal(ui.goal)

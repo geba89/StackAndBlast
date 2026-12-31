@@ -23,6 +23,14 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />
 
+        <meta-data
+            android:name="com.google.android.gms.games.APP_ID"
+            android:value="@string/games_project_id" />
+        <!-- Nobody is asked to create a Play Games profile at launch, only when they open the leaderboards -->
+        <meta-data
+            android:name="com.google.android.gms.games.SUPPRESS_GAME_PROFILE_CREATION"
+            android:value="true" />
+
         <!-- MainActivity locks phones to portrait; tablets may rotate -->
         <activity
             android:name=".MainActivity"

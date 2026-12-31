@@ -1,14 +1,14 @@
 import Foundation
 import Observation
 
-/// Tracks daily login streaks and awards escalating coin rewards.
+/// Tracks daily login streaks and awards escalating XP rewards.
 /// Reward schedule cycles every 7 days: [50, 100, 150, 150, 200, 300, 500].
 @Observable
 final class StreakManager {
 
     static let shared = StreakManager()
 
-    /// Coin rewards for days 1–7, cycling.
+    /// XP rewards for days 1–7, cycling.
     static let rewardSchedule = [50, 100, 150, 150, 200, 300, 500]
 
     private let defaults = UserDefaults.standard
@@ -32,7 +32,7 @@ final class StreakManager {
         return calendar.isDateInToday(lastClaim)
     }
 
-    /// The coin reward for the current streak day (0-indexed into cycling schedule).
+    /// The XP reward for the current streak day (0-indexed into cycling schedule).
     var todayReward: Int {
         let dayIndex = currentStreak % Self.rewardSchedule.count
         return Self.rewardSchedule[dayIndex]
@@ -60,7 +60,7 @@ final class StreakManager {
         }
     }
 
-    /// Claim today's daily reward. Returns the number of coins awarded, or 0 if already claimed.
+    /// Claim today's daily reward. Returns the XP awarded, or 0 if already claimed.
     @discardableResult
     func claimDailyReward() -> Int {
         guard !hasClaimedToday else { return 0 }
@@ -70,8 +70,8 @@ final class StreakManager {
         currentStreak += 1
         lastClaimDate = Date()
 
-        CoinManager.shared.earn(reward, source: "daily_streak")
-        AnalyticsManager.shared.logDailyLoginStreak(day: currentStreak, coinsAwarded: reward)
+        LevelManager.shared.earn(reward, source: "daily_streak")
+        AnalyticsManager.shared.logDailyLoginStreak(day: currentStreak, xpAwarded: reward)
 
         return reward
     }

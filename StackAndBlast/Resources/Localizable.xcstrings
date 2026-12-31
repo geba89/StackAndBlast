@@ -1,60 +1,60 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ · +%lld" : {
+    "%@ · +%lld XP" : {
       "localizations" : {
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · +%lld"
+            "value" : "%@ · +%lld XP"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · +%lld"
+            "value" : "%@ · +%lld XP"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · +%lld"
+            "value" : "%@ · +%lld XP"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · +%lld"
+            "value" : "%@ · +%lld XP"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · +%lld"
+            "value" : "%@ · +%lld XP"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · +%lld"
+            "value" : "%@ · +%lld XP"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · +%lld"
+            "value" : "%@ · +%lld XP"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · +%lld"
+            "value" : "%@ · +%lld XP"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · +%lld"
+            "value" : "%@ · +%lld XP"
           }
         }
       }
@@ -119,64 +119,6 @@
     },
     "%lld" : {
       "shouldTranslate" : false
-    },
-    "%lld coins" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monety: %lld"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monedas: %lld"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moedas: %lld"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld Münzen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld jetons"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monete: %lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lldコイン"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "코인 %lld개"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld金币"
-          }
-        }
-      }
     },
     "%lld day streak!" : {
       "localizations" : {
@@ -294,6 +236,64 @@
         }
       }
     },
+    "%lld XP to level %lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld XP do poziomu %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld XP para el nivel %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld XP para o nível %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld XP bis Level %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld XP avant le niveau %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld XP al livello %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レベル%2$lldまであと%1$lld XP"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "레벨 %2$lld까지 %1$lld XP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距 %2$lld 级还差 %1$lld XP"
+          }
+        }
+      }
+    },
     "%lld/%lld" : {
       "shouldTranslate" : false
     },
@@ -363,64 +363,6 @@
     },
     "+%lld" : {
       "shouldTranslate" : false
-    },
-    "+%lld coins" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monety: +%lld"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monedas: +%lld"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moedas: +%lld"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+%lld Münzen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+%lld jetons"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monete: +%lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+%lldコイン"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "코인 +%lld개"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+%lld金币"
-          }
-        }
-      }
     },
     "+%lld more blasts" : {
       "localizations" : {
@@ -2687,60 +2629,60 @@
         }
       }
     },
-    "CLAIM %lld COINS" : {
+    "CLAIM %lld XP" : {
       "localizations" : {
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ODBIERZ MONETY: %lld"
+            "value" : "ODBIERZ %lld XP"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RECOGER %lld MONEDAS"
+            "value" : "RECOGE %lld XP"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "COLETAR %lld MOEDAS"
+            "value" : "RESGATAR %lld XP"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld MÜNZEN ABHOLEN"
+            "value" : "%lld XP ABHOLEN"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PRENDRE %lld JETONS"
+            "value" : "RÉCUPÉRER %lld XP"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RITIRA %lld MONETE"
+            "value" : "RITIRA %lld XP"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lldコインを受け取る"
+            "value" : "%lld XPを受け取る"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "코인 %lld개 받기"
+            "value" : "%lld XP 받기"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "领取%lld金币"
+            "value" : "领取 %lld XP"
           }
         }
       }
@@ -3566,122 +3508,6 @@
         }
       }
     },
-    "Coins Earned" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zdobyte monety"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monedas ganadas"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moedas ganhas"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verdiente Münzen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetons gagnés"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monete guadagnate"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "獲得コイン"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "획득한 코인"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "获得金币"
-          }
-        }
-      }
-    },
-    "Coins Spent" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wydane monety"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monedas gastadas"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moedas gastas"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ausgegebene Münzen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetons dépensés"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monete spese"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使ったコイン"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사용한 코인"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "花费金币"
-          }
-        }
-      }
-    },
     "Color Bomb" : {
       "localizations" : {
         "pl" : {
@@ -4265,64 +4091,6 @@
         }
       }
     },
-    "DOUBLE COINS" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PODWÓJ MONETY"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DOBLAR MONEDAS"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DOBRAR MOEDAS"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MÜNZEN ×2"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "JETONS ×2"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MONETE DOPPIE"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "コイン2倍"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "코인 2배"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "金币翻倍"
-          }
-        }
-      }
-    },
     "Daily Challenge" : {
       "localizations" : {
         "pl" : {
@@ -4783,6 +4551,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
+          }
+        }
+      }
+    },
+    "DOUBLE XP" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PODWÓJ XP"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DUPLICA LOS XP"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DOBRAR XP"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XP ×2"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DOUBLER LES XP"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RADDOPPIA GLI XP"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XPを2倍に"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XP 2배"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "双倍 XP"
           }
         }
       }
@@ -6759,6 +6585,238 @@
         }
       }
     },
+    "Level" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poziom"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nivel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nível"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livello"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レベル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "레벨"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等级"
+          }
+        }
+      }
+    },
+    "Level %lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poziom %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nivel %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nível %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livello %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レベル%lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "레벨 %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 级"
+          }
+        }
+      }
+    },
+    "Level %lld · new skin: %@" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poziom %lld · nowa skórka: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nivel %lld · nuevo aspecto: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nível %lld · nova skin: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld · neuer Skin: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau %lld · nouveau skin : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livello %lld · nuova skin: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レベル%lld · 新スキン：%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "레벨 %lld · 새 스킨: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 级 · 新皮肤：%@"
+          }
+        }
+      }
+    },
+    "Level up!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowy poziom!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Subes de nivel!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subiu de nível!"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level-up!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau supérieur !"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovo livello!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レベルアップ！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "레벨 업!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升级了！"
+          }
+        }
+      }
+    },
     "Lifetime Stats" : {
       "localizations" : {
         "pl" : {
@@ -7281,60 +7339,60 @@
         }
       }
     },
-    "Missions count in Classic, Blast Rush and the Daily Challenge. Coins are added as soon as a mission is done." : {
+    "Missions count in Classic, Blast Rush and the Daily Challenge. XP is added as soon as a mission is done." : {
       "localizations" : {
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Misje liczą się w trybie klasycznym, Blast Rush i wyzwaniu dnia. Monety dostajesz od razu po ukończeniu misji."
+            "value" : "Misje liczą się w trybie klasycznym, Blast Rush i wyzwaniu dnia. XP dostajesz od razu po ukończeniu misji."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las misiones cuentan en Clásico, Blast Rush y el Desafío diario. Recibes las monedas en cuanto completas una misión."
+            "value" : "Las misiones cuentan en Clásico, Blast Rush y el Desafío diario. Recibes los XP en cuanto completas una misión."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As missões valem no Clássico, no Blast Rush e no Desafio diário. Você recebe as moedas assim que conclui uma missão."
+            "value" : "As missões valem no Clássico, no Blast Rush e no Desafio diário. Você recebe os XP assim que conclui uma missão."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Missionen zählen in Klassisch, Blast Rush und der Tages-Challenge. Die Münzen bekommst du, sobald eine Mission geschafft ist."
+            "value" : "Missionen zählen in Klassisch, Blast Rush und der Tages-Challenge. Die XP bekommst du, sobald eine Mission geschafft ist."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les missions comptent en Classique, en Blast Rush et dans le Défi du jour. Tu reçois les jetons dès qu’une mission est terminée."
+            "value" : "Les missions comptent en Classique, en Blast Rush et dans le Défi du jour. Tu reçois les XP dès qu’une mission est terminée."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le missioni valgono nella Classica, in Blast Rush e nella Sfida del giorno. Ricevi le monete appena completi una missione."
+            "value" : "Le missioni valgono nella Classica, in Blast Rush e nella Sfida del giorno. Ricevi gli XP appena completi una missione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ミッションはクラシック、Blast Rush、デイリーチャレンジのどれでも進みます。達成するとすぐにコインがもらえます。"
+            "value" : "ミッションはクラシック、Blast Rush、デイリーチャレンジのどれでも進みます。達成するとすぐにXPがもらえます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "미션은 클래식, Blast Rush, 일일 챌린지에서 모두 진행돼요. 미션을 완료하면 코인이 바로 지급돼요."
+            "value" : "미션은 클래식, Blast Rush, 일일 챌린지에서 모두 진행돼요. 미션을 완료하면 XP가 바로 지급돼요."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "经典模式、Blast Rush 和每日挑战都能推进任务。任务一完成，金币立即到账。"
+            "value" : "经典模式、Blast Rush 和每日挑战都能推进任务。任务一完成，XP 立即到账。"
           }
         }
       }
@@ -9491,6 +9549,64 @@
         }
       }
     },
+    "Reach level %lld" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osiągnij poziom %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llega al nivel %lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chegue ao nível %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreiche Level %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atteins le niveau %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raggiungi il livello %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レベル%lldに到達"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "레벨 %lld 달성"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "达到 %lld 级"
+          }
+        }
+      }
+    },
     "REMIND ME TOMORROW" : {
       "localizations" : {
         "pl" : {
@@ -10012,6 +10128,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分享"
+          }
+        }
+      }
+    },
+    "Sign in to Game Center in the Settings app to compare your scores with other players. Your best scores are kept until then." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaloguj się do Game Center w aplikacji Ustawienia, aby porównywać wyniki z innymi graczami. Do tego czasu przechowamy twoje najlepsze wyniki."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia sesión en Game Center desde Ajustes para comparar tus puntuaciones con las de otros jugadores. Hasta entonces guardamos tus récords."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre no Game Center pelo app Ajustes para comparar sua pontuação com a de outros jogadores. Até lá, seus recordes ficam guardados."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich in den Einstellungen bei Game Center an, um deine Punkte mit anderen zu vergleichen. Deine Bestwerte bleiben bis dahin gespeichert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecte-toi à Game Center dans Réglages pour comparer tes scores avec ceux des autres. Tes meilleurs scores sont conservés d’ici là."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi a Game Center da Impostazioni per confrontare i tuoi punteggi con gli altri giocatori. Fino ad allora conserviamo i tuoi record."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「設定」アプリでGame Centerにサインインすると、ほかのプレイヤーとスコアを比べられます。それまでベストスコアは保存されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 앱에서 Game Center에 로그인하면 다른 플레이어와 점수를 비교할 수 있어요. 그때까지 최고 점수는 저장돼요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“设置”中登录 Game Center，与其他玩家比较分数。在此之前，你的最高分会一直保留。"
           }
         }
       }
@@ -11768,6 +11942,64 @@
         }
       }
     },
+    "Total XP" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Łącznie XP"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XP total"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XP total"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XP gesamt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XP au total"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XP totali"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計XP"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "총 XP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "总 XP"
+          }
+        }
+      }
+    },
     "Trigger %lld blasts" : {
       "localizations" : {
         "pl" : {
@@ -12464,64 +12696,6 @@
         }
       }
     },
-    "WATCH AD FOR 50 COINS" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OBEJRZYJ REKLAMĘ: +50 MONET"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VER ANUNCIO: +50 MONEDAS"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "VER ANÚNCIO: +50 MOEDAS"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WERBUNG: +50 MÜNZEN"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PUB : +50 JETONS"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PUBBLICITÀ: +50 MONETE"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "広告を見て50コイン"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "광고 보고 코인 50개 받기"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "看广告得50金币"
-          }
-        }
-      }
-    },
     "Waiting for a connection…" : {
       "localizations" : {
         "pl" : {
@@ -12580,60 +12754,118 @@
         }
       }
     },
-    "Watch an ad for +%lld coins" : {
+    "WATCH AD FOR 50 XP" : {
       "localizations" : {
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obejrzyj reklamę, monety: +%lld"
+            "value" : "OBEJRZYJ REKLAMĘ: +50 XP"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mira un anuncio · Monedas: +%lld"
+            "value" : "VER ANUNCIO: +50 XP"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Veja um anúncio · Moedas: +%lld"
+            "value" : "VER ANÚNCIO: +50 XP"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Werbung ansehen: +%lld Münzen"
+            "value" : "WERBUNG: +50 XP"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regarde une pub : +%lld jetons"
+            "value" : "VOIR UNE PUB : +50 XP"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guarda una pubblicità: +%lld monete"
+            "value" : "GUARDA UN ANNUNCIO: +50 XP"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "広告を見て+%lldコイン"
+            "value" : "広告を見て50 XP"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "광고 보고 코인 +%lld개 받기"
+            "value" : "광고 보고 50 XP 받기"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "看广告得+%lld金币"
+            "value" : "看广告得 50 XP"
+          }
+        }
+      }
+    },
+    "Watch an ad for +%lld XP" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obejrzyj reklamę: +%lld XP"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mira un anuncio: +%lld XP"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assista a um anúncio: +%lld XP"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werbung ansehen: +%lld XP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regarde une pub : +%lld XP"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda un annuncio: +%lld XP"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告を見て+%lld XP"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "광고 보고 +%lld XP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看广告得 +%lld XP"
           }
         }
       }

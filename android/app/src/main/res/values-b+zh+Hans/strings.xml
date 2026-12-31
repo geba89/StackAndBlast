@@ -31,7 +31,7 @@
     <string name="blast_rush_text">%1$d秒 · 每次爆破+%2$d秒</string>
     <string name="missions_title">任务</string>
     <string name="how_to_play">玩法说明</string>
-    <string name="bonus_ad">看广告得%1$d金币</string>
+    <string name="bonus_ad">看广告得 %1$d XP</string>
     <string name="pause">暂停</string>
     <string name="paused">已暂停</string>
     <string name="resume">继续</string>
@@ -73,8 +73,8 @@
     <string name="pieces">拼块</string>
     <string name="continue_title">继续</string>
     <string name="continue_text">看广告，清除6×6区域</string>
-    <string name="double_coins">金币翻倍</string>
-    <string name="double_coins_text">看广告得+%1$d金币</string>
+    <string name="double_xp">双倍 XP</string>
+    <string name="double_xp_text">看广告得 +%1$d XP</string>
     <string name="undo_last_move">撤销上一步</string>
     <string name="remind_me">明天提醒我</string>
     <string name="play_again">再来一局</string>
@@ -140,16 +140,17 @@
     <string name="offline_text">Stack &amp; Blast 靠广告支持免费游玩，因此需要联网。你的游戏进度已保存。</string>
     <string name="offline_waiting">正在等待网络连接…</string>
     <string name="leaderboards">排行榜</string>
+    <string name="leaderboards_failed">排行榜需要 Google Play 游戏。请登录后重试。在此之前，你的最高分会一直保留。</string>
     <string name="daily_reward">每日奖励</string>
     <string name="day_number">第%1$d天</string>
     <string name="day_short">第%1$d天</string>
-    <string name="day_spoken">第%1$d天：%2$d金币</string>
-    <string name="claim_coins">领取%1$d金币</string>
+    <string name="day_spoken">第 %1$d 天：%2$d XP</string>
+    <string name="claim_xp">领取 %1$d XP</string>
     <string name="continue_button">继续</string>
     <string name="missions">每日任务</string>
     <string name="missions_left">%1$d小时%2$d分钟后刷新任务</string>
     <string name="missions_all">完成全部3个任务</string>
-    <string name="missions_note">经典模式、Blast Rush 和每日挑战都能推进任务。任务一完成，金币立即到账。</string>
+    <string name="missions_note">经典模式、Blast Rush 和每日挑战都能推进任务。任务一完成，XP 立即到账。</string>
     <string name="mission_complete">任务完成！</string>
     <string name="mission_big_blast">爆破一组%1$d个以上的方块</string>
     <string name="mission_combo">一步打出 ×%1$d 连击</string>
@@ -163,8 +164,8 @@
     <string name="stat_pieces">放置拼块</string>
     <string name="stat_combo">最高连击</string>
     <string name="stat_best">最高分</string>
-    <string name="stat_earned">获得金币</string>
-    <string name="stat_spent">花费金币</string>
+    <string name="stat_level">等级</string>
+    <string name="stat_xp">总 XP</string>
     <string name="stat_dailies">每日挑战</string>
     <string name="high_scores">高分榜</string>
     <string name="classic_size">经典 %1$d×%2$d</string>
@@ -197,7 +198,11 @@
     <string name="animated">动态</string>
     <string name="skin_active">使用中</string>
     <string name="skin_select">点按选择</string>
-    <string name="skin_buy">用%2$d金币购买%1$s</string>
+    <string name="unlock_level">达到 %1$d 级</string>
+    <string name="level">%1$d 级</string>
+    <string name="level_skin">%1$d 级 · 新皮肤：%2$s</string>
+    <string name="level_next">距 %2$d 级还差 %1$d XP</string>
+    <string name="level_up">升级了！</string>
     <string name="unlock_games">玩%1$d局</string>
     <string name="unlock_score">单局拿到%1$s分以上</string>
     <string name="unlock_blasts">触发%1$d次爆破</string>
@@ -222,9 +227,6 @@
     <string name="skin_ember">余烬</string>
     <string name="skin_prismatic">棱镜</string>
     <string name="skin_void">虚空</string>
-    <plurals name="coins">
-        <item quantity="other">%1$d金币</item>
-    </plurals>
     <plurals name="mission_blasts">
         <item quantity="other">触发%1$d次爆破</item>
     </plurals>

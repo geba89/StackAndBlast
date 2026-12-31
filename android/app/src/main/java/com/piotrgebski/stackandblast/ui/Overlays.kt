@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.Stars
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -57,6 +58,7 @@ import androidx.compose.ui.window.Dialog
 import com.piotrgebski.stackandblast.AppContainer
 import com.piotrgebski.stackandblast.R
 import com.piotrgebski.stackandblast.data.LoginStreak
+import com.piotrgebski.stackandblast.data.Skins
 import kotlinx.coroutines.delay
 
 /** Replaces the whole app while there is no connection, so a paused board can't be studied. */
@@ -103,25 +105,31 @@ fun MessageDialog(title: String, text: String, action: String? = null, onDismiss
     )
 }
 
-private class Toast(val icon: ImageVector, val caption: Int, val title: String, val coins: Int)
+private class Toast(val icon: ImageVector, val caption: Int, val title: String, val xp: Int?)
 
-/** Unlocked achievements and completed missions, one after the other. Touches pass through. */
+/** New levels, unlocked achievements and completed missions, one after the other. Touches pass through. */
 @Composable
 fun Toasts(app: AppContainer, modifier: Modifier) {
+    val level = app.level.toasts.firstOrNull()
     val achievement = app.achievements.toasts.firstOrNull()
     val mission = app.missions.toasts.firstOrNull()
     val toast = when {
+        level != null -> Toast(Icons.Rounded.Stars, R.string.level_up, levelUpText(level), null)
         achievement != null -> Toast(Icons.Rounded.EmojiEvents, R.string.achievement_unlocked, stringResource(achievement.title), achievement.reward)
         mission != null -> Toast(Icons.Rounded.CheckCircle, R.string.mission_complete, missionTitle(mission), mission.reward)
         else -> return
     }
-    val visible = remember(achievement, mission) { MutableTransitionState(false).apply { targetState = true } }
+    val visible = remember(level, achievement, mission) { MutableTransitionState(false).apply { targetState = true } }
     LaunchedEffect(visible) {
         delay(2_500)
         visible.targetState = false
         delay(350)
         // Moving on shows the next one
-        if (achievement != null) app.achievements.toasts.removeAt(0) else app.missions.toasts.removeAt(0)
+        when {
+            level != null -> app.level.toasts.removeAt(0)
+            achievement != null -> app.achievements.toasts.removeAt(0)
+            else -> app.missions.toasts.removeAt(0)
+        }
     }
     AnimatedVisibility(visible, modifier, enter = slideInVertically { -it } + fadeIn(), exit = slideOutVertically { -it } + fadeOut()) {
         Row(
@@ -135,9 +143,16 @@ fun Toasts(app: AppContainer, modifier: Modifier) {
                 GameText(stringResource(toast.caption), 12.sp, color = Muted, weight = FontWeight.Bold)
                 GameText(toast.title, 16.sp, maxLines = 2)
             }
-            Coins(toast.coins, prefix = "+")
+            toast.xp?.let { Xp(it) }
         }
     }
+}
+
+/** "Level 5 · new skin: Candy", or only the level when it unlocks nothing. */
+@Composable
+private fun levelUpText(level: Int): String {
+    val skin = Skins.all.firstOrNull { it.level == level } ?: return stringResource(R.string.level, level)
+    return stringResource(R.string.level_skin, level, stringResource(skin.title))
 }
 
 /** Seven rewards for coming back every day, with a button for today's. */
@@ -159,15 +174,15 @@ fun DailyRewardDialog(streak: LoginStreak, onDismiss: () -> Unit) {
                 GameText(stringResource(R.string.day_number, claimedDays + 1), 18.sp, color = Flame)
                 for (days in LoginStreak.SCHEDULE.withIndex().chunked(4)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for ((index, coins) in days) RewardDay(index + 1, coins, index < today || (index == today && claimed > 0), index == today)
+                        for ((index, xp) in days) RewardDay(index + 1, xp, index < today || (index == today && claimed > 0), index == today)
                     }
                 }
                 if (claimed > 0) {
-                    Coins(claimed, 24.sp, prefix = "+")
+                    Xp(claimed, 24.sp)
                     WideButton(stringResource(R.string.continue_button), null, ButtonColors.Green, onClick = onDismiss)
                 } else {
                     WideButton(
-                        stringResource(R.string.claim_coins, streak.todayReward), Icons.Rounded.CardGiftcard,
+                        stringResource(R.string.claim_xp, streak.todayReward), Icons.Rounded.CardGiftcard,
                         ButtonColors.GoldBar, textColor = Cocoa,
                     ) { claimed = streak.claim() }
                 }
@@ -177,15 +192,15 @@ fun DailyRewardDialog(streak: LoginStreak, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun RewardDay(day: Int, coins: Int, isDone: Boolean, isToday: Boolean) {
-    val spoken = stringResource(R.string.day_spoken, day, coins)
+private fun RewardDay(day: Int, xp: Int, isDone: Boolean, isToday: Boolean) {
+    val spoken = stringResource(R.string.day_spoken, day, xp)
     Column(
         Modifier.clearAndSetSemantics { contentDescription = spoken }.widthIn(min = 58.dp)
             .candyCard(14.dp, if (isToday) Gold else Color.White.copy(alpha = 0.1f)).padding(vertical = 8.dp),
         Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally,
     ) {
         GameText(stringResource(R.string.day_short, day), 12.sp, color = if (isToday) Color.White else Muted, weight = FontWeight.Bold)
-        if (isDone) Icon(Icons.Rounded.Check, null, Modifier.size(24.dp), Mint) else CoinIcon(24.dp)
-        GameText("$coins", 14.sp, color = if (isToday) Gold else Muted)
+        if (isDone) Icon(Icons.Rounded.Check, null, Modifier.size(24.dp), Mint) else XpIcon(24.dp)
+        GameText("$xp", 14.sp, color = if (isToday) Gold else Muted)
     }
 }

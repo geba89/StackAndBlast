@@ -105,7 +105,7 @@ final class FlowTests: XCTestCase {
         launch()
         settle()
         sleep(8) // time to preload
-        button("WATCH AD FOR 50 COINS").tap()
+        button("WATCH AD FOR 50 XP").tap()
         let hasAd = waitForAd(timeout: 12)
         snap("rewarded-ad")
         if !hasAd {

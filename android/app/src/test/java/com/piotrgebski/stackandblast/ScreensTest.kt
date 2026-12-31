@@ -387,7 +387,7 @@ class ScreensTest {
 
     @Test fun everyPageOpens() {
         launchAsRegularPlayer()
-        container.wallet.earn(800, "test")
+        container.level.earn(800, "test")
         pass()
         picture("50-menu")
         for ((button, name) in listOf("Achievements" to "51-achievements", "Block Skins" to "52-skins", "Lifetime Stats" to "53-stats", "Settings" to "54-settings")) {
@@ -410,9 +410,9 @@ class ScreensTest {
         container.settings.hasCompletedTutorial = true
         launch()
         picture("60-daily-reward")
-        val before = container.wallet.coins
-        tap("CLAIM ${container.streak.todayReward} COINS")
-        assertTrue(container.wallet.coins > before)
+        val before = container.level.xp
+        tap("CLAIM ${container.streak.todayReward} XP")
+        assertTrue(container.level.xp > before)
         tap("CONTINUE")
         compose.onNodeWithText("DAILY REWARD").assertDoesNotExist()
     }
@@ -457,7 +457,7 @@ class ScreensTest {
         assumeTrue(System.getProperty("screenshots") != null)
         fun press(text: Int) = tap(app.getString(text))
         launchAsRegularPlayer()
-        container.wallet.earn(800, "test")
+        container.level.earn(800, "test")
         pass()
         picture("android-$language-menu")
         press(R.string.missions_title)
@@ -466,7 +466,7 @@ class ScreensTest {
         pass()
         press(R.string.how_to_play)
         picture("android-$language-tutorial")
-        // A new start leaves the lesson; the saved coins and settings stay
+        // A new start leaves the lesson; the saved XP and settings stay
         scenario.close()
         launch()
         press(R.string.play)

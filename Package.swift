@@ -35,7 +35,7 @@ let package = Package(
                 "Models",
                 "Engine",
                 "Services/SettingsManager.swift",
-                "Services/CoinManager.swift",
+                "Services/LevelManager.swift",
                 "Services/MissionManager.swift",
                 "Services/ReviewPromptManager.swift",
                 "Services/SavedGameStore.swift",

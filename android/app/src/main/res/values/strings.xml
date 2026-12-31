@@ -35,7 +35,7 @@
     <string name="blast_rush_text">%1$d seconds · +%2$ds per blast</string>
     <string name="missions_title">MISSIONS</string>
     <string name="how_to_play">HOW TO PLAY</string>
-    <string name="bonus_ad">WATCH AD FOR %1$d COINS</string>
+    <string name="bonus_ad">WATCH AD FOR %1$d XP</string>
 
     <!-- Game -->
     <string name="pause">Pause</string>
@@ -83,8 +83,8 @@
     <string name="pieces">PIECES</string>
     <string name="continue_title">CONTINUE</string>
     <string name="continue_text">Watch an ad, clear a 6×6 area</string>
-    <string name="double_coins">DOUBLE COINS</string>
-    <string name="double_coins_text">Watch an ad for +%1$d coins</string>
+    <string name="double_xp">DOUBLE XP</string>
+    <string name="double_xp_text">Watch an ad for +%1$d XP</string>
     <string name="undo_last_move">UNDO LAST MOVE</string>
     <string name="remind_me">REMIND ME TOMORROW</string>
     <string name="play_again">PLAY AGAIN</string>
@@ -160,20 +160,21 @@
     <string name="offline_text">Stack &amp; Blast is free thanks to ads, so it needs an internet connection. Your game is saved.</string>
     <string name="offline_waiting">Waiting for a connection…</string>
     <string name="leaderboards">Leaderboards</string>
+    <string name="leaderboards_failed">Leaderboards need Google Play Games. Sign in there and try again. Your best scores are kept until then.</string>
 
     <!-- Daily login reward -->
     <string name="daily_reward">DAILY REWARD</string>
     <string name="day_number">Day %1$d</string>
     <string name="day_short">D%1$d</string>
-    <string name="day_spoken">Day %1$d: %2$d coins</string>
-    <string name="claim_coins">CLAIM %1$d COINS</string>
+    <string name="day_spoken">Day %1$d: %2$d XP</string>
+    <string name="claim_xp">CLAIM %1$d XP</string>
     <string name="continue_button">CONTINUE</string>
 
     <!-- Missions -->
     <string name="missions">Daily Missions</string>
     <string name="missions_left">New missions in %1$d h %2$d min</string>
     <string name="missions_all">Complete all 3 missions</string>
-    <string name="missions_note">Missions count in Classic, Blast Rush and the Daily Challenge. Coins are added as soon as a mission is done.</string>
+    <string name="missions_note">Missions count in Classic, Blast Rush and the Daily Challenge. XP is added as soon as a mission is done.</string>
     <string name="mission_complete">Mission complete!</string>
     <string name="mission_big_blast">Blast a group of %1$d+ blocks</string>
     <string name="mission_combo">Get a ×%1$d combo in one move</string>
@@ -189,8 +190,8 @@
     <string name="stat_pieces">Pieces Placed</string>
     <string name="stat_combo">Best Combo</string>
     <string name="stat_best">Best Score</string>
-    <string name="stat_earned">Coins Earned</string>
-    <string name="stat_spent">Coins Spent</string>
+    <string name="stat_level">Level</string>
+    <string name="stat_xp">Total XP</string>
     <string name="stat_dailies">Daily Challenges</string>
     <string name="high_scores">HIGH SCORES</string>
     <string name="classic_size">Classic %1$d×%2$d</string>
@@ -227,7 +228,11 @@
     <string name="animated">Animated</string>
     <string name="skin_active">Active</string>
     <string name="skin_select">Tap to select</string>
-    <string name="skin_buy">Buy %1$s for %2$d coins</string>
+    <string name="unlock_level">Reach level %1$d</string>
+    <string name="level">Level %1$d</string>
+    <string name="level_skin">Level %1$d · new skin: %2$s</string>
+    <string name="level_next">%1$d XP to level %2$d</string>
+    <string name="level_up">Level up!</string>
     <string name="unlock_games">Play %1$d games</string>
     <string name="unlock_score">Score %1$s+ in one game</string>
     <string name="unlock_blasts">Trigger %1$d blasts</string>
@@ -254,10 +259,6 @@
     <string name="skin_void">Void</string>
 
     <!-- Texts that change with the number -->
-    <plurals name="coins">
-        <item quantity="one">%1$d coin</item>
-        <item quantity="other">%1$d coins</item>
-    </plurals>
     <plurals name="mission_blasts">
         <item quantity="one">Trigger %1$d blast</item>
         <item quantity="other">Trigger %1$d blasts</item>

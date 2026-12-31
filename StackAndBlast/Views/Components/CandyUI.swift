@@ -193,10 +193,10 @@ struct CandyMenuLabel: View {
     }
 }
 
-// MARK: - Chips, coin, badge
+// MARK: - Chips, XP, badge
 
 extension View {
-    /// A translucent dark capsule, for chips like the coin balance or the goal.
+    /// A translucent dark capsule, for chips like the level or the goal.
     func candyChip(height: CGFloat = 34) -> some View {
         self
             .padding(.horizontal, 12)
@@ -213,40 +213,106 @@ extension View {
     }
 }
 
-/// The game's coin: a gold disc with a star.
-struct CoinIcon: View {
+/// The sign for XP: a violet disc with a gold star.
+struct XPIcon: View {
     var size: CGFloat = 20
 
     var body: some View {
         ZStack {
-            Circle().fill(LinearGradient(colors: [Color(hex: 0xFFE27A), Color(hex: 0xF5A300)],
+            Circle().fill(LinearGradient(colors: [Color(hex: 0xA78BFF), Color(hex: 0x5A3DE0)],
                                          startPoint: .top, endPoint: .bottom))
-            Circle().strokeBorder(Color(hex: 0xC77A00), lineWidth: max(1, size * 0.06))
-            Circle().inset(by: size * 0.18).stroke(Color(hex: 0xA05A00).opacity(0.55), lineWidth: max(0.8, size * 0.055))
+            Circle().strokeBorder(Color(hex: 0xD6C9FF), lineWidth: max(1, size * 0.07))
             Image(systemName: "star.fill")
-                .font(.system(size: size * 0.38, weight: .black))
-                .foregroundStyle(Color(hex: 0xFFF6D0))
+                .font(.system(size: size * 0.5, weight: .black))
+                .foregroundStyle(Color.candyGold)
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
     }
 }
 
-/// Coin icon + amount, e.g. the price of a power-up.
-struct CoinAmount: View {
+/// Icon + amount, e.g. the reward of a mission: "+50 XP". "XP" is the same in every language.
+struct XPAmount: View {
     let amount: Int
     var size: CGFloat = 13
     var color: Color = .candyGold
 
     var body: some View {
         HStack(spacing: 3) {
-            CoinIcon(size: size)
-            Text("\(amount)")
+            XPIcon(size: size * 1.15)
+            Text(verbatim: "+\(amount) XP")
                 .font(.system(size: size, weight: .black, design: .rounded))
                 .foregroundStyle(color)
+                .lineLimit(1)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(amount) coins")
+        .accessibilityLabel(Text(verbatim: "+\(amount) XP"))
+    }
+}
+
+/// The player's level with the way to the next one, for the menu and the game.
+struct LevelChip: View {
+    private let levels = LevelManager.shared
+
+    var body: some View {
+        HStack(spacing: 6) {
+            XPIcon(size: 20)
+            VStack(spacing: 2) {
+                Text(verbatim: "\(levels.level)")
+                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .foregroundStyle(Color.candyGold)
+                    .contentTransition(.numericText())
+                LevelBar(height: 4).frame(width: 30)
+            }
+        }
+        .candyChip()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Level \(levels.level)")
+    }
+}
+
+/// How far the player is through the current level.
+struct LevelBar: View {
+    var height: CGFloat = 8
+
+    private var share: CGFloat {
+        let progress = LevelManager.shared.progress
+        return CGFloat(progress.done) / CGFloat(progress.needed)
+    }
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Capsule().fill(.white.opacity(0.18))
+                Capsule().fill(Color.candyGold).frame(width: geometry.size.width * share)
+            }
+        }
+        .frame(height: height)
+        .animation(.easeOut(duration: 0.8), value: share)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Level, bar and "120 XP to level 5", for the result of a game and the skins page.
+struct LevelProgress: View {
+    private let levels = LevelManager.shared
+
+    var body: some View {
+        VStack(spacing: 5) {
+            HStack {
+                Text("Level \(levels.level)")
+                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .foregroundStyle(Color.candyGold)
+                Spacer(minLength: 8)
+                Text("\(levels.progress.needed - levels.progress.done) XP to level \(levels.level + 1)")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.candyMuted)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            LevelBar()
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

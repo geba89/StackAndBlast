@@ -91,9 +91,18 @@ final class LeaderboardManager: NSObject {
 
     // MARK: - Leaderboard UI
 
-    /// Present the Game Center leaderboard view controller.
+    /// Present the Game Center leaderboards, or say how to sign in. (GameKit shows its own sign-in
+    /// screen only once per launch, so it can't be opened again from a button.)
     func showLeaderboard() {
-        guard isAuthenticated else { return }
+        guard isAuthenticated else {
+            let alert = UIAlertController(
+                title: String(localized: "Leaderboards"),
+                message: String(localized: "Sign in to Game Center in the Settings app to compare your scores with other players. Your best scores are kept until then."),
+                preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default))
+            presentViewController(alert)
+            return
+        }
 
         let gcVC = GKGameCenterViewController(state: .leaderboards)
         gcVC.gameCenterDelegate = self

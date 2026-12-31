@@ -9,6 +9,7 @@ import java.io.File
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -19,7 +20,10 @@ import kotlinx.serialization.json.Json
 @Serializable
 data class GameLedger(
     val isCounted: Boolean = false, val score: Int = 0, val blasts: Int = 0, val pieces: Int = 0,
-    val coinsForScore: Int = 0, val coinsEarned: Int = 0, val hasDoubledCoins: Boolean = false,
+    // Games saved by version 1.2 used these names
+    @SerialName("coinsForScore") val xpForScore: Int = 0,
+    @SerialName("coinsEarned") val xpEarned: Int = 0,
+    @SerialName("hasDoubledCoins") val hasDoubledXp: Boolean = false,
 )
 
 /** Everything needed to continue a game after the app was closed. */

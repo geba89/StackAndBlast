@@ -178,7 +178,7 @@ final class GameViewModel {
     /// still counts for the day whose pieces it used.
     private var dailyChallengeDayKey = ""
 
-    /// What this game has already added to totals and coins.
+    /// What this game has already added to totals and XP.
     private var ledger = GameLedger()
 
     /// Bumped on every new game. Animation callbacks remember the generation they
@@ -186,13 +186,13 @@ final class GameViewModel {
     /// pressed from the pause menu while a cascade was still animating).
     private var gameGeneration = 0
 
-    // MARK: - Coins
+    // MARK: - XP
 
-    /// Coins earned in the current game (for display on game over screen).
-    var coinsEarnedThisGame: Int { ledger.coinsEarned }
+    /// XP earned in the current game (for display on game over screen).
+    var xpEarnedThisGame: Int { ledger.xpEarned }
 
-    /// Whether this game's coins were already doubled by watching an ad.
-    var hasDoubledCoins: Bool { ledger.hasDoubledCoins }
+    /// Whether this game's XP was already doubled by watching an ad.
+    var hasDoubledXP: Bool { ledger.hasDoubledXP }
 
     /// The daily challenge tier achieved (nil if not a daily challenge or not yet over).
     var dailyChallengeTier: DailyChallengeTier?
@@ -497,7 +497,7 @@ final class GameViewModel {
         }
     }
 
-    /// Centralized game-over handling: submit score, record stats, earn coins, check achievements.
+    /// Centralized game-over handling: submit score, record stats, earn XP, check achievements.
     private func handleGameOver() {
         guard !isGameOverHandled else { return }
         isGameOverHandled = true
@@ -508,11 +508,11 @@ final class GameViewModel {
         AudioManager.shared.playGameOver()
         recordResults()
 
-        // Award coins based on score — after a continue, only the difference
-        let coins = CoinManager.coinsToAward(forScore: engine.score, alreadyAwarded: ledger.coinsForScore)
-        ledger.coinsForScore += coins
-        ledger.coinsEarned += coins
-        CoinManager.shared.earn(coins, source: "gameplay")
+        // Award XP based on score — after a continue, only the difference
+        let xp = LevelManager.xpToAward(forScore: engine.score, alreadyAwarded: ledger.xpForScore)
+        ledger.xpForScore += xp
+        ledger.xpEarned += xp
+        LevelManager.shared.earn(xp, source: "gameplay")
 
         // Log game over analytics
         AnalyticsManager.shared.logGameOver(
@@ -522,7 +522,7 @@ final class GameViewModel {
             piecesPlaced: engine.piecesPlaced,
             maxCombo: engine.maxCombo
         )
-        AnalyticsManager.shared.logCoinsEarned(amount: coins, source: "gameplay")
+        AnalyticsManager.shared.logXPEarned(amount: xp, source: "gameplay")
 
         // Check achievements and missions ("Play a game of Blast Rush", ...)
         AchievementManager.shared.checkAchievements()
@@ -534,7 +534,7 @@ final class GameViewModel {
             if let result = DailyChallengeRewardManager.shared.claimReward(score: engine.score,
                                                                            day: dailyChallengeDayKey) {
                 dailyChallengeTier = result.tier
-                ledger.coinsEarned += result.coins
+                ledger.xpEarned += result.xp
             }
         }
     }
@@ -557,18 +557,18 @@ final class GameViewModel {
         }
     }
 
-    /// DOUBLE COINS: watch an ad to get this game's coins again. The score stays as played,
+    /// DOUBLE XP: watch an ad to get this game's XP again. The score stays as played,
     /// so the leaderboard only shows skill.
-    func watchAdForDoubleCoins() {
-        guard !ledger.hasDoubledCoins, ledger.coinsEarned > 0 else { return }
+    func watchAdForDoubleXP() {
+        guard !ledger.hasDoubledXP, ledger.xpEarned > 0 else { return }
         let generation = gameGeneration
         AdManager.shared.showRewarded { [weak self] in
             guard let self, self.gameGeneration == generation else { return }
-            let coins = self.ledger.coinsEarned
-            self.ledger.hasDoubledCoins = true
-            self.ledger.coinsEarned += coins
-            CoinManager.shared.earn(coins, source: "double_coins_ad")
-            AnalyticsManager.shared.logDoubleCoinsAdWatched(coins: coins)
+            let xp = self.ledger.xpEarned
+            self.ledger.hasDoubledXP = true
+            self.ledger.xpEarned += xp
+            LevelManager.shared.earn(xp, source: "double_xp_ad")
+            AnalyticsManager.shared.logDoubleXPAdWatched(xp: xp)
         }
     }
 

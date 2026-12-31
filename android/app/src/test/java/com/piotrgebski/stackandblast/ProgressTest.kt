@@ -4,8 +4,10 @@ import com.piotrgebski.stackandblast.data.Achievement
 import com.piotrgebski.stackandblast.data.Achievements
 import com.piotrgebski.stackandblast.data.DailyProgress
 import com.piotrgebski.stackandblast.data.GameLedger
+import com.piotrgebski.stackandblast.data.Levels
 import com.piotrgebski.stackandblast.data.LoginStreak
 import com.piotrgebski.stackandblast.data.Missions
+import com.piotrgebski.stackandblast.data.PlayerLevel
 import com.piotrgebski.stackandblast.data.ReviewPrompt
 import com.piotrgebski.stackandblast.data.SavedGame
 import com.piotrgebski.stackandblast.data.SavedGames
@@ -13,7 +15,6 @@ import com.piotrgebski.stackandblast.data.Scores
 import com.piotrgebski.stackandblast.data.Settings
 import com.piotrgebski.stackandblast.data.Skins
 import com.piotrgebski.stackandblast.data.Stats
-import com.piotrgebski.stackandblast.data.Wallet
 import com.piotrgebski.stackandblast.engine.GameEngine
 import com.piotrgebski.stackandblast.model.AdPacing
 import com.piotrgebski.stackandblast.model.BlockColor
@@ -25,7 +26,9 @@ import com.piotrgebski.stackandblast.model.DailyMission
 import com.piotrgebski.stackandblast.model.DailyTier
 import com.piotrgebski.stackandblast.model.GameMode
 import com.piotrgebski.stackandblast.model.MissionEvent
+import com.piotrgebski.stackandblast.services.Board
 import com.piotrgebski.stackandblast.services.NoAnalytics
+import com.piotrgebski.stackandblast.services.UnsentScores
 import java.io.File
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -36,11 +39,11 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
-/** Everything around the game: missions, coins, streaks, saves, ads pacing, rating, sharing. */
+/** Everything around the game: missions, XP, streaks, saves, ads pacing, rating, sharing. */
 class ProgressTest {
     @get:Rule val folder = TemporaryFolder()
     private val store = MemoryStore()
-    private val wallet = Wallet(store, NoAnalytics)
+    private val level = PlayerLevel(store, NoAnalytics)
     private var day = "2026-09-24"
 
     // Missions
@@ -106,32 +109,32 @@ class ProgressTest {
         assertEquals(listOf(0, 0, 0), make().progress)
     }
 
-    // Coins, stats, streaks
+    // XP, stats, streaks
 
-    @Test fun aSecondGameOverOnlyTopsUpTheCoins() {
-        val first = Wallet.coinsToAward(1500, 0)
+    @Test fun aSecondGameOverOnlyTopsUpTheXp() {
+        val first = PlayerLevel.xpToAward(1500, 0)
         assertEquals(50, first)
-        assertEquals(75, first + Wallet.coinsToAward(2500, first))
-        assertEquals(0, Wallet.coinsToAward(1600, 50))
+        assertEquals(75, first + PlayerLevel.xpToAward(2500, first))
+        assertEquals(0, PlayerLevel.xpToAward(1600, 50))
     }
 
     @Test fun loginStreakGrowsCyclesAndResets() {
         day = "2026-09-01"
-        val streak = LoginStreak(store, wallet) { day }
+        val streak = LoginStreak(store, level) { day }
         val claimed = (1..8).map {
             day = "2026-09-%02d".format(Locale.ROOT, it)
             streak.claim()
         }
         assertEquals(LoginStreak.SCHEDULE + 50, claimed)
         assertEquals("only once a day", 0, streak.claim())
-        assertEquals(claimed.sum(), wallet.coins)
+        assertEquals(claimed.sum(), level.xp)
         day = "2026-09-10" // the 9th was missed
         assertEquals(0, streak.current)
         assertEquals(50, streak.todayReward)
     }
 
     @Test fun dailyIsPaidOncePerChallengeAndCountsTheStreak() {
-        val daily = DailyProgress(store, wallet) { day }
+        val daily = DailyProgress(store, level) { day }
         daily.recordPlayed("2026-09-24")
         assertTrue(daily.isPlayedToday)
         day = "2026-09-25" // finished after midnight: still the challenge of the 24th
@@ -143,38 +146,77 @@ class ProgressTest {
         assertEquals(DailyTier.GOLD, daily.claimReward(2000, "2026-09-25"))
         day = "2026-09-27"
         assertEquals(0, daily.streak)
-        assertEquals(300, wallet.coins)
+        assertEquals(300, level.xp)
         daily.claimBonus()
         daily.claimBonus()
-        assertEquals(350, wallet.coins)
+        assertEquals(350, level.xp)
     }
 
     @Test fun achievementsPayOnceAndQueueTheirToasts() {
         val stats = Stats(store)
         stats.addGame(600, 1, 10, isNewGame = true)
         stats.updateBests(600, 1, 10)
-        val achievements = Achievements(store, stats, wallet, NoAnalytics)
+        val achievements = Achievements(store, stats, level, NoAnalytics)
         repeat(2) { achievements.check() }
         assertEquals(listOf(Achievement.FIRST_BLAST, Achievement.CENTURION, Achievement.HIGH_ROLLER), achievements.toasts.toList())
-        assertEquals(300, wallet.coins)
-        assertTrue(Achievements(store, stats, wallet, NoAnalytics).isUnlocked(Achievement.CENTURION))
+        assertEquals(300, level.xp)
+        assertTrue(Achievements(store, stats, level, NoAnalytics).isUnlocked(Achievement.CENTURION))
     }
 
-    @Test fun skinsAreUnlockedByPlayingOrCoins() {
+    @Test fun skinsAreUnlockedByLevelOrMilestone() {
         val stats = Stats(store)
-        val settings = Settings(store)
-        val skins = Skins(store, settings, stats, wallet, NoAnalytics)
-        val ocean = Skins.all.first { it.id == "ocean" }
+        val skins = Skins(store, Settings(store), stats, level)
+        fun skin(id: String) = Skins.all.first { it.id == id }
         assertEquals(20, Skins.all.map { it.id }.toSet().size)
-        assertFalse(skins.buy(ocean))
-        wallet.earn(250, "test")
-        assertTrue(skins.buy(ocean))
-        assertEquals(50, wallet.coins)
-        assertEquals("ocean", skins.active.id)
-        val neon = Skins.all.first { it.id == "neon" }
-        assertFalse(skins.isUnlocked(neon))
+        assertFalse(skins.isUnlocked(skin("ocean")))
+        level.earn(100, "test")
+        assertTrue(skins.isUnlocked(skin("ocean")))
+        assertFalse(skins.isUnlocked(skin("sunset")))
+        assertFalse(skins.isUnlocked(skin("neon")))
         repeat(10) { stats.addGame(1, 0, 1, isNewGame = true) }
-        assertTrue(skins.isUnlocked(neon))
+        assertTrue(skins.isUnlocked(skin("neon")))
+    }
+
+    /** The same numbers are tested in the iOS app, so both stay equal. */
+    @Test fun levelCurve() {
+        assertEquals(listOf(0, 100, 250, 450, 700, 2_700, 16_200), listOf(1, 2, 3, 4, 5, 10, 25).map(Levels::xpToReach))
+        assertEquals(listOf(1, 1, 2, 2, 3, 24, 25), listOf(0, 99, 100, 249, 250, 16_199, 16_200).map(Levels::levelFor))
+    }
+
+    @Test fun earningLevelsUpOnce() {
+        level.earn(90, "test")
+        assertTrue(level.toasts.isEmpty())
+        level.earn(170, "test") // over level 2 straight to 3
+        assertEquals(listOf(3), level.toasts.toList())
+        assertEquals(10, level.done)
+        assertEquals(200, level.needed)
+    }
+
+    @Test fun coinsOfVersion12BecomeXpAndBoughtSkinsStay() {
+        store.put("coins", 300)
+        store.put("coins_earned", 1_000)
+        store.put("skins_purchased", "void")
+        val updated = PlayerLevel(store, NoAnalytics)
+        assertEquals(1_300, updated.xp)
+        assertTrue("no toast for progress from before the update", updated.toasts.isEmpty())
+        updated.earn(10, "test")
+        assertEquals(1_310, PlayerLevel(store, NoAnalytics).xp)
+        assertTrue(Skins(store, Settings(store), Stats(store), updated).isUnlocked(Skins.all.first { it.id == "void" }))
+    }
+
+    @Test fun unsentScoresKeepTheBestPerBoard() {
+        val unsent = UnsentScores(store)
+        val classic = Board.of(GameMode.CLASSIC, 9)!!
+        unsent.add(classic, 500)
+        unsent.add(classic, 300)
+        unsent.add(Board.BLAST_RUSH, 40)
+        assertNull(Board.of(GameMode.TUTORIAL, 9))
+        assertEquals(mapOf(classic to 500, Board.BLAST_RUSH to 40), UnsentScores(store).all)
+        unsent.add(classic, 800) // beaten while 500 was on its way
+        unsent.sent(classic, 500)
+        assertEquals(800, unsent.all[classic])
+        unsent.sent(classic, 800)
+        assertEquals(mapOf(Board.BLAST_RUSH to 40), UnsentScores(store).all)
     }
 
     @Test fun eachBoardSizeHasItsOwnBest() {

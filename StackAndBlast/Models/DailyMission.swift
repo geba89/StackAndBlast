@@ -34,7 +34,7 @@ struct DailyMission: Equatable {
     let kind: Kind
     /// How much progress completes the mission.
     let target: Int
-    /// Coins paid when it's completed.
+    /// XP for completing it.
     let reward: Int
 
     /// Player-facing description.

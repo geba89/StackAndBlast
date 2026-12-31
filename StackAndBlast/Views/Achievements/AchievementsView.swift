@@ -79,12 +79,12 @@ private struct AchievementCard: View {
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
 
-            // Coin reward
+            // XP reward
             HStack(spacing: 4) {
-                CoinIcon(size: 12)
+                XPIcon(size: 12)
                     .saturation(isUnlocked ? 1 : 0) // gray until earned
                     .opacity(isUnlocked ? 1 : 0.6)
-                Text(isUnlocked ? "Earned" : "+\(achievement.coinReward)")
+                (isUnlocked ? Text("Earned") : Text(verbatim: "+\(achievement.xpReward) XP"))
                     .font(.system(.caption2, design: .rounded))
                     .fontWeight(.semibold)
                     .foregroundStyle(isUnlocked ? Color(red: 0.0, green: 0.722, blue: 0.580) : Color.candyMuted)

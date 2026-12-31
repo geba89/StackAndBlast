@@ -11,7 +11,7 @@ import com.piotrgebski.stackandblast.AppContainer
 import com.piotrgebski.stackandblast.R
 import com.piotrgebski.stackandblast.data.GameLedger
 import com.piotrgebski.stackandblast.data.SavedGame
-import com.piotrgebski.stackandblast.data.Wallet
+import com.piotrgebski.stackandblast.data.PlayerLevel
 import com.piotrgebski.stackandblast.engine.BoardSketch
 import com.piotrgebski.stackandblast.engine.BombResult
 import com.piotrgebski.stackandblast.engine.GameEngine
@@ -58,8 +58,8 @@ data class GameUi(
     val isContinuing: Boolean = false,
     /** Choosing where the bomb goes. */
     val isTargeting: Boolean = false,
-    val coinsEarned: Int = 0,
-    val hasDoubledCoins: Boolean = false,
+    val xpEarned: Int = 0,
+    val hasDoubledXp: Boolean = false,
     val tier: DailyTier? = null,
     val dayKey: String = "",
     /** Lesson being played; the number of lessons means the closing card. */
@@ -85,7 +85,7 @@ data class GameUi(
 
 /**
  * Runs a game: passes the player's moves to the [GameEngine], shows the results on the
- * [BoardScene], and takes care of the clock, saving, coins, missions and game over.
+ * [BoardScene], and takes care of the clock, saving, XP, missions and game over.
  */
 class GameViewModel(private val app: AppContainer) : ViewModel(), BoardInput, BlastFeedback {
     override val engine = GameEngine()
@@ -132,7 +132,7 @@ class GameViewModel(private val app: AppContainer) : ViewModel(), BoardInput, Bl
         ui = GameUi(
             mode, engine.state, engine.gridSize, engine.score, engine.currentMinGroupSize, engine.totalBlasts,
             engine.maxCombo, engine.piecesPlaced, engine.inventory, engine.hasContinued, bestBefore, animating, combo,
-            engine.canUndo, isContinuing, isTargeting, ledger.coinsEarned, ledger.hasDoubledCoins, tier, dayKey, lesson, lessonDone,
+            engine.canUndo, isContinuing, isTargeting, ledger.xpEarned, ledger.hasDoubledXp, tier, dayKey, lesson, lessonDone,
         )
     }
 
@@ -205,7 +205,7 @@ class GameViewModel(private val app: AppContainer) : ViewModel(), BoardInput, Bl
         app.scores.submit(game.score, GameMode.DAILY_CHALLENGE, game.gridSize)
         app.stats.updateBests(game.score, game.maxCombo, game.piecesPlaced)
         app.stats.addGame(game.score, game.totalBlasts, game.piecesPlaced, isNewGame = true)
-        app.wallet.earn(Wallet.coinsForScore(game.score), "gameplay")
+        app.level.earn(PlayerLevel.xpForScore(game.score), "gameplay")
         app.daily.claimReward(game.score, saved.dayKey)
         app.savedGames.delete(GameMode.DAILY_CHALLENGE)
     }
@@ -564,9 +564,9 @@ class GameViewModel(private val app: AppContainer) : ViewModel(), BoardInput, Bl
         app.audio.play(Sound.GAME_OVER)
         recordResults()
 
-        val coins = Wallet.coinsToAward(engine.score, ledger.coinsForScore)
-        ledger = ledger.copy(coinsForScore = ledger.coinsForScore + coins, coinsEarned = ledger.coinsEarned + coins)
-        app.wallet.earn(coins, "gameplay")
+        val xp = PlayerLevel.xpToAward(engine.score, ledger.xpForScore)
+        ledger = ledger.copy(xpForScore = ledger.xpForScore + xp, xpEarned = ledger.xpEarned + xp)
+        app.level.earn(xp, "gameplay")
         app.analytics.log(
             "game_over", "mode" to mode.key, "score" to engine.score, "blasts" to engine.totalBlasts,
             "pieces" to engine.piecesPlaced, "combo" to engine.maxCombo,
@@ -576,7 +576,7 @@ class GameViewModel(private val app: AppContainer) : ViewModel(), BoardInput, Bl
         if (mode == GameMode.DAILY_CHALLENGE) {
             app.daily.claimReward(engine.score, dayKey)?.let {
                 tier = it
-                ledger = ledger.copy(coinsEarned = ledger.coinsEarned + it.coins)
+                ledger = ledger.copy(xpEarned = ledger.xpEarned + it.xp)
             }
         }
         updateDanger()
@@ -617,15 +617,15 @@ class GameViewModel(private val app: AppContainer) : ViewModel(), BoardInput, Bl
         }
     }
 
-    /** DOUBLE COINS: watch an ad for this game's coins again. Never changes the score. */
-    fun watchAdForDoubleCoins() {
-        if (ledger.hasDoubledCoins || ledger.coinsEarned == 0) return
+    /** DOUBLE XP: watch an ad for this game's XP again. Never changes the score. */
+    fun watchAdForDoubleXp() {
+        if (ledger.hasDoubledXp || ledger.xpEarned == 0) return
         val game = generation
         app.ads.showRewarded {
-            if (game != generation || ledger.hasDoubledCoins) return@showRewarded
-            val coins = ledger.coinsEarned
-            ledger = ledger.copy(hasDoubledCoins = true, coinsEarned = coins * 2)
-            app.wallet.earn(coins, "double_coins_ad")
+            if (game != generation || ledger.hasDoubledXp) return@showRewarded
+            val xp = ledger.xpEarned
+            ledger = ledger.copy(hasDoubledXp = true, xpEarned = xp * 2)
+            app.level.earn(xp, "double_xp_ad")
             refresh()
         }
     }

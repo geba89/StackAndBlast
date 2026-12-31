@@ -31,7 +31,7 @@
     <string name="blast_rush_text">%1$d秒 · ブラストで+%2$d秒</string>
     <string name="missions_title">ミッション</string>
     <string name="how_to_play">遊び方</string>
-    <string name="bonus_ad">広告を見て%1$dコイン</string>
+    <string name="bonus_ad">広告を見て%1$d XP</string>
     <string name="pause">一時停止</string>
     <string name="paused">一時停止中</string>
     <string name="resume">再開</string>
@@ -73,8 +73,8 @@
     <string name="pieces">ピース</string>
     <string name="continue_title">つづける</string>
     <string name="continue_text">広告を見て6×6マスを消す</string>
-    <string name="double_coins">コイン2倍</string>
-    <string name="double_coins_text">広告を見て+%1$dコイン</string>
+    <string name="double_xp">XPを2倍に</string>
+    <string name="double_xp_text">広告を見て+%1$d XP</string>
     <string name="undo_last_move">1手戻す</string>
     <string name="remind_me">明日通知する</string>
     <string name="play_again">もう一度</string>
@@ -140,16 +140,17 @@
     <string name="offline_text">Stack &amp; Blastは広告によって無料で提供しているため、インターネット接続が必要です。ゲームは保存されています。</string>
     <string name="offline_waiting">接続を待っています…</string>
     <string name="leaderboards">ランキング</string>
+    <string name="leaderboards_failed">ランキングにはGoogle Play ゲームが必要です。サインインしてから、もう一度お試しください。それまでベストスコアは保存されます。</string>
     <string name="daily_reward">デイリーボーナス</string>
     <string name="day_number">%1$d日目</string>
     <string name="day_short">%1$d日目</string>
-    <string name="day_spoken">%1$d日目：%2$dコイン</string>
-    <string name="claim_coins">%1$dコインを受け取る</string>
+    <string name="day_spoken">%1$d日目：%2$d XP</string>
+    <string name="claim_xp">%1$d XPを受け取る</string>
     <string name="continue_button">つづける</string>
     <string name="missions">デイリーミッション</string>
     <string name="missions_left">新ミッションまで %1$d時間%2$d分</string>
     <string name="missions_all">3つのミッションをすべて達成</string>
-    <string name="missions_note">ミッションはクラシック、Blast Rush、デイリーチャレンジのどれでも進みます。達成するとすぐにコインがもらえます。</string>
+    <string name="missions_note">ミッションはクラシック、Blast Rush、デイリーチャレンジのどれでも進みます。達成するとすぐにXPがもらえます。</string>
     <string name="mission_complete">ミッション達成！</string>
     <string name="mission_big_blast">%1$d個以上のグループをブラスト</string>
     <string name="mission_combo">1手でコンボ×%1$dを決める</string>
@@ -163,8 +164,8 @@
     <string name="stat_pieces">置いたピース</string>
     <string name="stat_combo">最大コンボ</string>
     <string name="stat_best">ベストスコア</string>
-    <string name="stat_earned">獲得コイン</string>
-    <string name="stat_spent">使ったコイン</string>
+    <string name="stat_level">レベル</string>
+    <string name="stat_xp">合計XP</string>
     <string name="stat_dailies">デイリーチャレンジ</string>
     <string name="high_scores">ハイスコア</string>
     <string name="classic_size">クラシック %1$d×%2$d</string>
@@ -197,7 +198,11 @@
     <string name="animated">動くスキン</string>
     <string name="skin_active">使用中</string>
     <string name="skin_select">タップで選択</string>
-    <string name="skin_buy">%1$sを%2$dコインで購入</string>
+    <string name="unlock_level">レベル%1$dに到達</string>
+    <string name="level">レベル%1$d</string>
+    <string name="level_skin">レベル%1$d · 新スキン：%2$s</string>
+    <string name="level_next">レベル%2$dまであと%1$d XP</string>
+    <string name="level_up">レベルアップ！</string>
     <string name="unlock_games">%1$d回プレイする</string>
     <string name="unlock_score">1ゲームで%1$s点以上とる</string>
     <string name="unlock_blasts">%1$d回ブラストする</string>
@@ -222,9 +227,6 @@
     <string name="skin_ember">残り火</string>
     <string name="skin_prismatic">プリズム</string>
     <string name="skin_void">虚空</string>
-    <plurals name="coins">
-        <item quantity="other">%1$dコイン</item>
-    </plurals>
     <plurals name="mission_blasts">
         <item quantity="other">%1$d回ブラストする</item>
     </plurals>

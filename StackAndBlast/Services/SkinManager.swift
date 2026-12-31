@@ -24,8 +24,8 @@ struct SkinDefinition {
     let unlockCondition: String
     /// Returns true if the player has met the unlock condition.
     let isUnlocked: () -> Bool
-    /// Coin price to purchase this skin (nil = gameplay unlock only).
-    let coinPrice: Int?
+    /// Player level that unlocks this skin (nil = another condition).
+    let level: Int?
     /// Animation effect type (nil = static blocks).
     let animationType: SkinAnimationType?
     /// Custom grid checkerboard light cell color (nil = default dark gray).
@@ -36,7 +36,7 @@ struct SkinDefinition {
     init(id: String, name: String,
          colors: [BlockColor: UIColor], darkColors: [BlockColor: UIColor],
          unlockCondition: String, isUnlocked: @escaping () -> Bool,
-         coinPrice: Int? = nil, animationType: SkinAnimationType? = nil,
+         level: Int? = nil, animationType: SkinAnimationType? = nil,
          gridLightColor: UIColor? = nil, gridDarkColor: UIColor? = nil) {
         self.id = id
         self.name = name
@@ -44,14 +44,14 @@ struct SkinDefinition {
         self.darkColors = darkColors
         self.unlockCondition = unlockCondition
         self.isUnlocked = isUnlocked
-        self.coinPrice = coinPrice
+        self.level = level
         self.animationType = animationType
         self.gridLightColor = gridLightColor
         self.gridDarkColor = gridDarkColor
     }
 }
 
-/// Manages cosmetic skin themes — 12 skins unlocked via gameplay milestones, coins, or IAP.
+/// Manages cosmetic skin themes — 20 skins, unlocked by levels and other milestones.
 @Observable
 final class SkinManager {
 
@@ -59,8 +59,6 @@ final class SkinManager {
 
     /// All available skins in display order.
     let skins: [SkinDefinition]
-
-    private let defaults = UserDefaults.standard
 
     private init() {
         skins = SkinManager.buildSkins()
@@ -84,24 +82,22 @@ final class SkinManager {
         activeSkin.darkColors[color] ?? color.uiColorDark
     }
 
-    // MARK: - Coin Purchase
+    // MARK: - Levels
 
-    /// Purchase a skin with coins. Returns true on success.
-    func purchaseSkin(_ skinID: String) -> Bool {
-        guard let skin = skins.first(where: { $0.id == skinID }),
-              let price = skin.coinPrice,
-              CoinManager.shared.spend(price) else { return false }
+    /// The skin that reaching `level` unlocked, if it unlocks one.
+    func skin(unlockedAt level: Int) -> SkinDefinition? {
+        skins.first { $0.level == level }
+    }
 
-        defaults.set(true, forKey: "skin_purchased_\(skinID)")
-        AnalyticsManager.shared.logSkinUnlocked(skinID: skinID)
-        return true
+    /// Reached the level, or bought it with coins in version 1.2 or older.
+    private static func isUnlocked(_ id: String, atLevel level: Int) -> Bool {
+        LevelManager.shared.level >= level || UserDefaults.standard.bool(forKey: "skin_purchased_\(id)")
     }
 
     // MARK: - Skin Definitions
 
     private static func buildSkins() -> [SkinDefinition] {
         let stats = StatsManager.shared
-        let defaults = UserDefaults.standard
 
         return [
             // Default — always unlocked
@@ -248,7 +244,7 @@ final class SkinManager {
                 isUnlocked: { stats.highestSingleGameScore >= 5000 && stats.totalBlasts >= 500 }
             ),
 
-            // MARK: - Coin-Purchasable Skins
+            // MARK: - Skins Unlocked by Level
 
             // Ocean — calming blues and teals
             SkinDefinition(
@@ -270,9 +266,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.42, green: 0.60, blue: 0.63, alpha: 1),
                     .pink:   UIColor(red: 0.28, green: 0.42, blue: 0.63, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 200 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_ocean") },
-                coinPrice: 200
+                unlockCondition: String(localized: "Reach level \(2)"),
+                isUnlocked: { isUnlocked("ocean", atLevel: 2) },
+                level: 2
             ),
 
             // Sunset — warm oranges, reds, pinks
@@ -295,9 +291,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.70, green: 0.56, blue: 0.21, alpha: 1),
                     .pink:   UIColor(red: 0.67, green: 0.28, blue: 0.35, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 200 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_sunset") },
-                coinPrice: 200
+                unlockCondition: String(localized: "Reach level \(3)"),
+                isUnlocked: { isUnlocked("sunset", atLevel: 3) },
+                level: 3
             ),
 
             // Forest — greens and earth tones
@@ -320,9 +316,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.53, green: 0.49, blue: 0.21, alpha: 1),
                     .pink:   UIColor(red: 0.42, green: 0.32, blue: 0.21, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 300 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_forest") },
-                coinPrice: 300
+                unlockCondition: String(localized: "Reach level \(4)"),
+                isUnlocked: { isUnlocked("forest", atLevel: 4) },
+                level: 4
             ),
 
             // Candy — bright pinks, magentas, sugary colors
@@ -345,9 +341,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.70, green: 0.63, blue: 0.28, alpha: 1),
                     .pink:   UIColor(red: 0.70, green: 0.35, blue: 0.56, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 300 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_candy") },
-                coinPrice: 300
+                unlockCondition: String(localized: "Reach level \(5)"),
+                isUnlocked: { isUnlocked("candy", atLevel: 5) },
+                level: 5
             ),
 
             // Ice — cool whites, light blues, silver (animated: shimmer)
@@ -370,9 +366,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.63, green: 0.65, blue: 0.67, alpha: 1),
                     .pink:   UIColor(red: 0.58, green: 0.60, blue: 0.67, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 400 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_ice") },
-                coinPrice: 400,
+                unlockCondition: String(localized: "Reach level \(10)"),
+                isUnlocked: { isUnlocked("ice", atLevel: 10) },
+                level: 10,
                 animationType: .shimmer
             ),
 
@@ -396,9 +392,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.70, green: 0.63, blue: 0.21, alpha: 1),
                     .pink:   UIColor(red: 0.70, green: 0.28, blue: 0.56, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 500 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_holographic") },
-                coinPrice: 500,
+                unlockCondition: String(localized: "Reach level \(16)"),
+                isUnlocked: { isUnlocked("holographic", atLevel: 16) },
+                level: 16,
                 animationType: .colorShift
             ),
 
@@ -424,9 +420,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.70, green: 0.52, blue: 0.10, alpha: 1),
                     .pink:   UIColor(red: 0.63, green: 0.15, blue: 0.12, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 300 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_lava") },
-                coinPrice: 300,
+                unlockCondition: String(localized: "Reach level \(6)"),
+                isUnlocked: { isUnlocked("lava", atLevel: 6) },
+                level: 6,
                 animationType: .ember,
                 gridLightColor: UIColor(red: 0.22, green: 0.10, blue: 0.08, alpha: 1),
                 gridDarkColor: UIColor(red: 0.18, green: 0.07, blue: 0.05, alpha: 1)
@@ -452,9 +448,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.60, green: 0.63, blue: 0.67, alpha: 1),
                     .pink:   UIColor(red: 0.52, green: 0.56, blue: 0.65, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 300 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_arctic") },
-                coinPrice: 300,
+                unlockCondition: String(localized: "Reach level \(8)"),
+                isUnlocked: { isUnlocked("arctic", atLevel: 8) },
+                level: 8,
                 gridLightColor: UIColor(red: 0.14, green: 0.18, blue: 0.22, alpha: 1),
                 gridDarkColor: UIColor(red: 0.11, green: 0.15, blue: 0.19, alpha: 1)
             ),
@@ -479,9 +475,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.70, green: 0.65, blue: 0.58, alpha: 1),
                     .pink:   UIColor(red: 0.70, green: 0.43, blue: 0.50, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 400 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_sakura") },
-                coinPrice: 400,
+                unlockCondition: String(localized: "Reach level \(12)"),
+                isUnlocked: { isUnlocked("sakura", atLevel: 12) },
+                level: 12,
                 gridLightColor: UIColor(red: 0.20, green: 0.16, blue: 0.17, alpha: 1),
                 gridDarkColor: UIColor(red: 0.17, green: 0.13, blue: 0.14, alpha: 1)
             ),
@@ -532,9 +528,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.70, green: 0.60, blue: 0.14, alpha: 1),
                     .pink:   UIColor(red: 0.70, green: 0.32, blue: 0.42, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 400 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_tropical") },
-                coinPrice: 400
+                unlockCondition: String(localized: "Reach level \(14)"),
+                isUnlocked: { isUnlocked("tropical", atLevel: 14) },
+                level: 14
             ),
 
             // Ember — warm amber, charcoal, glowing orange (animated: shimmer)
@@ -557,9 +553,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.70, green: 0.56, blue: 0.16, alpha: 1),
                     .pink:   UIColor(red: 0.56, green: 0.28, blue: 0.16, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 500 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_ember") },
-                coinPrice: 500,
+                unlockCondition: String(localized: "Reach level \(18)"),
+                isUnlocked: { isUnlocked("ember", atLevel: 18) },
+                level: 18,
                 animationType: .ember,
                 gridLightColor: UIColor(red: 0.20, green: 0.14, blue: 0.08, alpha: 1),
                 gridDarkColor: UIColor(red: 0.16, green: 0.10, blue: 0.05, alpha: 1)
@@ -585,9 +581,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.70, green: 0.63, blue: 0.06, alpha: 1),
                     .pink:   UIColor(red: 0.70, green: 0.20, blue: 0.49, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 600 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_prismatic") },
-                coinPrice: 600,
+                unlockCondition: String(localized: "Reach level \(21)"),
+                isUnlocked: { isUnlocked("prismatic", atLevel: 21) },
+                level: 21,
                 animationType: .colorShift
             ),
 
@@ -611,9 +607,9 @@ final class SkinManager {
                     .yellow: UIColor(red: 0.52, green: 0.52, blue: 0.05, alpha: 1),
                     .pink:   UIColor(red: 0.52, green: 0.05, blue: 0.40, alpha: 1)
                 ],
-                unlockCondition: "Purchase for 750 coins",
-                isUnlocked: { defaults.bool(forKey: "skin_purchased_void") },
-                coinPrice: 750,
+                unlockCondition: String(localized: "Reach level \(25)"),
+                isUnlocked: { isUnlocked("void", atLevel: 25) },
+                level: 25,
                 animationType: .neonPulse,
                 gridLightColor: UIColor(red: 0.08, green: 0.08, blue: 0.10, alpha: 1),
                 gridDarkColor: UIColor(red: 0.05, green: 0.05, blue: 0.07, alpha: 1)

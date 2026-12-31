@@ -21,7 +21,7 @@ object DailyChallengeDate {
 }
 
 /** Medal for a Daily Challenge score. */
-enum class DailyTier(val minimumScore: Int, val coins: Int, val medal: String) {
+enum class DailyTier(val minimumScore: Int, val xp: Int, val medal: String) {
     BRONZE(0, 50, "🥉"),
     SILVER(1000, 100, "🥈"),
     GOLD(2000, 200, "🥇");

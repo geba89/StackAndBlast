@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
@@ -25,15 +26,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.CardGiftcard
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Stars
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.Whatshot
 import androidx.compose.material3.Icon
@@ -77,13 +77,16 @@ import kotlinx.coroutines.delay
 
 // region Skins
 
-/** Choose a look for the blocks, or buy one with coins. */
+/** Choose a look for the blocks, and see which ones the next levels unlock. */
 @Composable
-fun SkinsPage(app: AppContainer, onBack: () -> Unit) = Page(R.string.skins, onBack, trailing = { Chip { Coins(app.wallet.coins) } }) {
+fun SkinsPage(app: AppContainer, onBack: () -> Unit) = Page(R.string.skins, onBack) {
     LazyVerticalGrid(
         GridCells.Adaptive(154.dp), Modifier.widthIn(max = 720.dp).fillMaxSize(), contentPadding = PaddingValues(16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) { items(Skins.all, key = { it.id }) { SkinCard(app, it) } }
+    ) {
+        item(span = { GridItemSpan(maxLineSpan) }) { LevelProgress(app.level, Modifier.candyCard().padding(14.dp)) }
+        items(Skins.all, key = { it.id }) { SkinCard(app, it) }
+    }
 }
 
 @Composable
@@ -97,7 +100,7 @@ private fun SkinCard(app: AppContainer, skin: Skin) {
             .semantics { selected = isActive }.fillMaxWidth().heightIn(min = 166.dp).padding(12.dp),
         Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally,
     ) {
-        Column(Modifier.alpha(if (isUnlocked || skin.price != null) 1f else 0.5f), Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.alpha(if (isUnlocked) 1f else 0.5f), Arrangement.spacedBy(4.dp)) {
             for (row in skin.colors.toList().chunked(3)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { for (color in row) CandyBlock(color, 28.dp) }
             }
@@ -112,13 +115,6 @@ private fun SkinCard(app: AppContainer, skin: Skin) {
                 GameText(stringResource(R.string.skin_active), 13.sp, color = Mint, weight = FontWeight.Bold)
             }
             isUnlocked -> GameText(stringResource(R.string.skin_select), 13.sp, color = Muted, weight = FontWeight.Bold)
-            skin.price != null -> {
-                val canAfford = app.wallet.coins >= skin.price
-                val spoken = stringResource(R.string.skin_buy, stringResource(skin.title), skin.price)
-                ChunkyButton({ app.skins.buy(skin) }, ButtonColors.GoldBar, corner = 13.dp, depth = 4.dp, enabled = canAfford, label = spoken) {
-                    Box(Modifier.padding(horizontal = 18.dp, vertical = 5.dp)) { Coins(skin.price, 15.sp, color = Cocoa) }
-                }
-            }
             else -> Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Lock, null, Modifier.size(14.dp), Muted)
                 GameText(skin.condition(), 12.sp, color = Muted, weight = FontWeight.Bold, align = TextAlign.Center)
@@ -127,11 +123,12 @@ private fun SkinCard(app: AppContainer, skin: Skin) {
     }
 }
 
-/** How to unlock a skin that isn't for sale. */
+/** How to unlock a skin. */
 @Composable
 private fun Skin.condition(): String {
     val locale = currentLocale()
     return when {
+        level != null -> stringResource(R.string.unlock_level, level)
         score > 0 && blasts > 0 -> stringResource(R.string.unlock_score_blasts, score.grouped(locale), blasts)
         score > 0 -> stringResource(R.string.unlock_score, score.grouped(locale))
         blasts > 0 -> stringResource(R.string.unlock_blasts, blasts)
@@ -139,7 +136,7 @@ private fun Skin.condition(): String {
     }
 }
 
-private val Skin.title: Int
+val Skin.title: Int
     get() = when (id) {
         "neon" -> R.string.skin_neon
         "pastel" -> R.string.skin_pastel
@@ -184,7 +181,7 @@ fun AchievementsPage(app: AppContainer, onBack: () -> Unit) = Page(
                     GameText(stringResource(achievement.title), 17.sp)
                     GameText(stringResource(achievement.description), 14.sp, color = Muted, weight = FontWeight.Bold)
                 }
-                if (isUnlocked) GameText(stringResource(R.string.earned), 14.sp, color = Mint) else Coins(achievement.reward, 15.sp, prefix = "+")
+                if (isUnlocked) GameText(stringResource(R.string.earned), 14.sp, color = Mint) else Xp(achievement.reward, 15.sp)
             }
         }
     }
@@ -234,8 +231,8 @@ fun StatsPage(app: AppContainer, onBack: () -> Unit, onAchievements: () -> Unit)
             Triple(R.string.stat_pieces, stats.totalPieces.grouped(locale), Icons.Rounded.GridView),
             Triple(R.string.stat_combo, "×${stats.highestCombo}", Icons.Rounded.Bolt),
             Triple(R.string.stat_best, stats.highestScore.grouped(locale), Icons.Rounded.EmojiEvents),
-            Triple(R.string.stat_earned, app.wallet.totalEarned.grouped(locale), Icons.Rounded.CardGiftcard),
-            Triple(R.string.stat_spent, app.wallet.totalSpent.grouped(locale), Icons.Rounded.Palette),
+            Triple(R.string.stat_level, "${app.level.level}", Icons.Rounded.Stars),
+            Triple(R.string.stat_xp, app.level.xp.grouped(locale), Icons.Rounded.AutoAwesome),
         )
         for (row in cards.chunked(2)) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for ((label, value, icon) in row) {
@@ -316,7 +313,7 @@ private fun MissionRow(isDone: Boolean, title: String, progress: Int, target: In
                 GameText("${progress.grouped(locale)}/${target.grouped(locale)}", 13.sp, color = Muted, weight = FontWeight.Bold)
             }
         }
-        Coins(reward, 15.sp, prefix = "+")
+        Xp(reward, 15.sp)
     }
 }
 

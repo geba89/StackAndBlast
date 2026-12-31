@@ -1,5 +1,6 @@
 package com.piotrgebski.stackandblast.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Help
@@ -34,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -62,11 +65,10 @@ fun MenuScreen(app: AppContainer, onPlay: (GameMode) -> Unit, onOpen: (Screen) -
                     Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
                     Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
                 ) {
-                    Chip { Coins(app.wallet.coins) }
+                    // The level opens the skins it unlocks
+                    LevelChip(app.level, Modifier.clip(CircleShape).clickable { onOpen(Screen.SKINS) })
                     Spacer(Modifier.weight(1f))
-                    if (app.leaderboards.isAvailable) {
-                        IconButton(Icons.Rounded.Leaderboard, stringResource(R.string.leaderboards), size = 40.dp, onClick = app.leaderboards::show)
-                    }
+                    IconButton(Icons.Rounded.Leaderboard, stringResource(R.string.leaderboards), size = 40.dp, onClick = app.leaderboards::show)
                     IconButton(Icons.Rounded.EmojiEvents, stringResource(R.string.achievements), size = 40.dp) { onOpen(Screen.ACHIEVEMENTS) }
                     IconButton(Icons.Rounded.Palette, stringResource(R.string.skins), size = 40.dp) { onOpen(Screen.SKINS) }
                     IconButton(Icons.Rounded.BarChart, stringResource(R.string.stats), size = 40.dp) { onOpen(Screen.STATS) }
@@ -142,7 +144,7 @@ private fun Buttons(app: AppContainer, savedScore: String?, onPlay: (GameMode) -
         ChunkyButton({ app.ads.showRewarded(app.daily::claimBonus) }, ButtonColors.Glass, Modifier.fillMaxWidth(), corner = 16.dp, depth = 4.dp) {
             Row(Modifier.heightIn(min = 46.dp).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                 Icon(Icons.Rounded.SmartDisplay, null, Modifier.size(20.dp), Color.White)
-                GameText(stringResource(R.string.bonus_ad, DailyProgress.BONUS_COINS), 15.sp, Modifier.weight(1f), maxLines = 1, fit = true)
+                GameText(stringResource(R.string.bonus_ad, DailyProgress.BONUS_XP), 15.sp, Modifier.weight(1f), maxLines = 1, fit = true)
             }
         }
     }

@@ -49,13 +49,13 @@ struct DailyMissionsView: View {
                                 .foregroundStyle(Color.candyMuted)
                         }
                         Spacer()
-                        CoinReward(amount: MissionManager.allCompleteBonus, isPaid: manager.bonusAwarded)
+                        MissionXP(amount: MissionManager.allCompleteBonus, isPaid: manager.bonusAwarded)
                     }
                     .padding()
                     .background(Color.yellow.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.yellow.opacity(0.3), lineWidth: 1))
 
-                    Text("Missions count in Classic, Blast Rush and the Daily Challenge. Coins are added as soon as a mission is done.")
+                    Text("Missions count in Classic, Blast Rush and the Daily Challenge. XP is added as soon as a mission is done.")
                         .font(.system(.caption, design: .rounded))
                         .foregroundStyle(Color.candyMuted)
                         .multilineTextAlignment(.center)
@@ -91,7 +91,7 @@ struct DailyMissionsView: View {
     }
 }
 
-/// One mission: icon, description, progress bar and coin reward.
+/// One mission: icon, description, progress bar and XP reward.
 private struct MissionRow: View {
     let mission: DailyMission
     let progress: Int
@@ -121,26 +121,20 @@ private struct MissionRow: View {
 
             Spacer(minLength: 8)
 
-            CoinReward(amount: mission.reward, isPaid: isCompleted)
+            MissionXP(amount: mission.reward, isPaid: isCompleted)
         }
         .padding()
         .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
     }
 }
 
-/// "+30" coins, dimmed once it has been paid out.
-private struct CoinReward: View {
+/// "+30 XP", dimmed once it has been added.
+private struct MissionXP: View {
     let amount: Int
     let isPaid: Bool
 
     var body: some View {
-        HStack(spacing: 3) {
-            CoinIcon(size: 15)
-                .saturation(isPaid ? 0 : 1) // gray once paid out
-            Text("+\(amount)")
-                .fontWeight(.bold)
-        }
-        .font(.system(.subheadline, design: .rounded))
-        .foregroundStyle(isPaid ? Color.candyMuted : .yellow)
+        XPAmount(amount: amount, size: 15, color: isPaid ? .candyMuted : .candyGold)
+            .saturation(isPaid ? 0 : 1)
     }
 }

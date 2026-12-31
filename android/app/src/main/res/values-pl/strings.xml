@@ -35,7 +35,7 @@
     <string name="blast_rush_text">%1$d sekund · +%2$d s za wybuch</string>
     <string name="missions_title">MISJE</string>
     <string name="how_to_play">JAK GRAĆ</string>
-    <string name="bonus_ad">OBEJRZYJ REKLAMĘ: +%1$d MONET</string>
+    <string name="bonus_ad">OBEJRZYJ REKLAMĘ: +%1$d XP</string>
 
     <!-- Game -->
     <string name="pause">Pauza</string>
@@ -83,8 +83,8 @@
     <string name="pieces">ELEMENTY</string>
     <string name="continue_title">GRAJ DALEJ</string>
     <string name="continue_text">Obejrzyj reklamę i wyczyść 6×6</string>
-    <string name="double_coins">PODWÓJ MONETY</string>
-    <string name="double_coins_text">Obejrzyj reklamę, monety: +%1$d</string>
+    <string name="double_xp">PODWÓJ XP</string>
+    <string name="double_xp_text">Obejrzyj reklamę: +%1$d XP</string>
     <string name="undo_last_move">COFNIJ OSTATNI RUCH</string>
     <string name="remind_me">PRZYPOMNIJ JUTRO</string>
     <string name="play_again">ZAGRAJ PONOWNIE</string>
@@ -160,20 +160,21 @@
     <string name="offline_text">Stack &amp; Blast jest za darmo dzięki reklamom, dlatego wymaga połączenia z internetem. Twoja gra jest zapisana.</string>
     <string name="offline_waiting">Czekam na połączenie…</string>
     <string name="leaderboards">Rankingi</string>
+    <string name="leaderboards_failed">Rankingi wymagają Gier Google Play. Zaloguj się tam i spróbuj ponownie. Do tego czasu przechowamy twoje najlepsze wyniki.</string>
 
     <!-- Daily login reward -->
     <string name="daily_reward">NAGRODA DNIA</string>
     <string name="day_number">Dzień %1$d</string>
     <string name="day_short">D%1$d</string>
-    <string name="day_spoken">Dzień %1$d, monety: %2$d</string>
-    <string name="claim_coins">ODBIERZ MONETY: %1$d</string>
+    <string name="day_spoken">Dzień %1$d: %2$d XP</string>
+    <string name="claim_xp">ODBIERZ %1$d XP</string>
     <string name="continue_button">DALEJ</string>
 
     <!-- Missions -->
     <string name="missions">Misje dnia</string>
     <string name="missions_left">Nowe misje za %1$d godz. %2$d min</string>
     <string name="missions_all">Ukończ wszystkie 3 misje</string>
-    <string name="missions_note">Misje liczą się w trybie klasycznym, Blast Rush i wyzwaniu dnia. Monety dostajesz od razu po ukończeniu misji.</string>
+    <string name="missions_note">Misje liczą się w trybie klasycznym, Blast Rush i wyzwaniu dnia. XP dostajesz od razu po ukończeniu misji.</string>
     <string name="mission_complete">Misja ukończona!</string>
     <string name="mission_big_blast">Rozbij grupę %1$d+ klocków</string>
     <string name="mission_combo">Zrób combo ×%1$d w jednym ruchu</string>
@@ -189,8 +190,8 @@
     <string name="stat_pieces">Ułożone elementy</string>
     <string name="stat_combo">Najlepsze combo</string>
     <string name="stat_best">Najlepszy wynik</string>
-    <string name="stat_earned">Zdobyte monety</string>
-    <string name="stat_spent">Wydane monety</string>
+    <string name="stat_level">Poziom</string>
+    <string name="stat_xp">Łącznie XP</string>
     <string name="stat_dailies">Wyzwania dnia</string>
     <string name="high_scores">REKORDY</string>
     <string name="classic_size">Klasyczny %1$d×%2$d</string>
@@ -227,7 +228,11 @@
     <string name="animated">Animowana</string>
     <string name="skin_active">Wybrana</string>
     <string name="skin_select">Dotknij, aby wybrać</string>
-    <string name="skin_buy">Kup: %1$s, monety: %2$d</string>
+    <string name="unlock_level">Osiągnij poziom %1$d</string>
+    <string name="level">Poziom %1$d</string>
+    <string name="level_skin">Poziom %1$d · nowa skórka: %2$s</string>
+    <string name="level_next">%1$d XP do poziomu %2$d</string>
+    <string name="level_up">Nowy poziom!</string>
     <string name="unlock_games">Zagraj %1$d gier</string>
     <string name="unlock_score">Zdobądź %1$s+ pkt w jednej grze</string>
     <string name="unlock_blasts">Wywołaj %1$d wybuchów</string>
@@ -254,12 +259,6 @@
     <string name="skin_void">Pustka</string>
 
     <!-- Texts that change with the number -->
-    <plurals name="coins">
-        <item quantity="one">%1$d moneta</item>
-        <item quantity="few">%1$d monety</item>
-        <item quantity="many">%1$d monet</item>
-        <item quantity="other">%1$d monet</item>
-    </plurals>
     <plurals name="mission_blasts">
         <item quantity="one">Wywołaj %1$d wybuch</item>
         <item quantity="few">Wywołaj %1$d wybuchy</item>

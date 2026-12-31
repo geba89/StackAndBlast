@@ -14,7 +14,7 @@ final class PurchaseHistory {
         static let starterBundle = "com.piotrgebski.StackAndBlast.starterBundle"
         static let neonSkin = "com.piotrgebski.StackAndBlast.skinBundle.neon"
         static let galaxySkin = "com.piotrgebski.StackAndBlast.skinBundle.galaxy"
-        /// Consumables: coins still owed if a purchase was interrupted.
+        /// Consumables: coins still owed if a purchase was interrupted. Paid as XP since 1.3.
         static let coins = ["com.piotrgebski.StackAndBlast.coinPack.small": 500,
                             "com.piotrgebski.StackAndBlast.coinPack.large": 3000,
                             starterBundle: 1000]
@@ -96,13 +96,14 @@ final class PurchaseHistory {
         }
         if transaction.productType == .nonConsumable { owned.insert(transaction.productID) }
 
-        // Pay coins once per transaction, even if the app was killed before it was finished
+        // Pay once per transaction, even if the app was killed before it was finished
         guard let coins = Product.coins[transaction.productID] else { return }
         var paid = defaults.stringArray(forKey: "iap_paidTransactions") ?? []
         let id = String(transaction.id)
         guard !paid.contains(id) else { return }
         paid.append(id)
         defaults.set(paid, forKey: "iap_paidTransactions")
-        CoinManager.shared.earn(coins, source: "iap")
+        // Worth the same as coins that were bought but never spent before the update
+        LevelManager.shared.earn(LevelManager.xpFromCoins(balance: coins, earned: coins), source: "iap")
     }
 }

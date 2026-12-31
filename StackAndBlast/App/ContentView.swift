@@ -9,6 +9,7 @@ struct ContentView: View {
     @State private var showDailyReward = false
     @State private var achievementToast: Achievement?
     @State private var missionToast: DailyMission?
+    @State private var levelToast: Int?
     private let network = NetworkMonitor.shared
     private let ads = AdManager.shared
     @Environment(\.scenePhase) private var scenePhase
@@ -69,17 +70,21 @@ struct ContentView: View {
                     .transition(.opacity)
             }
 
-            // Toasts: unlocked achievements and completed missions (stacked if both appear).
+            // Toasts: new levels, unlocked achievements and completed missions (stacked if several appear).
             // Purely informational, so touches pass through to the game underneath.
             VStack(spacing: 8) {
+                if let level = levelToast {
+                    RewardToast(icon: "star.circle.fill", caption: "Level up!", title: levelUpText(level))
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                }
                 if let achievement = achievementToast {
                     RewardToast(icon: achievement.icon, caption: "Achievement unlocked!",
-                                title: achievement.name, coins: achievement.coinReward)
+                                title: achievement.name, xp: achievement.xpReward)
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
                 if let mission = missionToast {
                     RewardToast(icon: "checkmark.circle.fill", caption: "Mission complete!",
-                                title: mission.title, coins: mission.reward)
+                                title: mission.title, xp: mission.reward)
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
                 Spacer()
@@ -169,6 +174,16 @@ struct ContentView: View {
         .sheet(isPresented: $showDailyReward) {
             DailyRewardPopupView()
         }
+        // New levels, one toast after the other
+        .task(id: LevelManager.shared.levelUps.first) {
+            guard let level = LevelManager.shared.levelUps.first else { return }
+            AnalyticsManager.shared.logLevelUp(level: level)
+            withAnimation { levelToast = level }
+            try? await Task.sleep(for: .seconds(3))
+            withAnimation { levelToast = nil }
+            try? await Task.sleep(for: .seconds(0.4))
+            if !LevelManager.shared.levelUps.isEmpty { LevelManager.shared.levelUps.removeFirst() }
+        }
         // Achievements, one toast after the other
         .task(id: AchievementManager.shared.toastQueue.first?.id) {
             guard let achievement = AchievementManager.shared.toastQueue.first else { return }
@@ -189,6 +204,12 @@ struct ContentView: View {
             guard missionToast != nil, (try? await Task.sleep(for: .seconds(3))) != nil else { return }
             withAnimation { missionToast = nil }
         }
+    }
+
+    /// "Level 5 · new skin: Candy", or only the level when it unlocks nothing.
+    private func levelUpText(_ level: Int) -> String {
+        guard let skin = SkinManager.shared.skin(unlockedAt: level) else { return String(localized: "Level \(level)") }
+        return String(localized: "Level \(level) · new skin: \(skin.name)")
     }
 
     /// The game is only playable online. (Onboarding isn't blocked: it needs nothing.)

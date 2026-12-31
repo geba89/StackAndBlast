@@ -7,12 +7,12 @@ struct Achievement: Identifiable {
     let name: String
     let description: String
     let icon: String
-    let coinReward: Int
+    let xpReward: Int
     /// Closure that checks if the condition is met, given current game stats.
     let condition: () -> Bool
 }
 
-/// Manages achievement tracking, unlocking, and coin rewards.
+/// Manages achievement tracking, unlocking, and XP rewards.
 @Observable
 final class AchievementManager {
 
@@ -48,7 +48,7 @@ final class AchievementManager {
                 name: String(localized: "First Blast"),
                 description: String(localized: "Trigger your first blast"),
                 icon: "flame",
-                coinReward: 50,
+                xpReward: 50,
                 condition: { stats.totalBlasts >= 1 }
             ),
             Achievement(
@@ -56,7 +56,7 @@ final class AchievementManager {
                 name: String(localized: "Chain Master"),
                 description: String(localized: "Get a 3x combo in a single move"),
                 icon: "link",
-                coinReward: 100,
+                xpReward: 100,
                 condition: { stats.highestCombo >= 3 }
             ),
             Achievement(
@@ -64,7 +64,7 @@ final class AchievementManager {
                 name: String(localized: "Centurion"),
                 description: String(localized: "Score 100+ in a single game"),
                 icon: "shield.fill",
-                coinReward: 100,
+                xpReward: 100,
                 condition: { stats.highestSingleGameScore >= 100 }
             ),
             Achievement(
@@ -72,7 +72,7 @@ final class AchievementManager {
                 name: String(localized: "Speed Demon"),
                 description: String(localized: "Place 50 pieces in a single game"),
                 icon: "bolt.fill",
-                coinReward: 150,
+                xpReward: 150,
                 condition: {
                     // Single-game record — `totalPiecesPlaced` is the lifetime total,
                     // which unlocked this after two or three ordinary games
@@ -84,7 +84,7 @@ final class AchievementManager {
                 name: String(localized: "Marathoner"),
                 description: String(localized: "Play 25 games"),
                 icon: "figure.run",
-                coinReward: 200,
+                xpReward: 200,
                 condition: { stats.totalGamesPlayed >= 25 }
             ),
             Achievement(
@@ -92,7 +92,7 @@ final class AchievementManager {
                 name: String(localized: "High Roller"),
                 description: String(localized: "Score 500+ in a single game"),
                 icon: "star.fill",
-                coinReward: 150,
+                xpReward: 150,
                 condition: { stats.highestSingleGameScore >= 500 }
             ),
             Achievement(
@@ -100,7 +100,7 @@ final class AchievementManager {
                 name: String(localized: "Blast Legend"),
                 description: String(localized: "Trigger 500 total blasts"),
                 icon: "flame.fill",
-                coinReward: 300,
+                xpReward: 300,
                 condition: { stats.totalBlasts >= 500 }
             ),
             Achievement(
@@ -108,7 +108,7 @@ final class AchievementManager {
                 name: String(localized: "Piece Master"),
                 description: String(localized: "Place 1,000 pieces total"),
                 icon: "square.grid.3x3.fill",
-                coinReward: 200,
+                xpReward: 200,
                 condition: { stats.totalPiecesPlaced >= 1000 }
             ),
             Achievement(
@@ -116,7 +116,7 @@ final class AchievementManager {
                 name: String(localized: "Cascade King"),
                 description: String(localized: "Get a 5x combo in a single move"),
                 icon: "crown.fill",
-                coinReward: 500,
+                xpReward: 500,
                 condition: { stats.highestCombo >= 5 }
             ),
             Achievement(
@@ -124,7 +124,7 @@ final class AchievementManager {
                 name: String(localized: "Five Thousand"),
                 description: String(localized: "Score 5,000+ in a single game"),
                 icon: "trophy.fill",
-                coinReward: 500,
+                xpReward: 500,
                 condition: { stats.highestSingleGameScore >= 5000 }
             )
         ]
@@ -153,10 +153,10 @@ final class AchievementManager {
         unlockedIDs.insert(achievement.id)
         toastQueue.append(achievement)
 
-        CoinManager.shared.earn(achievement.coinReward, source: "achievement_\(achievement.id)")
+        LevelManager.shared.earn(achievement.xpReward, source: "achievement_\(achievement.id)")
         AnalyticsManager.shared.logAchievementUnlocked(
             id: achievement.id,
-            coinReward: achievement.coinReward
+            xpReward: achievement.xpReward
         )
     }
 }

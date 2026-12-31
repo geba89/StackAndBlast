@@ -38,7 +38,7 @@
 		72C208A5FF0D9F923D532AC6 /* AchievementManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C8B98F1534C790A14FE761E /* AchievementManager.swift */; };
 		74CF13F1F8B74B53A94F813C /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBE6D38D13F0C2C1F091D03B /* AnalyticsManager.swift */; };
 		752B24006740E5B7B62744A5 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18E895F6DF338D02839E2BF /* MenuView.swift */; };
-		7834151F8ED8131DB160BF90 /* CoinManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED42FD62CFADAAFD00F55DF3 /* CoinManager.swift */; };
+		7834151F8ED8131DB160BF90 /* LevelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED42FD62CFADAAFD00F55DF3 /* LevelManager.swift */; };
 		788DCC4C723C0B4AE50A09AD /* SavedGameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80CE46A47AC2A5548DB3A72A /* SavedGameStore.swift */; };
 		7ADBB6EAE769FA1ED250ED1A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E4B34606C9F107E759C97C6 /* SettingsView.swift */; };
 		7F483E2B526B08B7E03A67E0 /* ReviewPromptManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119C3D166F54AD84A0A49128 /* ReviewPromptManager.swift */; };
@@ -167,7 +167,7 @@
 		DEA0A61077F854214A7697C6 /* SkinManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkinManager.swift; sourceTree = "<group>"; };
 		DFAAD1A61C41159141CCD358 /* Configuration.storekit */ = {isa = PBXFileReference; path = Configuration.storekit; sourceTree = "<group>"; };
 		E655E6759769F9FD4E92B1BC /* GameConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameConstants.swift; sourceTree = "<group>"; };
-		ED42FD62CFADAAFD00F55DF3 /* CoinManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinManager.swift; sourceTree = "<group>"; };
+		ED42FD62CFADAAFD00F55DF3 /* LevelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelManager.swift; sourceTree = "<group>"; };
 		F2D266AEB18CD9A58851E35F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		F3F2C921DEC6745D5B879C3B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F98B45465F8556B9B99E8285 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -348,7 +348,7 @@
 				9004A7DF9DBCD18E17E1D3C6 /* AdManager.swift */,
 				CBE6D38D13F0C2C1F091D03B /* AnalyticsManager.swift */,
 				287551890F36D3D3784D148B /* AudioManager.swift */,
-				ED42FD62CFADAAFD00F55DF3 /* CoinManager.swift */,
+				ED42FD62CFADAAFD00F55DF3 /* LevelManager.swift */,
 				B0DA143612035E002056B863 /* DailyChallengeRewardManager.swift */,
 				60E40AA8213878C44047FB5A /* HapticManager.swift */,
 				D701CD40CA0CA21B6CF5E9AF /* LeaderboardManager.swift */,
@@ -590,7 +590,7 @@
 				020BBB848657F7D092E85408 /* BoosterStyle.swift in Sources */,
 				E79919EE2E4E88F4D23C7507 /* CandyTextures.swift in Sources */,
 				6F50001A38608711C29FCA28 /* CandyUI.swift in Sources */,
-				7834151F8ED8131DB160BF90 /* CoinManager.swift in Sources */,
+				7834151F8ED8131DB160BF90 /* LevelManager.swift in Sources */,
 				2E34CA91FABBDE69F783B63B /* Color+Theme.swift in Sources */,
 				4247F864382BB0C75FA7791B /* ContentView.swift in Sources */,
 				D0C5C0EFBEF805C5B6C622E3 /* DailyChallengeDate.swift in Sources */,
