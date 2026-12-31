@@ -1,42 +1,42 @@
 {
   "en-US": {
-    "shortDescription": "Blast color groups, push the blocks around them and set off chain reactions!",
+    "shortDescription": "No-timer block puzzle: blast colors, push blocks, set off chain reactions!",
     "whatsNew": "Fair play for everyone!\n\n- Same start for all: one bomb, one shuffle and one undo per game. They no longer refill\n- New: leaderboards for every board size, Blast Rush and the Daily Challenge\n- New: XP and levels instead of coins. Your old coins became XP, and your skins stay unlocked"
   },
   "pl": {
-    "shortDescription": "Wysadzaj grupy kolorów, odpychaj klocki i wywołuj reakcje łańcuchowe!",
+    "shortDescription": "Klocki bez limitu czasu: wysadzaj kolory i wywołuj reakcje łańcuchowe!",
     "whatsNew": "Równe zasady dla wszystkich!\n\n- Ten sam start: bomba, tasowanie i cofnięcie, po jednym na grę. Już się nie odnawiają\n- Nowość: rankingi dla każdego rozmiaru planszy, Blast Rush i wyzwania dnia\n- Nowość: XP i poziomy zamiast monet. Twoje monety zamieniły się w XP, a wyglądy zostają odblokowane"
   },
   "es": {
-    "shortDescription": "¡Explota grupos de color, empuja los bloques y crea reacciones en cadena!",
+    "shortDescription": "Puzle de bloques sin límite de tiempo: ¡explota colores y crea reacciones!",
     "whatsNew": "¡Juego justo para todos!\n\n- El mismo comienzo: una bomba, un cambio de piezas y un deshacer por partida. Ya no se recargan\n- Nuevo: clasificaciones para cada tamaño de tablero, Blast Rush y el desafío diario\n- Nuevo: XP y niveles en lugar de monedas. Tus monedas ahora son XP y conservas tus aspectos"
   },
   "pt-BR": {
-    "shortDescription": "Exploda grupos de cores, empurre os blocos e crie reações em cadeia!",
+    "shortDescription": "Puzzle de blocos sem limite de tempo: exploda cores e crie reações!",
     "whatsNew": "Jogo justo para todos!\n\n- O mesmo começo: uma bomba, uma troca de peças e um desfazer por partida. Eles não recarregam mais\n- Novo: rankings para cada tamanho de tabuleiro, Blast Rush e desafio diário\n- Novo: XP e níveis no lugar das moedas. Suas moedas viraram XP e suas skins continuam desbloqueadas"
   },
   "de": {
-    "shortDescription": "Spreng Farbgruppen, schieb Blöcke weg und löse Kettenreaktionen aus!",
+    "shortDescription": "Block-Puzzle ohne Zeitlimit: Spreng Farben und löse Kettenreaktionen aus!",
     "whatsNew": "Fair für alle!\n\n- Gleicher Start: pro Spiel eine Bombe, einmal Mischen und einmal Zug zurück. Sie laden sich nicht mehr auf\n- Neu: Bestenlisten für jede Spielfeldgröße, Blast Rush und die Tages-Challenge\n- Neu: XP und Level statt Münzen. Deine Münzen wurden zu XP, deine Skins bleiben freigeschaltet"
   },
   "fr": {
-    "shortDescription": "Fais exploser les couleurs, pousse les blocs et crée des réactions en chaîne !",
+    "shortDescription": "Puzzle de blocs sans chrono : fais exploser les couleurs en chaîne !",
     "whatsNew": "À armes égales !\n\n- Le même départ pour tous : une bombe, un mélange et une annulation par partie. Ils ne se rechargent plus\n- Nouveau : des classements pour chaque taille de grille, Blast Rush et le défi du jour\n- Nouveau : XP et niveaux à la place des jetons. Tes jetons sont devenus des XP et tes skins restent débloqués"
   },
   "it": {
-    "shortDescription": "Fai esplodere i colori, spingi i blocchi e scatena reazioni a catena!",
+    "shortDescription": "Puzzle di blocchi senza timer: fai esplodere i colori e scatena reazioni!",
     "whatsNew": "Regole uguali per tutti!\n\n- La stessa partenza: una Bomba, un Mescola e un Annulla a partita. Non si ricaricano più\n- Novità: classifiche per ogni dimensione della griglia, Blast Rush e la sfida del giorno\n- Novità: XP e livelli al posto delle monete. Le tue monete sono diventate XP e le tue skin restano sbloccate"
   },
   "ja": {
-    "shortDescription": "同じ色をそろえて爆発！まわりのブロックを押し出して連鎖をつなげよう",
+    "shortDescription": "時間制限なしのブロックパズル！同じ色を爆発させ、まわりを押し出して連鎖しよう",
     "whatsNew": "全員が同じ条件で遊べるようになりました！\n\n- 1ゲームにボム、シャッフル、1手戻すを1回ずつ。途中でたまることはなくなりました\n- 新登場：盤面サイズごと、Blast Rush、デイリーチャレンジのランキング\n- 新登場：コインに代わるXPとレベル。お持ちのコインはXPに変わり、スキンはそのまま使えます"
   },
   "ko": {
-    "shortDescription": "같은 색을 모아 터뜨리고, 블록을 밀어내 연쇄 반응을 일으키세요!",
+    "shortDescription": "시간 제한 없는 블록 퍼즐! 같은 색을 터뜨리고 블록을 밀어 연쇄 반응을 일으키세요",
     "whatsNew": "모두에게 공정한 게임!\n\n- 똑같은 시작: 한 게임에 폭탄, 셔플, 되돌리기가 하나씩. 이제 다시 채워지지 않아요\n- 새 기능: 보드 크기별, Blast Rush, 일일 챌린지 순위표\n- 새 기능: 코인 대신 XP와 레벨. 모은 코인은 XP로 바뀌었고 스킨은 그대로예요"
   },
   "zh-Hans": {
-    "shortDescription": "同色成组即可引爆，推开周围方块，触发精彩连锁反应！",
+    "shortDescription": "不限时方块消除！同色成组即可引爆，推开周围方块，触发精彩连锁反应！",
     "whatsNew": "人人公平！\n\n- 起点相同：每局一个炸弹、一次刷新和一次撤销，不再补充\n- 新增：每种棋盘大小、Blast Rush 和每日挑战的排行榜\n- 新增：XP 和等级取代金币。原有金币已换成 XP，已解锁的皮肤保持不变"
   }
 }

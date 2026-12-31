@@ -35,7 +35,7 @@ Stack & Blast: Block Puzzle
 ### Subtitle (30 characters max)
 
 ```
-Match, Chain & Combo to Win
+Color Chain Reaction & Combos
 ```
 (27 characters)
 
@@ -45,7 +45,7 @@ Match, Chain & Combo to Win
 
 | Option | Text | Characters |
 |--------|------|-----------|
-| A | Match, Chain & Combo to Win | 27 |
+| A | Color Chain Reaction & Combos | 29 |
 | B | Color Match Cascade Puzzles | 27 |
 | C | Addictive Color Blast Puzzles | 29 |
 
@@ -239,7 +239,7 @@ Welcome to Stack & Blast!
 (100 characters max, comma-separated, no spaces after commas)
 
 ```
-block,match,color,cascade,chain,combo,blast,brain,strategy,addictive,daily,timed,grid,relaxing
+no timer,cube,match,brain,logic,adults,stress relief,relaxing,daily,challenge,bomb,strategy,explode
 ```
 (94 characters)
 
