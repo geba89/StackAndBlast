@@ -261,7 +261,7 @@ struct LevelChip: View {
                 Text(verbatim: "\(levels.level)")
                     .font(.system(size: 15, weight: .black, design: .rounded))
                     .foregroundStyle(Color.candyGold)
-                    .contentTransition(.numericText())
+                    .fixedSize()
                 LevelBar(height: 4).frame(width: 30)
             }
         }

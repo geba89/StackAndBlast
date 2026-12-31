@@ -107,6 +107,6 @@ final class AnalyticsManager {
     }
 
     func logLevelUp(level: Int) {
-        Analytics.logEvent(AnalyticsEventLevelUp, parameters: [AnalyticsParameterLevel: level])
+        Analytics.logEvent("level_up", parameters: ["level": level])
     }
 }

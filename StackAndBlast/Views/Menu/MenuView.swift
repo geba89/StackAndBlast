@@ -216,8 +216,10 @@ struct MenuView: View {
             // New day since the app was last opened? Fresh missions.
             missions.refreshIfNewDay()
             #if DEBUG
-            if ScreenshotScenario.current == "missions" {
-                showMissions = true
+            switch ScreenshotScenario.current {
+            case "missions": showMissions = true
+            case "skins": showSkins = true
+            default: break
             }
             #endif
         }
