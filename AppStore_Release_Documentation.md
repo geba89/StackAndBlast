@@ -468,7 +468,7 @@ ADS:
 - Full-screen ads appear only between games, never during play, at most
   about once every two games.
 - Rewarded ads are always the player's choice: "CONTINUE" (Classic, once
-  per game), "DOUBLE COINS" and "WATCH AD FOR 50 COINS" on the menu. If no
+  per game), "DOUBLE XP" and "WATCH AD FOR 50 XP" on the menu. If no
   ad is available, the app says so.
 
 INTERNET CONNECTION:

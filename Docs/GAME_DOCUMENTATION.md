@@ -250,10 +250,10 @@ warning appears before 83% of game overs, about twice per game.
 
 ### Daily Missions
 
-Three missions a day (easy 30 · medium 50 · hard 80 coins, +70 for completing all three), the same for
+Three missions a day (easy 30 · medium 50 · hard 80 XP, +70 for completing all three), the same for
 every player on a given day (seeded by the day key). Examples: "Blast 3 blue groups", "Score 1,500 in
 one game", "Get a ×3 combo in one move", "Finish today's Daily Challenge". Progress counts in Classic,
-Blast Rush and the Daily Challenge (not the tutorial); coins are paid the moment a mission completes,
+Blast Rush and the Daily Challenge (not the tutorial); XP is paid the moment a mission completes,
 with a "Mission complete!" toast. The MISSIONS button on the menu shows progress and a countdown to
 the next set. Code: `Models/DailyMission.swift`, `Services/MissionManager.swift`,
 `Views/DailyReward/DailyMissionsView.swift`.
@@ -270,7 +270,7 @@ Apple's own rating prompt (SwiftUI `requestReview`) is asked for **once ever**: 
 new best or a gold medal, or after the 6th game at the latest (`Services/ReviewPromptManager.swift`, unit-tested).
 Apple decides whether it really appears; the app is never told. Settings also has **Rate Stack & Blast**.
 
-No rewards for ratings: the App Store Review Guidelines forbid compensating players — coins included — for
+No rewards for ratings: the App Store Review Guidelines forbid compensating players — XP included — for
 ratings or reviews (3.2.2), and custom rating pop-ups (5.6.1).
 
 ---
@@ -381,17 +381,17 @@ piece, a glowing target and a hand hint; drops elsewhere are rejected:
 - **Chips:** BEST (Classic high score) and the daily streak
 - **Buttons (chunky 3D):** PLAY (green; a quick lesson first for brand-new players), DAILY CHALLENGE (blue,
   "NEW" until played, then "DAILY DONE"), BLAST RUSH (orange), MISSIONS (n/3) and HOW TO PLAY
-- **Top bar:** coin chip; round glass icons for leaderboards (when signed in to Game Center), achievements,
-  store, stats, settings
+- **Top bar:** level chip (opens the skins); round glass icons for leaderboards (explains how to sign in when
+  nobody is signed in to Game Center), achievements, skins, stats, settings
 - Offline: a banner says ads are unavailable; everything else works
 
 ### 8.3 Game View
 
 - SpriteKit scene hosted in SwiftUI via a transparent `SpriteView` (`.resizeFill`) over `CandyBackground`
 - **HUD, top row:** pause button · big centered score (above it: the best score to beat, "NEW BEST!" once
-  beaten, or "COMBO ×N" during a cascade) · coin chip
+  beaten, or "COMBO ×N" during a cascade)
 - **HUD, second row:** GOAL chip (current minimum group size), timer chip in timed modes (red and blinking
-  under 10 s), and the coin power-ups as chunky purple buttons with a count badge and price
+  under 10 s), and the three boosters (1 bomb, 1 shuffle, 1 undo per game) as chunky purple buttons with a count badge
 - GameView measures where the HUD ends and the scene lays the grid out below it (`setHUDBottom`)
 
 ### 8.4 Pause Menu
@@ -406,9 +406,9 @@ Card over a dimmed game, with chunky buttons:
 
 Gradient card over a dimmed game (scrolls on small screens if every button is shown):
 - "GAME OVER", the score in big outlined gold, a pulsing **NEW BEST!** ribbon or the best score to beat
-- Coins earned and the Daily Challenge medal
+- XP earned, progress to the next level and the Daily Challenge medal
 - Stat tiles: blasts, best combo, pieces placed
-- **USE BOMB** / **DOUBLE SCORE** (rewarded ads, Classic), **UNDO LAST MOVE** (coins, Classic)
+- **USE BOMB** / **DOUBLE SCORE** (rewarded ads, Classic), **UNDO LAST MOVE** (if the game's undo is unused, Classic)
 - **PLAY AGAIN** (green), **SHARE** and **MENU**
 - May show Apple's rating prompt (see "App Store Ratings")
 
@@ -555,7 +555,7 @@ Uses `UIImpactFeedbackGenerator` and `UINotificationFeedbackGenerator`. Checks h
 
 1. After onboarding: privacy consent where required (UMP), then Apple's tracking question, then ads preload.
 2. Failed loads retry with growing pauses; ads older than 55 minutes are replaced.
-3. **Rewarded** (continue, double coins, daily bonus): waits up to 6 seconds for an ad, then says that none is available.
+3. **Rewarded** (continue, double XP, daily bonus): waits up to 6 seconds for an ad, then says that none is available.
 4. **Interstitial**: only between games, see `Models/AdPacing.swift` (every second game or after 3 minutes, never within
    a minute of another full-screen ad, never after a player's first game).
 5. **Offline**: the game pauses, saves and shows an offline screen until the connection is back.

@@ -32,8 +32,8 @@ Debug builds always show Google's test ads.
 | Package | Contents |
 |---|---|
 | `model`, `engine` | Rules, no Android |
-| `data` | Settings, coins, missions, scores, saved games |
-| `services` | Ads and consent, sound, haptics, connection, reminders, rating |
+| `data` | Settings, XP and levels, skins, missions, scores, saved games |
+| `services` | Ads and consent, leaderboards, sound, haptics, connection, reminders, rating |
 | `game` | `GameViewModel`, and `BoardScene`, which draws the board |
 | `ui` | Screens |
 
@@ -53,7 +53,9 @@ Texts are in `res/values` and `res/values-pl`; the Polish wording follows the iO
    test track (see its first lines). Pictures: `ScreensTest` with `-Pscreenshots=DIR`, then
    `tools/store/frame_screenshots.py` and `tools/store/feature_graphic.py`.
 6. **Play Console:** Data safety, content rating, "contains ads", target audience, privacy policy, store texts.
-7. **Optional:** Firebase and Play Games are not connected. Implement `Analytics` and `Leaderboards`
-   (`services/Analytics.kt`) and set them in `AppContainer`; the leaderboard button then appears by itself.
+7. **Play Games:** the leaderboard IDs are in `res/values/games.xml`; release builds stop if one is missing. Sign-in
+   only works for builds whose certificate (Play's app signing key, and the upload or debug key for local builds) has a
+   credential in Play Console → Play Games Services → Configuration. Publish the Play Games project before the app.
+8. **Optional:** Firebase is not connected. Implement `Analytics` (`services/Analytics.kt`) and set it in `AppContainer`.
 
 `admob.properties`, `keystore.properties` and key files are ignored by git. Keep them that way.

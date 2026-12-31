@@ -33,15 +33,24 @@ The tests in `Tests/StackAndBlastCoreTests` are its specification. Both apps mus
   three times as long as casual players (median 181 and 61 pieces).
 - Outside the Daily every new tray has at least one piece that fits.
 
-## Coins
-Earned by playing, missions, achievements, streaks and the Daily. **They only buy block skins.**
+## XP and levels
+XP comes from playing, missions, achievements, streaks and the Daily. It is never spent, and levels never change a
+score: **they only unlock block skins.** Total XP for level L: 100·(L−1) + 25·(L−1)·(L−2) (L2 = 100, L5 = 700, L10 = 2700).
+
+Until 1.2 there were coins. Old coins become XP once: `max(balance, earned) + balance`, so unspent coins count twice.
+Skins bought with coins stay unlocked.
+
+## Leaderboards
+Game Center on iOS, Play Games on Android; the two do not share scores. Six boards each: Classic 8, 9, 10 and 12,
+Blast Rush and Daily Challenge. Scores made without a connection or sign-in are sent later. Personal bests from Android
+1.2.0 are not sent, because boosters were nearly unlimited then.
 
 ## Ads
 | Placement | Type | When |
 |---|---|---|
 | Continue | rewarded | Classic game over, once per game: place a 6×6 bomb and play on |
-| Double coins | rewarded | any game over with coins, once per game. Never changes the score |
-| Daily bonus | rewarded | menu, once a day, 50 coins |
+| Double XP | rewarded | any game over with XP, once per game. Never changes the score |
+| Daily bonus | rewarded | menu, once a day, 50 XP |
 | Between games | interstitial | leaving a finished game (play again, menu, quit, restart) |
 
 Interstitial pacing (`AdPacing`): never after a player's very first game; at least 60 s after any other
