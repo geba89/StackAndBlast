@@ -1,0 +1,98 @@
+{
+  "1-one-move": {
+    "seed": 1804,
+    "from": 12,
+    "moves": 8,
+    "length": 16,
+    "captions": [
+      {
+        "from": 0,
+        "to": 5,
+        "lines": [
+          "1 move.",
+          "6 explosions."
+        ]
+      }
+    ]
+  },
+  "2-wait-for-it": {
+    "seed": 2909,
+    "from": 15,
+    "moves": 8,
+    "length": 16,
+    "captions": [
+      {
+        "from": 0,
+        "to": 5,
+        "lines": [
+          "Wait for the",
+          "chain reaction..."
+        ]
+      }
+    ]
+  },
+  "3-no-timer": {
+    "seed": 2925,
+    "from": 19,
+    "moves": 8,
+    "length": 16,
+    "captions": [
+      {
+        "from": 0,
+        "to": 5,
+        "lines": [
+          "No timer. No rush.",
+          "Just one good move."
+        ]
+      }
+    ]
+  },
+  "4-one-bomb": {
+    "seed": 2220,
+    "from": 27,
+    "moves": 8,
+    "length": 16,
+    "captions": [
+      {
+        "from": 0,
+        "to": 5,
+        "lines": [
+          "1 bomb. 1 shuffle. 1 undo.",
+          "No refills."
+        ]
+      }
+    ]
+  },
+  "5-how-many": {
+    "seed": 988,
+    "from": 30,
+    "moves": 8,
+    "length": 16,
+    "captions": [
+      {
+        "from": 0,
+        "to": 5,
+        "lines": [
+          "How many blasts",
+          "from one block?"
+        ]
+      }
+    ]
+  },
+  "6-push": {
+    "seed": 2153,
+    "from": 36,
+    "moves": 8,
+    "length": 16,
+    "captions": [
+      {
+        "from": 0,
+        "to": 5,
+        "lines": [
+          "In this block puzzle,",
+          "blasts push the blocks"
+        ]
+      }
+    ]
+  }
+}
