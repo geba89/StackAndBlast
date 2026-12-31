@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Play Games Services: numbers from Play Console → Grow users → Play Games Services. Not secret. -->
 <resources>
-    <string name="games_project_id" translatable="false">0</string>
-    <string name="leaderboard_classic_8" translatable="false">TODO_8</string>
-    <string name="leaderboard_classic_9" translatable="false">TODO_9</string>
-    <string name="leaderboard_classic_10" translatable="false">TODO_10</string>
-    <string name="leaderboard_classic_12" translatable="false">TODO_12</string>
-    <string name="leaderboard_blast_rush" translatable="false">TODO_RUSH</string>
-    <string name="leaderboard_daily_challenge" translatable="false">TODO_DAILY</string>
+    <string name="games_project_id" translatable="false">839404430539</string>
+    <string name="leaderboard_classic_8" translatable="false">CgkIy8mcg7cYEAIQAQ</string>
+    <string name="leaderboard_classic_9" translatable="false">CgkIy8mcg7cYEAIQAA</string>
+    <string name="leaderboard_classic_10" translatable="false">CgkIy8mcg7cYEAIQAg</string>
+    <string name="leaderboard_classic_12" translatable="false">CgkIy8mcg7cYEAIQAw</string>
+    <string name="leaderboard_blast_rush" translatable="false">CgkIy8mcg7cYEAIQBA</string>
+    <string name="leaderboard_daily_challenge" translatable="false">CgkIy8mcg7cYEAIQBQ</string>
 </resources>

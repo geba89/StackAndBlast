@@ -134,7 +134,32 @@ val verifyReleaseAdIds = tasks.register<VerifyAdIds>("verifyReleaseAdIds") {
     source.set(admobFile.path)
     ids.set(listOf("admob.appId", "admob.rewardedId", "admob.interstitialId").associateWith(::admobId))
 }
-tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyReleaseAdIds) }
+
+/** Stops a release build whose leaderboards would silently lose every score: missing, invented or repeated IDs. */
+abstract class VerifyGameIds : DefaultTask() {
+    @get:InputFile abstract val file: RegularFileProperty
+
+    @TaskAction
+    fun verify() {
+        val ids = Regex("<string name=\"(games_project_id|leaderboard_\\w+)\"[^>]*>([^<]*)<")
+            .findAll(file.get().asFile.readText()).associate { it.groupValues[1] to it.groupValues[2] }
+        val problems = ids.mapNotNull { (name, value) ->
+            val valid = if (name == "games_project_id") Regex("\\d{9,}") else Regex("Cgk[\\w-]{10,}")
+            if (valid.matches(value)) null else "$name is not an ID from Play Console: \"$value\""
+        } + ids.values.groupBy { it }.filter { it.value.size > 1 }.keys.map { "$it is used more than once" }
+        if (ids.size != 7 || problems.isNotEmpty()) {
+            throw GradleException(
+                "games.xml needs the project ID and six leaderboards (found ${ids.size} of 7).\n" +
+                    problems.joinToString("\n") { "  - $it" }
+            )
+        }
+    }
+}
+
+val verifyReleaseGameIds = tasks.register<VerifyGameIds>("verifyReleaseGameIds") {
+    file.set(layout.projectDirectory.file("src/main/res/values/games.xml"))
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyReleaseAdIds, verifyReleaseGameIds) }
 
 dependencies {
     implementation(platform(libs.compose.bom))
