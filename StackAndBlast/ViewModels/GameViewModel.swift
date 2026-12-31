@@ -820,7 +820,7 @@ final class GameViewModel {
                 Piece(cells: PieceDefinitions.dominoV.cells, color: .blue),
                 Piece(cells: PieceDefinitions.lineH3.cells, color: .yellow),
                 Piece(cells: PieceDefinitions.dot.cells, color: .pink),
-            ], minGroupSize: nil, score: 460)
+            ], minGroupSize: nil, score: 460, inventory: .standard)
             syncScene()
             updateDanger()
             scene?.debugHoldFirstPiece(over: GridPosition(row: 4, col: 4))
