@@ -48,18 +48,31 @@ final class FlowTests: XCTestCase {
             }
             sleep(1)
         }
+        answerPrivacyQuestion()
     }
 
-    /// Whether something other than the game (an ad) covers the screen.
-    private func waitForAd(timeout: TimeInterval) -> Bool {
-        let end = Date() + timeout
-        while Date() < end {
-            if app.webViews.firstMatch.exists || app.staticTexts["Test Ad"].exists || app.staticTexts["Test mode"].exists {
-                return true
-            }
-            usleep(300_000)
+    /// Refuse Google's privacy question (Europe), which covers the menu on the first start.
+    /// Once answered, Google keeps an invisible copy (for "Privacy choices") in the tree, so its existence proves
+    /// nothing: the question is only being asked while the menu can't be tapped.
+    private func answerPrivacyQuestion() {
+        let refusal = app.webViews.buttons["Do not consent"].firstMatch
+        guard refusal.exists, !button("Settings").isHittable else { return }
+        snap("privacy-question")
+        refusal.tap()
+        // Apple's tracking question follows the answer
+        let tracking = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Ask App Not to Track"]
+        if tracking.waitForExistence(timeout: 10) {
+            snap("tracking-question")
+            tracking.tap()
         }
-        return false
+        // XCTest needs a moment to notice that the menu can be tapped again
+        for _ in 0..<15 where !button("Settings").isHittable { sleep(1) }
+    }
+
+    /// Whether an ad covers the screen. Google labels its test ads; web views alone could be the privacy form.
+    private func waitForAd(timeout: TimeInterval) -> Bool {
+        let label = NSPredicate(format: "label CONTAINS[c] 'test ad' OR label CONTAINS[c] 'test mode'")
+        return app.descendants(matching: .any).matching(label).firstMatch.waitForExistence(timeout: timeout)
     }
 
     func testAGameIsStillThereAfterClosingTheApp() {
@@ -131,6 +144,22 @@ final class FlowTests: XCTestCase {
         let hasAd = waitForAd(timeout: 10)
         snap("interstitial")
         XCTAssertTrue(hasAd, "an ad between games")
+    }
+
+    /// The level opens the skins; the leaderboards say how to sign in to Game Center.
+    func testLevelAndLeaderboards() {
+        launch()
+        settle()
+        button("Level ").tap()
+        XCTAssertTrue(app.staticTexts["Block Skins"].waitForExistence(timeout: 5))
+        snap("skins")
+        button("Done").tap()
+        XCTAssertTrue(button("Leaderboards").waitForExistence(timeout: 5))
+        button("Leaderboards").tap()
+        XCTAssertTrue(app.alerts["Leaderboards"].waitForExistence(timeout: 5))
+        snap("leaderboards-signed-out")
+        app.alerts["Leaderboards"].buttons["OK"].tap()
+        XCTAssertTrue(app.alerts["Leaderboards"].waitForNonExistence(timeout: 5))
     }
 
     func testOfflineScreen() {
