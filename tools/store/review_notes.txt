@@ -1,11 +1,11 @@
-Stack & Blast is a single-player puzzle game with no user accounts
-or social features. It is free and financed only by ads (AdMob).
+Stack & Blast is a single-player puzzle game with no accounts of its
+own and no chat. Game Center leaderboards are optional. It is free and financed only by ads (AdMob).
 
 ADS:
 - Full-screen ads appear only between games, never during play, at most
   about once every two games.
 - Rewarded ads are always the player's choice: "CONTINUE" (Classic, once
-  per game), "DOUBLE COINS" and "WATCH AD FOR 50 COINS" on the menu. If no
+  per game), "DOUBLE XP" and "WATCH AD FOR 50 XP" on the menu. If no
   ad is available, the app says so.
 
 INTERNET CONNECTION:
@@ -13,8 +13,12 @@ The game needs a connection, because ads are its only income. Offline, the
 game is paused and saved, and the app explains why.
 
 NO IN-APP PURCHASES:
-Nothing is sold since version 1.2. Players who bought something in an
+Nothing is sold any more. Players who bought something in an
 earlier version keep it; Restore Purchases is in Settings.
+
+LEVELS:
+Playing earns experience points (XP). Levels unlock block colors only and
+give no advantage. XP cannot be bought.
 
 RATINGS:
 The app uses Apple's standard rating prompt (requestReview) once, after
