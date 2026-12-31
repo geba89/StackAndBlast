@@ -69,23 +69,28 @@ def send(method: str, path: str, body: dict | bytes | None = None, kind: str = "
 
 
 def listings() -> dict[str, dict]:
-    """The page in every language: the App Store description, without the leaderboard that Android doesn't have."""
+    """The page in every language: the App Store description with Google's own short description."""
     apple = json.loads((HERE / "store/texts.json").read_text())
     play = json.loads((HERE / "store/play.json").read_text())
     pages = {}
     for locale, ours in LOCALES.items():
         text = apple.get(ours) or json.loads((HERE / f"translations/{ours}.json").read_text())["store"]
-        lines = text["description"].split("\n")
-        # The daily challenge is the first paragraph that starts with its 60 seconds (Japanese: "limit: 60 …")
-        daily = next(i for i, line in enumerate(lines) if "60" in line)
-        lines[daily] = play[ours]["dailyChallenge"]
         page = {"language": locale, "title": apple["en-US"]["name"], "shortDescription": play[ours]["shortDescription"],
-                "fullDescription": "\n".join(lines)}
+                "fullDescription": text["description"]}
         for field, limit in {"title": 30, "shortDescription": 80, "fullDescription": 4000}.items():
             if len(page[field]) > limit:
                 sys.exit(f"{locale}: {field} has {len(page[field])} characters, the limit is {limit}")
         pages[locale] = page
     return pages
+
+
+def release_notes() -> list[dict[str, str]]:
+    """What's new, separate from the App Store's: the two stores don't always come from the same version."""
+    play = json.loads((HERE / "store/play.json").read_text())
+    notes = [{"language": locale, "text": play[ours]["whatsNew"]} for locale, ours in LOCALES.items()]
+    if long := [n["language"] for n in notes if len(n["text"]) > 500]:
+        sys.exit(f"what's new is longer than Google's 500 characters: {long}")
+    return notes
 
 
 def texts(edit: str) -> None:
@@ -124,7 +129,8 @@ def bundle(edit: str, file: Path) -> None:
 
 def production(edit: str, code: str) -> None:
     """Draft for the public from a bundle that is already uploaded."""
-    send("PUT", f"{edit}/tracks/production", {"track": "production", "releases": [{"versionCodes": [code], "status": "draft"}]})
+    release = {"versionCodes": [code], "status": "draft", "releaseNotes": release_notes()}
+    send("PUT", f"{edit}/tracks/production", {"track": "production", "releases": [release]})
     print("version", code, "is a draft on the production track")
 
 

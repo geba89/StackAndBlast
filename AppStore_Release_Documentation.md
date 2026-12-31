@@ -91,13 +91,17 @@ YOUR BOARD, YOUR RULES
 
 Pick your grid size: 8x8 for intense, tight play or 12x12 for sprawling strategic setups. 9x9 and 10x10 sit in between. Blast thresholds scale automatically.
 
-EARN YOUR BOOSTERS
+THE SAME START FOR EVERYONE
 
-Every blast charges your next free booster: a bomb, a new set of pieces or an undo. Chain reactions charge twice as fast. Nothing is for sale, so a high score is always earned.
+Every Classic and Blast Rush game starts with one bomb, one shuffle and one undo. They never refill and nothing is for sale, so every high score is earned.
+
+CLIMB THE LEADERBOARDS
+
+Six leaderboards: one for each board size, one for Blast Rush and one for the Daily Challenge. See how you compare with your friends and the world.
 
 UNLOCK 19 BLOCK SKINS
 
-Win new looks by playing, or buy them with the coins you earn. Coins can't be bought.
+Playing, missions and achievements earn XP. Level up and reach milestones to unlock new looks. Skins never change your score.
 
 BUILT FOR COMFORT
 
@@ -151,12 +155,14 @@ New puzzle game with a twist: blasts push blocks outward, triggering chain react
 
 ## 4. What's New
 
-### Version 1.2 — Fair Play
+### Version 1.3 — Fair Play (1.2 was never released on iOS)
 
 ```
 The fairest Stack & Blast yet!
 
-- Boosters are now free: blasts charge bombs, shuffles and undos. Nothing is for sale any more
+- Boosters are free and the same for everyone: one bomb, one shuffle and one undo per game. Nothing is for sale any more
+- Leaderboards for every board size, Blast Rush and the Daily Challenge
+- Coins are gone: earn XP, level up and unlock block skins
 - Chain reactions happen far more often, and you can see them coming: arrows show where blocks will be pushed
 - No more unfair endings: you always get pieces you can place when there is room for them
 - Close the app any time and continue your game later
