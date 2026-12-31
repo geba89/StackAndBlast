@@ -282,8 +282,7 @@ private struct TimerChip: View {
     }
 }
 
-/// A booster button with a badge for how many the player has. The one the charge meter is
-/// filling up for shows the progress below it.
+/// A booster button with a badge for how many the player has left in this game.
 private struct BoosterButton: View {
     let booster: BoosterType
     let inventory: PowerUpInventory
@@ -293,7 +292,6 @@ private struct BoosterButton: View {
     let action: () -> Void
 
     private var count: Int { inventory.count(of: booster) }
-    private var isNext: Bool { inventory.nextReward == booster }
 
     var body: some View {
         VStack(spacing: 4) {
@@ -312,16 +310,6 @@ private struct BoosterButton: View {
                     .background(Circle().fill(count > 0 ? Color(hex: 0x1FBF6B) : Color(hex: 0x6B6796)))
                     .offset(x: 6, y: -6)
             }
-
-            HStack(spacing: 2) {
-                ForEach(0..<GameConstants.chargePerPowerUp, id: \.self) { step in
-                    Capsule()
-                        .fill(step < inventory.charge ? Color.candyGold : .white.opacity(0.2))
-                        .frame(width: 9, height: 4)
-                }
-            }
-            .opacity(isNext ? 1 : 0)
-            .animation(.spring(duration: 0.3), value: inventory.charge)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(booster.name), \(count) left")

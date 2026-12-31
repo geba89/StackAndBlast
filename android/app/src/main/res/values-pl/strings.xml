@@ -57,20 +57,16 @@
 
     <!-- Boosters and power-ups -->
     <string name="boosters">DOPALACZE</string>
-    <string name="boosters_note">Każdy wybuch ładuje kolejny darmowy dopalacz. Reakcje łańcuchowe ładują dwa razy szybciej!</string>
+    <string name="boosters_note">Klasyczny i Blast Rush zaczynasz z jednym każdego rodzaju. Więcej nie będzie, więc wybierz dobry moment!</string>
     <string name="bomb">Bomba</string>
     <string name="bomb_hint">Czyści obszar 6×6</string>
-    <string name="bomb_earned">ZDOBYTA BOMBA!</string>
     <string name="bomb_place">Dotknij planszy, aby zrzucić bombę</string>
     <string name="bomb_place_cancel">Dotknij planszy, aby zrzucić bombę · dotknij 🔥, aby anulować</string>
     <string name="shuffle">Tasowanie</string>
     <string name="shuffle_hint">Wymienia elementy na nowe</string>
-    <string name="shuffle_earned">ZDOBYTE TASOWANIE!</string>
     <string name="undo">Cofnij</string>
     <string name="undo_hint">Cofa ostatni ruch</string>
-    <string name="undo_earned">ZDOBYTE COFNIĘCIE!</string>
     <string name="booster_spoken">%1$s, pozostało: %2$d. %3$s.</string>
-    <string name="charge_spoken">Ładowanie kolejnego: %1$d z %2$d.</string>
     <string name="power_ups">MOCE SPECJALNE</string>
     <string name="power_ups_note">Moce specjalne pojawiają się co kilka rund wśród elementów. Połóż je na planszy, aby zadziałały!</string>
     <string name="color_bomb">Bomba koloru</string>
@@ -116,7 +112,7 @@
     <string name="lesson_power_ups_do">Złote elementy to moce specjalne. Upuść ★ bombę koloru na świecące pole.</string>
     <string name="lesson_power_ups_done">★ usunęła wszystkie różowe klocki, czyli najczęstszy kolor! Wypatruj też → wybuchu rzędu i ↓ wybuchu kolumny.</string>
     <string name="lesson_ready">WSZYSTKO JASNE!</string>
-    <string name="lesson_ready_text">CEL na górze pokazuje, ile połączonych klocków potrzeba do wybuchu: na start %1$d, potem coraz więcej. Każdy wybuch ładuje darmowy dopalacz. Gra kończy się, gdy żaden element się nie mieści. Powodzenia!</string>
+    <string name="lesson_ready_text">CEL na górze pokazuje, ile połączonych klocków potrzeba do wybuchu: na start %1$d, potem coraz więcej. Na całą grę masz jedną bombę, jedno tasowanie i jedno cofnięcie. Gra kończy się, gdy żaden element się nie mieści. Powodzenia!</string>
     <string name="lets_play">GRAMY!</string>
 
     <!-- Onboarding -->

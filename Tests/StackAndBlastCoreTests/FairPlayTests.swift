@@ -1,7 +1,7 @@
 import XCTest
 @testable import StackAndBlastCore
 
-/// Earned boosters, fair trays, deterministic Daily, chains, and save/resume.
+/// The starting kit of boosters, fair trays, deterministic Daily, chains, and save/resume.
 final class FairPlayTests: XCTestCase {
 
     private let engine = GameEngine()
@@ -20,29 +20,30 @@ final class FairPlayTests: XCTestCase {
         Piece(cells: template.cells, color: color)
     }
 
-    /// An inventory holding one bomb (bomb is the first booster the meter gives).
-    private var withBomb: PowerUpInventory {
-        var inventory = PowerUpInventory.standard
-        _ = inventory.addCharge(GameConstants.chargePerPowerUp)
-        return inventory
-    }
-
     // MARK: - Boosters
 
-    func testChargeMeterGivesBoostersInTurn() {
-        var inventory = PowerUpInventory.standard
-        XCTAssertEqual(inventory.addCharge(GameConstants.chargePerPowerUp - 1), [])
-        XCTAssertEqual(inventory.addCharge(1), [.bomb])
-        XCTAssertEqual(inventory.charge, 0)
-        XCTAssertEqual(inventory.addCharge(GameConstants.chargePerPowerUp * 2), [.shuffle, .undo])
+    func testEveryGameStartsWithOneOfEachBooster() {
+        engine.startNewGame()
+        for type in BoosterType.allCases { XCTAssertEqual(engine.inventory.count(of: type), 1) }
     }
 
-    func testFullBoosterIsSkippedAndNothingExceedsTheCap() {
-        var inventory = PowerUpInventory.standard
-        for _ in 0..<50 { _ = inventory.addCharge(GameConstants.chargePerPowerUp) }
-        for type in BoosterType.allCases {
-            XCTAssertEqual(inventory.count(of: type), GameConstants.maxHeldPowerUps)
+    /// Boosters used to be earned by blasting, and good players never ran out of them.
+    func testNothingRefillsTheKit() {
+        engine.startNewGame()
+        XCTAssertTrue(engine.shuffleTray())
+        while engine.state == .playing, engine.piecesPlaced < 200 { // blasts happen along the way
+            guard let move = engine.tray.lazy.compactMap({ piece in
+                (0..<81).map { GridPosition(row: $0 / 9, col: $0 % 9) }
+                    .filter { self.engine.canPlace(piece, at: $0) }
+                    .max { self.engine.projectedGroup(for: piece, at: $0).count < self.engine.projectedGroup(for: piece, at: $1).count }
+                    .map { (piece, $0) }
+            }).first else { break }
+            engine.placePiece(move.0, at: move.1)
         }
+        XCTAssertEqual(engine.inventory.count(of: .shuffle), 0)
+        XCTAssertEqual(engine.inventory.count(of: .bomb), 1)
+        XCTAssertEqual(engine.inventory.count(of: .undo), 1)
+        XCTAssertFalse(engine.shuffleTray())
     }
 
     func testDailyChallengeHasNoBoosters() {
@@ -53,19 +54,20 @@ final class FairPlayTests: XCTestCase {
     }
 
     func testBombOnAnEmptyAreaIsNotUsedUp() {
-        load([". . .", ". . .", ". . ."], tray: [piece(PieceDefinitions.dot, .blue)], inventory: withBomb)
+        load([". . .", ". . .", ". . ."], tray: [piece(PieceDefinitions.dot, .blue)], inventory: .standard)
         XCTAssertFalse(engine.useEarnedBomb(at: GridPosition(row: 1, col: 1)).success)
         XCTAssertEqual(engine.inventory.count(of: .bomb), 1)
     }
 
-    func testUndoTakesBackTheChargeOfTheUndoneMove() {
+    func testUndoTakesBackABlastAndIsUsedUp() {
         load([". . . . .", ". . . . .", ". B B B .", ". . . . .", ". . . . ."],
              tray: [piece(PieceDefinitions.dominoV, .blue)], inventory: .standard)
         engine.placePiece(engine.tray[0], at: GridPosition(row: 3, col: 2))
-        XCTAssertEqual(engine.inventory.charge, 1)
+        XCTAssertEqual(engine.totalBlasts, 1)
         XCTAssertTrue(engine.undoLastMove())
-        XCTAssertEqual(engine.inventory.charge, 0, "blast + undo can't farm boosters")
+        XCTAssertEqual(engine.totalBlasts, 0)
         XCTAssertEqual(engine.inventory.count(of: .undo), 0)
+        XCTAssertEqual(engine.inventory.count(of: .bomb), 1)
     }
 
     // MARK: - Never stuck

@@ -231,13 +231,11 @@ val BoosterType.label: Int
         BoosterType.UNDO -> R.string.undo
     }
 
-/** A booster with how many are left. The one the meter is filling up for shows the progress below it. */
+/** A booster with how many are left in this game. */
 @Composable
 private fun BoosterButton(booster: BoosterType, inventory: BoosterInventory, enabled: Boolean, active: Boolean, onClick: () -> Unit) {
     val count = inventory.count(booster)
-    val isNext = inventory.nextReward == booster
-    val charge = if (isNext) stringResource(R.string.charge_spoken, inventory.charge, GameConstants.CHARGE_PER_BOOSTER) else ""
-    val spoken = stringResource(R.string.booster_spoken, stringResource(booster.label), count, stringResource(booster.hint)) + " " + charge
+    val spoken = stringResource(R.string.booster_spoken, stringResource(booster.label), count, stringResource(booster.hint))
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Box {
             ChunkyButton(
@@ -251,11 +249,6 @@ private fun BoosterButton(booster: BoosterType, inventory: BoosterInventory, ena
                     .background(if (count > 0) Color(0xFF1FBF6B) else Color(0xFF6B6796), CircleShape),
                 Alignment.Center,
             ) { GameText("$count", 12.sp, Modifier.clearAndSetSemantics { }, maxLines = 1) }
-        }
-        Row(Modifier.alpha(if (isNext) 1f else 0f), Arrangement.spacedBy(2.dp)) {
-            repeat(GameConstants.CHARGE_PER_BOOSTER) { step ->
-                Box(Modifier.size(9.dp, 4.dp).background(if (step < inventory.charge) Gold else Color.White.copy(alpha = 0.22f), CircleShape))
-            }
         }
     }
 }

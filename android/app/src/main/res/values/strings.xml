@@ -57,20 +57,16 @@
 
     <!-- Boosters and power-ups -->
     <string name="boosters">BOOSTERS</string>
-    <string name="boosters_note">Every blast charges your next free booster. Chain reactions charge twice as fast!</string>
+    <string name="boosters_note">Classic and Blast Rush start with one of each. There are no more, so choose your moment!</string>
     <string name="bomb">Bomb</string>
     <string name="bomb_hint">Clears a 6×6 area</string>
-    <string name="bomb_earned">BOMB EARNED!</string>
     <string name="bomb_place">Tap the grid to drop your bomb</string>
     <string name="bomb_place_cancel">Tap the grid to drop your bomb · tap 🔥 again to cancel</string>
     <string name="shuffle">Shuffle</string>
     <string name="shuffle_hint">Swaps your pieces for new ones</string>
-    <string name="shuffle_earned">SHUFFLE EARNED!</string>
     <string name="undo">Undo</string>
     <string name="undo_hint">Takes back your last move</string>
-    <string name="undo_earned">UNDO EARNED!</string>
     <string name="booster_spoken">%1$s, %2$d left. %3$s.</string>
-    <string name="charge_spoken">Charge for the next one: %1$d of %2$d.</string>
     <string name="power_ups">POWER-UPS</string>
     <string name="power_ups_note">Power-ups appear in your piece tray every few rounds. Place them on the grid to trigger their effect!</string>
     <string name="color_bomb">Color Bomb</string>
@@ -116,7 +112,7 @@
     <string name="lesson_power_ups_do">Golden pieces in your tray are power-ups. Drop the ★ Color Bomb on the glowing cell.</string>
     <string name="lesson_power_ups_done">The ★ cleared every pink block — the most common color! Also watch for → Row Blast and ↓ Column Blast.</string>
     <string name="lesson_ready">YOU’RE READY!</string>
-    <string name="lesson_ready_text">The GOAL at the top shows how many connected blocks a blast needs: %1$d to start, rising as you score. Every blast charges a free booster. The game ends when no piece fits. Good luck!</string>
+    <string name="lesson_ready_text">The GOAL at the top shows how many connected blocks a blast needs: %1$d to start, rising as you score. You get one bomb, one shuffle and one undo per game. The game ends when no piece fits. Good luck!</string>
     <string name="lets_play">LET’S PLAY!</string>
 
     <!-- Onboarding -->

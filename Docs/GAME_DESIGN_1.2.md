@@ -26,10 +26,11 @@ The tests in `Tests/StackAndBlastCoreTests` are its specification. Both apps mus
 - **Chains:** after a blast, a group of **6 or more** containing a block that was just pushed blasts too.
 - While dragging, the preview shows the blast, where neighbours will be pushed, and the chain length.
 
-## Boosters (free, earned)
-- A game starts with 1 Shuffle and 1 Undo.
-- Each blast adds 1 charge, each chain blast 2. Every 4 charge gives the next booster: Bomb → Shuffle → Undo → …
-- At most 3 of each. A full one is skipped. Undo also takes back charge earned by the undone move.
+## Boosters (free, the same for everyone)
+- Classic and Blast Rush start with 1 Bomb, 1 Shuffle and 1 Undo. **Nothing refills them.**
+- Until 1.2.0 on Android they were earned by blasting (chains counted double). In simulated games an expert then
+  never lost in 16 of 40 games (stopped at 1000 pieces). With the fixed kit that is 0 of 60, and experts still last
+  three times as long as casual players (median 181 and 61 pieces).
 - Outside the Daily every new tray has at least one piece that fits.
 
 ## Coins

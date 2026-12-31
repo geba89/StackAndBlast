@@ -19,26 +19,30 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Earned boosters, fair trays, same Daily for everyone, chains, save and resume. */
+/** The starting kit of boosters, fair trays, same Daily for everyone, chains, save and resume. */
 class FairPlayTest {
     private val engine = GameEngine()
 
-    /** Bomb is the first booster the meter gives. */
-    private val withBomb = BoosterInventory.standard.addCharge(GameConstants.CHARGE_PER_BOOSTER).first
-
-    @Test fun chargeMeterGivesBoostersInTurn() {
-        val (almost, none) = BoosterInventory.standard.addCharge(GameConstants.CHARGE_PER_BOOSTER - 1)
-        assertTrue(none.isEmpty())
-        val (one, earned) = almost.addCharge(1)
-        assertEquals(listOf(BoosterType.BOMB), earned)
-        assertEquals(0, one.charge)
-        assertEquals(listOf(BoosterType.SHUFFLE, BoosterType.UNDO), one.addCharge(GameConstants.CHARGE_PER_BOOSTER * 2).second)
+    @Test fun everyGameStartsWithOneOfEachBooster() {
+        engine.startNewGame(9)
+        for (type in BoosterType.entries) assertEquals(1, engine.inventory.count(type))
     }
 
-    @Test fun nothingExceedsTheCap() {
-        var inventory = BoosterInventory.standard
-        repeat(50) { inventory = inventory.addCharge(GameConstants.CHARGE_PER_BOOSTER).first }
-        for (type in BoosterType.entries) assertEquals(GameConstants.MAX_HELD_BOOSTERS, inventory.count(type))
+    /** Boosters used to be earned by blasting, and good players never ran out of them. */
+    @Test fun nothingRefillsTheKit() {
+        engine.startNewGame(9)
+        assertTrue(engine.shuffleTray())
+        while (engine.state == GameState.PLAYING && engine.piecesPlaced < 200) { // blasts happen along the way
+            val (piece, spot) = engine.tray.firstNotNullOfOrNull { piece ->
+                (0 until 81).map { at(it / 9, it % 9) }.filter { engine.canPlace(piece, it) }
+                    .maxByOrNull { engine.projectedGroup(piece, it).size }?.let { piece to it }
+            } ?: break
+            engine.placePiece(piece, spot)
+        }
+        assertEquals(0, engine.inventory.count(BoosterType.SHUFFLE))
+        assertEquals(1, engine.inventory.count(BoosterType.BOMB))
+        assertEquals(1, engine.inventory.count(BoosterType.UNDO))
+        assertFalse(engine.shuffleTray())
     }
 
     @Test fun dailyChallengeHasNoBoosters() {
@@ -49,19 +53,20 @@ class FairPlayTest {
     }
 
     @Test fun bombOnAnEmptyAreaIsNotUsedUp() {
-        engine.load(". . .", ". . .", ". . .", tray = listOf(piece(PieceDefinitions.dot, BLUE)), inventory = withBomb)
+        engine.load(". . .", ". . .", ". . .", tray = listOf(piece(PieceDefinitions.dot, BLUE)), inventory = BoosterInventory.standard)
         assertFalse(engine.useEarnedBomb(at(1, 1)).success)
         assertEquals(1, engine.inventory.count(BoosterType.BOMB))
     }
 
-    @Test fun undoTakesBackTheChargeOfTheUndoneMove() {
+    @Test fun undoTakesBackABlastAndIsUsedUp() {
         engine.load(". . . . .", ". . . . .", ". B B B .", ". . . . .", ". . . . .",
             tray = listOf(piece(PieceDefinitions.dominoV, BLUE)), inventory = BoosterInventory.standard)
         engine.placePiece(engine.tray[0], at(3, 2))
-        assertEquals(1, engine.inventory.charge)
+        assertEquals(1, engine.totalBlasts)
         assertTrue(engine.undoLastMove())
-        assertEquals(0, engine.inventory.charge)
+        assertEquals(0, engine.totalBlasts)
         assertEquals(0, engine.inventory.count(BoosterType.UNDO))
+        assertEquals(1, engine.inventory.count(BoosterType.BOMB))
     }
 
     @Test fun shuffleNeverLeavesThePlayerStuck() = repeat(200) {

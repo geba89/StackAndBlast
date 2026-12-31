@@ -106,13 +106,13 @@ struct SettingsView: View {
                     }
                     .padding(.horizontal)
 
-                    // Boosters: how to earn them
+                    // Boosters: the kit every game starts with
                     VStack(alignment: .leading, spacing: 12) {
                         Text("BOOSTERS")
                             .font(.system(.caption, design: .rounded))
                             .fontWeight(.bold)
                             .foregroundStyle(Color.candyMuted)
-                        Text("Every blast charges your next free booster. Chain reactions charge twice as fast!")
+                        Text("Classic and Blast Rush start with one of each. There are no more, so choose your moment!")
                             .font(.system(.caption2, design: .rounded))
                             .foregroundStyle(Color.candyMuted)
                         ForEach(BoosterType.allCases, id: \.self) { booster in

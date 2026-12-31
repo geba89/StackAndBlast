@@ -18,14 +18,6 @@ extension BoosterType {
         }
     }
 
-    var earnedTitle: String {
-        switch self {
-        case .bomb: return String(localized: "BOMB EARNED!")
-        case .shuffle: return String(localized: "SHUFFLE EARNED!")
-        case .undo: return String(localized: "UNDO EARNED!")
-        }
-    }
-
     /// One line on what it does.
     var hint: String {
         switch self {

@@ -56,7 +56,7 @@ data class GameUi(
     val canUndo: Boolean = false,
     /** Choosing where the bomb of a continue goes. */
     val isContinuing: Boolean = false,
-    /** Choosing where an earned bomb goes. */
+    /** Choosing where the bomb goes. */
     val isTargeting: Boolean = false,
     val coinsEarned: Int = 0,
     val hasDoubledCoins: Boolean = false,
@@ -406,16 +406,11 @@ class GameViewModel(private val app: AppContainer) : ViewModel(), BoardInput, Bl
         missions.record(MissionEvent.Score(engine.score))
     }
 
-    /** Tell the player about a new booster, a new best and a higher goal, one after the other. */
+    /** Tell the player about a new best and a higher goal, one after the other. */
     private fun announce(result: PlacementResult, goalBefore: Int) {
         val text = scene.resources
         val locale = text.configuration.locales[0]
         var delay = 0.0
-        result.earnedBoosters.firstOrNull()?.let { booster ->
-            scene.showBanner(text.getString(booster.earnedTitle), text.getString(booster.hint), 0xFF8CF0C0.toInt(), delay)
-            app.haptics.success()
-            delay += 1.2
-        }
         if (!hasCelebratedBest && bestBefore > 0 && engine.score > bestBefore) {
             hasCelebratedBest = true
             scene.showBanner(text.getString(R.string.new_best), text.getString(R.string.previous_best, bestBefore.grouped(locale)), 0xFFFFC733.toInt(), delay)
@@ -640,14 +635,6 @@ class GameViewModel(private val app: AppContainer) : ViewModel(), BoardInput, Bl
 
     // endregion
 }
-
-/** Banner title when the meter gives this booster. */
-val BoosterType.earnedTitle: Int
-    get() = when (this) {
-        BoosterType.BOMB -> R.string.bomb_earned
-        BoosterType.SHUFFLE -> R.string.shuffle_earned
-        BoosterType.UNDO -> R.string.undo_earned
-    }
 
 /** One line on what this booster does. */
 val BoosterType.hint: Int

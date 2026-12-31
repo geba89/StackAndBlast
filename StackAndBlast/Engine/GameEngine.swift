@@ -11,8 +11,6 @@ struct PlacementResult {
     let preBlastGrid: [[Block?]]?
     /// Whether the game ended after this placement.
     let gameOver: Bool
-    /// Boosters this move earned (the charge meter filled up).
-    var earnedBoosters: [BoosterType] = []
 
     /// Convenience for failed placements.
     static let failed = PlacementResult(success: false, blastEvents: [], preBlastGrid: nil, gameOver: false)
@@ -61,7 +59,7 @@ final class GameEngine {
     /// Whether the bomb continue has been used this game (max 1 per game).
     private(set) var hasContinued: Bool = false
 
-    /// The player's free boosters (bomb, shuffle, undo) and the meter that earns more.
+    /// The player's free boosters (bomb, shuffle, undo) that are left.
     private(set) var inventory = PowerUpInventory.disabled
 
     /// Whether this is a hand-made scenario (tutorial lesson): when the tray is used
@@ -190,15 +188,13 @@ final class GameEngine {
             maxCombo = max(maxCombo, blastEvents.count)
         }
 
-        let earned = inventory.addCharge(Self.charge(for: blastEvents))
         let isGameOver = finishTurn()
 
         return PlacementResult(
             success: true,
             blastEvents: blastEvents,
             preBlastGrid: blastEvents.isEmpty ? nil : preBlastGrid,
-            gameOver: isGameOver,
-            earnedBoosters: earned
+            gameOver: isGameOver
         )
     }
 
@@ -294,8 +290,7 @@ final class GameEngine {
     @discardableResult
     func undoLastMove() -> Bool {
         guard canUndo, let snapshot = undoSnapshot else { return false }
-        // Charge earned by the undone move goes too (or blasting and undoing over and over
-        // would farm boosters), and the undo itself is used up
+        // Everything goes back except the undo itself, which is used up
         inventory = snapshot.inventory
         _ = inventory.use(.undo)
         grid = snapshot.grid
@@ -315,7 +310,7 @@ final class GameEngine {
                                 inventory: inventory)
     }
 
-    /// Use an earned bomb to clear a 6×6 area during play. A bomb on an empty area does
+    /// Use the kit's bomb to clear a 6×6 area during play. A bomb on an empty area does
     /// nothing and isn't used up.
     func useEarnedBomb(at center: GridPosition) -> BombResult {
         guard state == .playing, inventory.count(of: .bomb) > 0 else {
@@ -538,11 +533,6 @@ final class GameEngine {
         return simulateBlasts(on: &board, minGroupSize: currentMinGroupSize)
     }
 
-    /// Booster charge a move earns: 1 per blast, 2 per chain-reaction blast.
-    private static func charge(for events: [BlastEvent]) -> Int {
-        events.filter { $0.powerUpSource == nil }.reduce(0) { $0 + ($1.cascadeLevel > 0 ? 2 : 1) }
-    }
-
     /// Fill the tray. Outside the Daily Challenge at least one piece always fits.
     private func dealTray() {
         tray = isDaily
@@ -676,15 +666,13 @@ final class GameEngine {
         }
         allEvents.append(contentsOf: cascadeEvents)
 
-        let earned = inventory.addCharge(Self.charge(for: cascadeEvents))
         let isGameOver = finishTurn()
 
         return PlacementResult(
             success: true,
             blastEvents: allEvents,
             preBlastGrid: allEvents.isEmpty ? nil : preBlastGrid,
-            gameOver: isGameOver,
-            earnedBoosters: earned
+            gameOver: isGameOver
         )
     }
 }

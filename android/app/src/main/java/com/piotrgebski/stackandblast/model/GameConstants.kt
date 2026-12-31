@@ -60,7 +60,4 @@ object GameConstants {
 
     /** Warn the player when the tray fits in this many ways or fewer. */
     const val DANGER_PLACEMENT_THRESHOLD = 6
-
-    const val CHARGE_PER_BOOSTER = 4
-    const val MAX_HELD_BOOSTERS = 3
 }

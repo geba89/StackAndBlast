@@ -1466,64 +1466,6 @@
         }
       }
     },
-    "BOMB EARNED!" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ZDOBYTA BOMBA!"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¡BOMBA LISTA!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BOMBA PRONTA!"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+1 BOMBE!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+1 BOMBE !"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+1 BOMBA!"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ボム獲得！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "폭탄 획득!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "获得炸弹！"
-          }
-        }
-      }
-    },
     "BOOSTERS" : {
       "localizations" : {
         "pl" : {
@@ -3276,6 +3218,64 @@
         }
       }
     },
+    "Classic and Blast Rush start with one of each. There are no more, so choose your moment!" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasyczny i Blast Rush zaczynasz z jednym każdego rodzaju. Więcej nie będzie, więc wybierz dobry moment!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clásico y Blast Rush empiezan con una de cada. No hay más, ¡así que elige bien el momento!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clássico e Blast Rush começam com um de cada. Não há mais, então escolha bem a hora!"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klassik und Blast Rush starten mit je einem. Mehr gibt es nicht, also wähle den richtigen Moment!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classique et Blast Rush commencent avec un booster de chaque. Il n’y en a pas d’autres, alors choisis bien ton moment !"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classica e Blast Rush iniziano con un booster per tipo. Non ce ne sono altri, quindi scegli bene il momento!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クラシックとBlast Rushは、各1個を持ってスタート。追加はないので、使いどころを見極めよう！"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클래식과 Blast Rush는 부스터를 하나씩 가지고 시작해요. 더 받을 수 없으니 신중하게 사용하세요!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "经典模式和 Blast Rush 开局时每种道具各有一个，用完就没有了，请把握时机！"
+          }
+        }
+      }
+    },
     "Classic · endless" : {
       "localizations" : {
         "pl" : {
@@ -5015,64 +5015,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "余烬"
-          }
-        }
-      }
-    },
-    "Every blast charges your next free booster. Chain reactions charge twice as fast!" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Każdy wybuch ładuje kolejny darmowy dopalacz. Reakcje łańcuchowe ładują dwa razy szybciej!"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada explosión carga tu próxima ayuda gratis. ¡Las reacciones en cadena cargan el doble de rápido!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada explosão carrega seu próximo reforço grátis. Reações em cadeia carregam duas vezes mais rápido!"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jeder Blast lädt deinen nächsten Gratis-Booster auf. Kettenreaktionen laden doppelt so schnell!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chaque explosion charge ton prochain booster gratuit. Les réactions en chaîne le chargent deux fois plus vite !"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ogni blast carica il tuo prossimo booster gratuito. Le reazioni a catena lo caricano al doppio della velocità!"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ブラストするたびに、次の無料ブースターがたまります。連鎖なら2倍の速さ！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "터뜨릴 때마다 다음 무료 부스터가 충전돼요. 연쇄 폭발은 두 배 빠르게 충전돼요!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每次爆破都会为下一个免费道具充能，连锁反应充能速度翻倍！"
           }
         }
       }
@@ -10074,64 +10016,6 @@
         }
       }
     },
-    "SHUFFLE EARNED!" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ZDOBYTE TASOWANIE!"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¡CAMBIO LISTO!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TROCA PRONTA!"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+1 MISCHEN!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+1 MÉLANGE !"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+1 MESCOLA!"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "シャッフル獲得！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "셔플 획득!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "获得刷新！"
-          }
-        }
-      }
-    },
     "STACK " : {
       "shouldTranslate" : false
     },
@@ -11478,60 +11362,60 @@
         }
       }
     },
-    "The GOAL at the top shows how many connected blocks a blast needs: %lld to start, rising as you score. Every blast charges a free booster. The game ends when no piece fits. Good luck!" : {
+    "The GOAL at the top shows how many connected blocks a blast needs: %lld to start, rising as you score. You get one bomb, one shuffle and one undo per game. The game ends when no piece fits. Good luck!" : {
       "localizations" : {
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CEL na górze pokazuje, ile połączonych klocków potrzeba do wybuchu: na start %lld, potem coraz więcej. Każdy wybuch ładuje darmowy dopalacz. Gra kończy się, gdy żaden element się nie mieści. Powodzenia!"
+            "value" : "CEL na górze pokazuje, ile połączonych klocków potrzeba do wybuchu: na start %lld, potem coraz więcej. Na całą grę masz jedną bombę, jedno tasowanie i jedno cofnięcie. Gra kończy się, gdy żaden element się nie mieści. Powodzenia!"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La META de arriba indica cuántos bloques conectados necesita una explosión: empieza en %lld y sube con tus puntos. Cada explosión carga una ayuda gratis. La partida termina cuando no cabe ninguna pieza. ¡Suerte!"
+            "value" : "La META de arriba indica cuántos bloques conectados necesita una explosión: empieza en %lld y sube con tus puntos. Tienes una bomba, un cambio y un deshacer por partida. La partida termina cuando no cabe ninguna pieza. ¡Suerte!"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A META no topo mostra quantos blocos conectados uma explosão exige: começa em %lld e sobe com seus pontos. Cada explosão carrega um reforço grátis. A partida acaba quando nenhuma peça cabe. Boa sorte!"
+            "value" : "A META no topo mostra quantos blocos conectados uma explosão exige: começa em %lld e sobe com seus pontos. Você tem uma bomba, uma troca e um desfazer por partida. A partida acaba quando nenhuma peça cabe. Boa sorte!"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das ZIEL oben zeigt, wie viele verbundene Blöcke ein Blast braucht: am Anfang %lld, mit deinen Punkten werden es mehr. Jeder Blast lädt einen Gratis-Booster auf. Passt kein Teil mehr, ist das Spiel vorbei. Viel Glück!"
+            "value" : "Das ZIEL oben zeigt, wie viele verbundene Blöcke ein Blast braucht: am Anfang %lld, mit deinen Punkten werden es mehr. Pro Spiel hast du eine Bombe, einmal Mischen und einmal Zug zurück. Passt kein Teil mehr, ist das Spiel vorbei. Viel Glück!"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La CIBLE en haut indique combien de blocs reliés il faut pour une explosion : %lld au début, puis de plus en plus avec ton score. Chaque explosion charge un booster gratuit. La partie s’arrête quand aucune pièce ne rentre. Bonne chance !"
+            "value" : "La CIBLE en haut indique combien de blocs reliés il faut pour une explosion : %lld au début, puis de plus en plus avec ton score. Tu as une bombe, un mélange et une annulation par partie. La partie s’arrête quand aucune pièce ne rentre. Bonne chance !"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il TARGET in alto indica quanti blocchi collegati servono per un blast: %lld all’inizio, poi sempre di più man mano che fai punti. Ogni blast carica un booster gratuito. La partita finisce quando nessun pezzo ci sta più. Buona fortuna!"
+            "value" : "Il TARGET in alto indica quanti blocchi collegati servono per un blast: %lld all’inizio, poi sempre di più man mano che fai punti. Hai una bomba, un mescola e un annulla per partita. La partita finisce quando nessun pezzo ci sta più. Buona fortuna!"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "上の「目標」は、ブラストに必要なブロックの数です。最初は%lld個で、スコアが上がると増えていきます。ブラストすると無料のブースターがたまります。置けるピースがなくなったらゲーム終了。それでは、がんばってください！"
+            "value" : "上の「目標」は、ブラストに必要なブロックの数です。最初は%lld個で、スコアが上がると増えていきます。ボム、シャッフル、1手戻すは、1ゲームに1回ずつ使えます。置けるピースがなくなったらゲーム終了。それでは、がんばってください！"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "위쪽의 목표는 터뜨리는 데 필요한 연결 블록 수예요. %lld개로 시작해 점수가 오를수록 늘어나요. 터뜨릴 때마다 무료 부스터가 충전돼요. 놓을 수 있는 조각이 없으면 게임이 끝나요. 행운을 빌어요!"
+            "value" : "위쪽의 목표는 터뜨리는 데 필요한 연결 블록 수예요. %lld개로 시작해 점수가 오를수록 늘어나요. 한 게임에 폭탄, 셔플, 되돌리기를 한 번씩 쓸 수 있어요. 놓을 수 있는 조각이 없으면 게임이 끝나요. 행운을 빌어요!"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顶部的“目标”表示爆破需要多少个相连方块：开始时是%lld个，分数越高，要求越多。每次爆破都会为免费道具充能。没有拼块放得下时，游戏结束。祝你好运！"
+            "value" : "顶部的“目标”表示爆破需要多少个相连方块：开始时是%lld个，分数越高，要求越多。每局有一个炸弹、一次刷新和一次撤销。没有拼块放得下时，游戏结束。祝你好运！"
           }
         }
       }
@@ -12228,64 +12112,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "热带"
-          }
-        }
-      }
-    },
-    "UNDO EARNED!" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ZDOBYTE COFNIĘCIE!"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¡DESHACER LISTO!"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DESFAZER PRONTO!"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+1 ZUG ZURÜCK!"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+1 ANNULATION !"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "+1 ANNULLA!"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「1手戻す」獲得！"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "되돌리기 획득!"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "获得撤销！"
           }
         }
       }

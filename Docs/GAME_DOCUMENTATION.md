@@ -238,8 +238,8 @@ The effect fires as soon as the piece is dropped and scores 20 points per cleare
 
 ### Boosters (in-game HUD)
 
-Earned, never bought: every blast adds a charge (a chain adds more), and four charges give the next booster in
-turn. A game starts with one Shuffle and one Undo; at most three of each can be held. The Daily Challenge has none.
+The same for everyone and never bought: a game starts with one Bomb, one Shuffle and one Undo, and nothing refills
+them. The Daily Challenge has none.
 Code: `Models/PowerUpInventory.swift`.
 
 ### Danger Warning

@@ -100,14 +100,6 @@ enum GameConstants {
     /// warning appears before 83% of game overs, about twice per game.
     static let dangerPlacementThreshold = 6
 
-    // MARK: - Earned Power-Ups
-
-    /// Charge needed for the next free power-up. Every blast adds 1, and every
-    /// chain-reaction blast 2 — so good play, not coins, pays for help.
-    static let chargePerPowerUp = 4
-    /// The most of one kind a player can hold.
-    static let maxHeldPowerUps = 3
-
     // MARK: - Animation durations (seconds)
 
     static let placementBounceDuration: Double = 0.15

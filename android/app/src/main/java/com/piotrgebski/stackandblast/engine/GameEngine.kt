@@ -24,8 +24,6 @@ class PlacementResult(
     /** The board with the piece placed but nothing blasted yet; `null` if nothing blasted. */
     val preBlastGrid: Grid? = null,
     val gameOver: Boolean = false,
-    /** Boosters this move earned by filling the meter. */
-    val earnedBoosters: List<BoosterType> = emptyList(),
 ) {
     /** Blasts of matching groups; a power-up's own effect isn't one. */
     val comboCount: Int get() = blastEvents.count { it.powerUpSource == null }
@@ -213,14 +211,9 @@ class GameEngine {
         score += blasts.sumOf { it.points }
         totalBlasts += blasts.size
         maxCombo = maxOf(maxCombo, blasts.size)
-        // One charge per blast, two for each link of a chain
-        val (charged, earned) = inventory.addCharge(blasts.sumOf { chargeFor(it) })
-        inventory = charged
         val events = listOfNotNull(powerUpEvent) + blasts
-        return PlacementResult(true, events, preBlastGrid.takeIf { events.isNotEmpty() }, finishTurn(), earned)
+        return PlacementResult(true, events, preBlastGrid.takeIf { events.isNotEmpty() }, finishTurn())
     }
-
-    private fun chargeFor(event: BlastEvent): Int = if (event.cascadeLevel > 0) 2 else 1
 
     /** Refill an empty tray. Returns whether the game is over. */
     private fun finishTurn(): Boolean {
@@ -295,7 +288,7 @@ class GameEngine {
     fun undoLastMove(): Boolean {
         val snapshot = undoSnapshot
         if (!canUndo || snapshot == null) return false
-        // Charge earned by the undone move goes too, or blast + undo would farm boosters
+        // Everything goes back except the undo itself, which is used up
         inventory = snapshot.inventory.use(BoosterType.UNDO) ?: snapshot.inventory
         grid = snapshot.grid
         tray = snapshot.tray
@@ -312,7 +305,7 @@ class GameEngine {
         undoSnapshot = Snapshot(grid, tray, score, maxCombo, totalBlasts, piecesPlaced, inventory)
     }
 
-    /** Drop an earned bomb during play. On an empty area nothing happens and it isn't used up. */
+    /** Drop the kit's bomb during play. On an empty area nothing happens and it isn't used up. */
     fun useEarnedBomb(center: GridPosition): BombResult {
         val used = inventory.use(BoosterType.BOMB)
         if (state != GameState.PLAYING || used == null) return BombResult(false, gameResumed = true)

@@ -1264,11 +1264,6 @@ final class GameScene: SKScene {
                    color: previewGold, delay: delay)
     }
 
-    /// The charge meter filled up and gave a free booster.
-    func showBoosterBanner(_ booster: BoosterType) {
-        showBanner(title: booster.earnedTitle, subtitle: booster.hint, color: UIColor(hex: 0x8CF0C0), delay: 0)
-    }
-
     /// Explain why the GOAL number just went up.
     func showGoalRaisedBanner(goal: Int, delay: TimeInterval = 0) {
         showBanner(title: String(localized: "GOAL \(goal)"),
@@ -1495,7 +1490,7 @@ final class GameScene: SKScene {
         guard !isAnimating, let touch = touches.first else { return }
         let location = touch.location(in: self)
 
-        // Choosing a spot for a bomb (the continue, or an earned one)
+        // Choosing a spot for a bomb (the continue, or the kit's own)
         if isPlacingBomb {
             if let gridPos = gridPosition(for: location) {
                 updateBombPreview(at: gridPos)

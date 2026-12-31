@@ -103,7 +103,7 @@ final class GameViewModel {
         return TutorialCard(
             step: "🎉",
             title: String(localized: "YOU'RE READY!"),
-            message: String(localized: "The GOAL at the top shows how many connected blocks a blast needs: \(goal) to start, rising as you score. Every blast charges a free booster. The game ends when no piece fits. Good luck!"),
+            message: String(localized: "The GOAL at the top shows how many connected blocks a blast needs: \(goal) to start, rising as you score. You get one bomb, one shuffle and one undo per game. The game ends when no piece fits. Good luck!"),
             buttonTitle: String(localized: "LET'S PLAY!"),
             canSkip: false
         )
@@ -199,7 +199,7 @@ final class GameViewModel {
 
     // MARK: - Boosters
 
-    /// Whether the player is choosing where to drop an earned bomb (during play).
+    /// Whether the player is choosing where to drop the kit's bomb (during play).
     private(set) var isBombTargeting = false
 
     /// Seconds the last move added to the Blast Rush clock — taken back by an undo.
@@ -442,7 +442,7 @@ final class GameViewModel {
         } else if gameMode == .tutorial {
             tutorialMoveDone = true // show the lesson's result + NEXT
         } else {
-            announceMilestones(goalBeforeMove: goalBeforeMove, earned: result.earnedBoosters)
+            announceMilestones(goalBeforeMove: goalBeforeMove)
         }
         updateDanger()
     }
@@ -480,14 +480,8 @@ final class GameViewModel {
 
     /// After a move has played out: celebrate beating the previous best (once per game)
     /// and explain a GOAL increase. Shown one after the other if both happen at once.
-    private func announceMilestones(goalBeforeMove: Int, earned: [BoosterType]) {
+    private func announceMilestones(goalBeforeMove: Int) {
         var delay: TimeInterval = 0
-
-        if let booster = earned.first {
-            scene?.showBoosterBanner(booster)
-            HapticManager.shared.playCascade()
-            delay = 1.2
-        }
 
         if !hasCelebratedNewBest && bestScoreBeforeGame > 0 && engine.score > bestScoreBeforeGame {
             hasCelebratedNewBest = true
@@ -628,7 +622,7 @@ final class GameViewModel {
         isBombTargeting = !isBombTargeting && canUse(.bomb)
     }
 
-    /// Drop an earned bomb during play.
+    /// Drop the kit's bomb during play.
     func placeEarnedBomb(at position: GridPosition) {
         guard isBombTargeting else { return }
         isBombTargeting = false

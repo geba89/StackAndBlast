@@ -278,19 +278,10 @@ class ScreensTest {
         compose.onNodeWithContentDescription("Shuffle, 0 left", substring = true).assertExists()
     }
 
-    @Test fun earnedBombIsAimedCancelledAndDropped() {
+    @Test fun bombIsAimedCancelledAndDropped() {
         launchAsRegularPlayer()
         tap("PLAY")
         playMoves(4)
-        scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        pass()
-        tap("QUIT")
-        // Four charge give a bomb; blasting for it would depend on which pieces come
-        val save = container.savedGames.load(GameMode.CLASSIC)!!
-        val withBomb = save.engine.copy(inventory = save.engine.inventory.addCharge(4).first)
-        container.savedGames.save(save.copy(engine = withBomb))
-        tap("CONTINUE")
-
         compose.onNodeWithContentDescription("Bomb, 1 left", substring = true).performClick()
         pass()
         assertTrue(game.ui.isTargeting)
