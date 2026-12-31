@@ -180,7 +180,9 @@ Polish:
 ```
 Najbardziej uczciwy Stack & Blast do tej pory!
 
-- Dopalacze są teraz za darmo: wybuchy ładują bomby, tasowania i cofnięcia. Nic już nie jest na sprzedaż
+- Dopalacze są darmowe i takie same dla wszystkich: bomba, tasowanie i cofnięcie, po jednym na grę. Nic już nie jest na sprzedaż
+- Rankingi dla każdego rozmiaru planszy, Blast Rush i wyzwania dnia
+- Koniec z monetami: zdobywaj XP i poziomy, żeby odblokować wyglądy klocków
 - Reakcje łańcuchowe zdarzają się dużo częściej, a strzałki pokazują, dokąd przesuną się klocki
 - Koniec z niesprawiedliwym końcem gry: jeśli jest miejsce, dostaniesz element, który się zmieści
 - Zamknij aplikację w dowolnej chwili i dokończ grę później
