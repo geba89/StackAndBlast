@@ -458,7 +458,8 @@ class ScreensTest {
         fun press(text: Int) = tap(app.getString(text))
         launchAsRegularPlayer()
         container.level.earn(800, "test")
-        pass()
+        // The level-up banner would cover the leaderboard button and the missions title
+        pass(9_000)
         picture("android-$language-menu")
         press(R.string.missions_title)
         picture("android-$language-missions")
